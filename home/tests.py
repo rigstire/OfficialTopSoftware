@@ -28,7 +28,7 @@ class PublicPagesTests(TestCase):
     def test_about_shows_team(self):
         body = self.client.get(reverse("about")).content.decode()
         team = (
-            ("Isaac Chaidez", "President &amp; Co-Owner"),
+            ("Isaac Chaidez", "Co-Owner"),
             ("Nick Brodsky", "Co-Owner"),
             ("Ethan Robison", "Vice President"),
             ("Christopher", "President of Sales"),
