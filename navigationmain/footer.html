@@ -1,6 +1,10 @@
 <!-- Footer (shared across pages) -->
 <footer style="background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); padding: 3rem 0; text-align: center; color: rgba(255, 255, 255, 0.8); margin-top: 4rem;">
   <div class="modern-container">
+    <p style="margin: 0 0 0.75rem 0; font-size: 1rem;">
+      <a href="{% url 'about' %}" style="color: rgba(255, 255, 255, 0.9); text-decoration: underline; margin: 0 0.6rem;">About</a>
+      <a href="{% url 'contact' %}" style="color: rgba(255, 255, 255, 0.9); text-decoration: underline; margin: 0 0.6rem;">Contact</a>
+    </p>
     <p style="margin: 0; font-size: 1rem;">&copy; {% now "Y" %} TopSoftware. All rights reserved.</p>
   </div>
 </footer>

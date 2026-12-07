@@ -1,8 +1,10 @@
 from django.urls import path
+from django.views.generic import RedirectView
+
 from .views import contact_view
-from django.shortcuts import render
 
 urlpatterns = [
     path("contact/", contact_view, name="contact"),
-    path("contact/success/", lambda request: render(request, "contact_success.html"), name="contact_success"),
+    # Old success address had no page behind it; send it back to the contact page.
+    path("contact/success/", RedirectView.as_view(pattern_name="contact", permanent=False), name="contact_success"),
 ]
