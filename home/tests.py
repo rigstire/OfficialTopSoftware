@@ -32,7 +32,7 @@ class PublicPagesTests(TestCase):
             ("Nick Brodsky", "President &amp; Co-Owner"),
             ("Ethan Robison", "Vice President"),
             ("Christopher", "President of Sales"),
-            ("Ethan Negus", "East Coast Regional Recruiter"),
+            ("Ethan Negus", "East Coast Regional Director"),
             ("Devin", "Developer"),
             ("Logan", "Developer"),
         )
@@ -56,6 +56,7 @@ class PublicPagesTests(TestCase):
                 "team/nick-brodsky.jpg",
                 "team/ethan-robison.jpg",
                 "team/christopher.jpg",
+                "team/ethan-negus.jpg",
                 "team/devin.jpg",
                 "team/logan.jpg",
             ],
@@ -63,8 +64,7 @@ class PublicPagesTests(TestCase):
         for path in photos:
             with self.subTest(photo=path):
                 self.assertIsNotNone(finders.find(path), "%s is missing from home/static" % path)
-        # Ethan Negus has no photo yet, so he keeps an initials circle.
-        self.assertEqual(body.count('class="about-team-initials"'), 1)
+        self.assertEqual(body.count('class="about-team-initials"'), 0)
 
     def test_policy_pages_have_business_details(self):
         privacy = self.client.get(reverse("privacy")).content.decode()
