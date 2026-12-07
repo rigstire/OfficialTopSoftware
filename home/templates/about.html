@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16824006630">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16824006630');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | TopSoftware</title>
+  <meta name="description" content="TopSoftware has been building websites, apps, AI products and software for doctors' offices since 2019." />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
+  <script src="{% static 'js/navbar.js' %}"></script>
+  <style>
+    .about-hero { min-height: 45vh; }
+    .about-contact-link {
+      color: var(--primary-color, #6366f1);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .about-contact-link:hover,
+    .about-contact-link:focus { text-decoration: underline; }
+    .about-team-placeholder {
+      border: 2px dashed #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .about-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  {% include "navbar.html" %}
+
+  <section class="modern-hero about-hero">
+    <h1>About TopSoftware</h1>
+    <p>We build websites, apps, AI products and software for doctors' offices. Since 2019.</p>
+  </section>
+
+  <div class="modern-container">
+    <!-- Who we are -->
+    <div class="glass-card fade-in-up">
+      <h2 class="modern-heading">Who We Are</h2>
+      <p class="modern-text">
+        TopSoftware is a software company that has been building for clients since 2019, 7+ years of
+        turning ideas into working software. We design and develop websites, apps, and digital experiences
+        that help our clients grow. We listen, learn, and understand before we build.
+      </p>
+    </div>
+
+    <!-- What we build -->
+    <div class="glass-card mt-3">
+      <h2 class="modern-title">What We Build</h2>
+      <div class="modern-grid modern-grid-4">
+        <div class="feature-card">
+          <h3>Websites</h3>
+          <p>Custom websites and web applications</p>
+        </div>
+        <div class="feature-card">
+          <h3>Apps</h3>
+          <p>Mobile and web apps built around your business</p>
+        </div>
+        <div class="feature-card">
+          <h3>AI Products</h3>
+          <p>AI chatbots and custom AI tools</p>
+        </div>
+        <div class="feature-card">
+          <h3>Software for Doctors' Offices</h3>
+          <p>Including FaxFlow, which reads and sorts incoming faxes</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FaxFlow -->
+    <div class="glass-card mt-3">
+      <h2 class="modern-heading">FaxFlow</h2>
+      <p class="modern-text">
+        FaxFlow is our software for medical offices. It uses AI to read and sort incoming faxes
+        so the front desk spends less time on paperwork.
+      </p>
+      <a href="{% url 'faxflow' %}" class="modern-btn">See FaxFlow</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="glass-card mt-3 text-center">
+      <h2 class="modern-title">Talk to Us</h2>
+      <p class="modern-text">
+        Call <a href="tel:7608011172" class="about-contact-link">(760) 801-1172</a>
+        or email <a href="mailto:isaacchaidez@topsoftware.tech" class="about-contact-link">isaacchaidez@topsoftware.tech</a>.
+      </p>
+      <div class="about-actions">
+        <a href="{% url 'contact' %}" class="modern-btn">Contact Us</a>
+        <a href="{% url 'portfolio' %}" class="modern-btn">View Our Work</a>
+      </div>
+    </div>
+  </div>
+  {% include 'footer.html' %}
+</body>
+</html>

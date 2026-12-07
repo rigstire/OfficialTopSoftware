@@ -49,6 +49,35 @@
       color: #ffffff;
       text-decoration: underline;
     }
+    .contact-alert {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .contact-alert-success {
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+    }
+    .contact-alert-error {
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+    }
+    .contact-field-error {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      margin: 0.35rem 0 0 0;
+    }
+    .contact-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -99,37 +128,59 @@
       </div>
 
       <!-- Contact Form -->
-      <div class="glass-card-sm slide-in-right">
+      <div class="glass-card-sm slide-in-right" id="contact-form">
         <h2 class="modern-heading">Send Us a Message</h2>
         
-        <form class="modern-form" method="post" action="{% url 'contact' %}">
+        {% if messages %}
+          <div role="status" aria-live="polite">
+            {% for message in messages %}
+              <div class="contact-alert {% if message.tags == 'error' %}contact-alert-error{% else %}contact-alert-success{% endif %}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if form.errors %}
+          <div class="contact-alert contact-alert-error" role="alert">Your message was not sent yet. Please fix the highlighted fields below.</div>
+        {% endif %}
+
+        <form class="modern-form" method="post" action="{% url 'contact' %}#contact-form">
           {% csrf_token %}
-          
+
           <div class="form-group">
-            <label>Name</label>
-            <input required type="text" name="name" placeholder="Your Name">
+            <label for="contact-name">Name</label>
+            <input required type="text" id="contact-name" name="name" maxlength="255" placeholder="Your Name" value="{{ form.name.value|default_if_none:'' }}">
+            {% if form.name.errors %}<p class="contact-field-error">{{ form.name.errors.0 }}</p>{% endif %}
           </div>
-          
+
           <div class="form-group">
-            <label>Email</label>
-            <input required type="email" name="email" placeholder="Your Email">
+            <label for="contact-email">Email</label>
+            <input required type="email" id="contact-email" name="email" placeholder="Your Email" value="{{ form.email.value|default_if_none:'' }}">
+            {% if form.email.errors %}<p class="contact-field-error">{{ form.email.errors.0 }}</p>{% endif %}
           </div>
-          
+
           <div class="form-group">
-            <label>Phone</label>
-            <input required type="text" name="phone" placeholder="Your Phone">
+            <label for="contact-phone">Phone</label>
+            <input required type="tel" id="contact-phone" name="phone" maxlength="20" placeholder="Your Phone" value="{{ form.phone.value|default_if_none:'' }}">
+            {% if form.phone.errors %}<p class="contact-field-error">{{ form.phone.errors.0 }}</p>{% endif %}
           </div>
-          
+
           <div class="form-group">
-            <label>Message</label>
-            <textarea required name="message" placeholder="Tell us about your project..." rows="5"></textarea>
+            <label for="contact-message">Message</label>
+            <textarea required id="contact-message" name="message" maxlength="5000" placeholder="Tell us about your project..." rows="5">{{ form.message.value|default_if_none:'' }}</textarea>
+            {% if form.message.errors %}<p class="contact-field-error">{{ form.message.errors.0 }}</p>{% endif %}
           </div>
-          
+
           <div class="form-group">
-            <label>Preferred Consultation Time</label>
-            <input type="datetime-local" name="consultation_time">
+            <label for="contact-time">Preferred Consultation Time (optional)</label>
+            <input type="datetime-local" id="contact-time" name="consultation_time" value="{{ form.consultation_time.value|default_if_none:'' }}">
+            {% if form.consultation_time.errors %}<p class="contact-field-error">{{ form.consultation_time.errors.0 }}</p>{% endif %}
           </div>
-          
+
+          <!-- Spam guard: hidden from people. Leave empty. -->
+          <div class="contact-hp" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="modern-btn" type="submit" style="width: 100%;">Send Your Inquiry</button>
         </form>
       </div>
