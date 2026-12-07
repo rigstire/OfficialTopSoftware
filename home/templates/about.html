@@ -35,17 +35,30 @@
     }
     .about-contact-link:hover,
     .about-contact-link:focus { text-decoration: underline; }
-    .about-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .about-team-member { text-align: center; padding: 1rem 0.5rem; }
+    .about-team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+    .about-team-member { flex: 0 1 210px; text-align: center; padding: 1rem 0.5rem; }
+    .about-team-photo,
     .about-team-initials {
-      width: 84px; height: 84px; border-radius: 50%;
+      width: 128px; height: 128px; border-radius: 50%;
       margin: 0 auto 0.9rem;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    }
+    .about-team-photo { display: block; object-fit: cover; background: #e5e7eb; }
+    .about-team-initials {
       display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.03em;
+      color: #fff; font-size: 2.2rem; font-weight: 700; letter-spacing: 0.03em;
     }
     .about-team-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.25rem; color: #1f2937; }
     .about-team-role { font-size: 0.98rem; margin: 0; color: #4b5563; line-height: 1.4; }
+    @media (max-width: 520px) {
+      .about-team-grid { gap: 0.75rem; }
+      .about-team-member { flex: 0 1 calc(50% - 0.4rem); padding: 0.75rem 0; }
+      .about-team-photo, .about-team-initials { width: 104px; height: 104px; }
+      .about-team-initials { font-size: 1.8rem; }
+      .about-team-name { font-size: 1.05rem; }
+      .about-team-role { font-size: 0.86rem; }
+    }
     .about-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
   </style>
 </head>
@@ -96,17 +109,22 @@
       <h2 class="modern-title">Our Team</h2>
       <div class="about-team-grid">
         <div class="about-team-member">
-          <div class="about-team-initials" aria-hidden="true">IC</div>
+          <img class="about-team-photo" src="{% static 'team/isaac-chaidez.jpg' %}" alt="Isaac Chaidez" width="128" height="128" loading="lazy" />
           <h3 class="about-team-name">Isaac Chaidez</h3>
           <p class="about-team-role">President &amp; Co-Owner</p>
         </div>
         <div class="about-team-member">
-          <div class="about-team-initials" aria-hidden="true">NB</div>
+          <img class="about-team-photo" src="{% static 'team/nick-brodsky.jpg' %}" alt="Nick Brodsky" width="128" height="128" loading="lazy" />
           <h3 class="about-team-name">Nick Brodsky</h3>
-          <p class="about-team-role">Co-Owner</p>
+          <p class="about-team-role">President &amp; Co-Owner</p>
         </div>
         <div class="about-team-member">
-          <div class="about-team-initials" aria-hidden="true">C</div>
+          <img class="about-team-photo" src="{% static 'team/ethan-robison.jpg' %}" alt="Ethan Robison" width="128" height="128" loading="lazy" />
+          <h3 class="about-team-name">Ethan Robison</h3>
+          <p class="about-team-role">Vice President</p>
+        </div>
+        <div class="about-team-member">
+          <img class="about-team-photo" src="{% static 'team/christopher.jpg' %}" alt="Christopher" width="128" height="128" loading="lazy" />
           <h3 class="about-team-name">Christopher</h3>
           <p class="about-team-role">President of Sales</p>
         </div>
@@ -114,6 +132,16 @@
           <div class="about-team-initials" aria-hidden="true">EN</div>
           <h3 class="about-team-name">Ethan Negus</h3>
           <p class="about-team-role">East Coast Regional Recruiter</p>
+        </div>
+        <div class="about-team-member">
+          <img class="about-team-photo" src="{% static 'team/devin.jpg' %}" alt="Devin" width="128" height="128" loading="lazy" />
+          <h3 class="about-team-name">Devin</h3>
+          <p class="about-team-role">Developer</p>
+        </div>
+        <div class="about-team-member">
+          <img class="about-team-photo" src="{% static 'team/logan.jpg' %}" alt="Logan" width="128" height="128" loading="lazy" />
+          <h3 class="about-team-name">Logan</h3>
+          <p class="about-team-role">Developer</p>
         </div>
       </div>
     </div>
