@@ -192,13 +192,18 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Email Configuration - Using Environment Variables for Security
+# Email configuration. Each value can be overridden with an environment variable
+# (Heroku config var) of the same name; without one, the previous value is used.
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "officialtopsoftware@gmail.com"
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').strip().lower() in ('true', '1', 'yes')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', "officialtopsoftware@gmail.com")
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', "")
+# Address the site's emails are sent from. Defaults to the mail login.
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+# Where contact and FaxFlow form notifications are delivered.
+CONTACT_NOTIFICATION_EMAIL = os.getenv('CONTACT_NOTIFICATION_EMAIL', 'isaacchaidez@topsoftware.tech')
 
 # Square Configuration
 SQUARE_LOCATION_ID = os.getenv('SQUARE_LOCATION_ID', "")
