@@ -212,6 +212,15 @@
     font-weight: 500;
 }
 
+.faxflow-alert-error {
+    background: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+    padding: 1rem 1.25rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 500;
+}
+
 @media (max-width: 768px) {
     .faxflow-hero-actions {
         flex-direction: column;

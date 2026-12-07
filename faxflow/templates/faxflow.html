@@ -213,9 +213,9 @@
       </p>
 
       {% if messages %}
-        <div class="faxflow-messages" role="status">
+        <div class="faxflow-messages" role="status" aria-live="polite">
           {% for message in messages %}
-            <div class="faxflow-alert-success">{{ message }}</div>
+            <div class="{% if message.tags == 'error' %}faxflow-alert-error{% else %}faxflow-alert-success{% endif %}">{{ message }}</div>
           {% endfor %}
         </div>
       {% endif %}
