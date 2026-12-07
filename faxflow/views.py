@@ -2,27 +2,27 @@ from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib import messages
-from .forms import FaxFlowPilotForm
+from .forms import FaxFlowTrialForm
 
 
 def faxflow_view(request):
     if request.method == 'POST':
-        form = FaxFlowPilotForm(request.POST)
+        form = FaxFlowTrialForm(request.POST)
         if form.is_valid():
             name = form.cleaned_data['name']
             practice_name = form.cleaned_data['practice_name']
-            email = form.cleaned_data['email']
             phone = form.cleaned_data['phone']
-            workflow = form.cleaned_data['workflow']
+            email = form.cleaned_data['email'] or '(not provided)'
+            notes = form.cleaned_data['notes'] or '(not provided)'
 
             send_mail(
-                subject=f'FaxFlow Pilot Request from {name} ({practice_name})',
+                subject=f'FaxFlow Free Trial Request from {name} ({practice_name})',
                 message=(
                     f'Name: {name}\n'
                     f'Practice: {practice_name}\n'
-                    f'Email: {email}\n'
-                    f'Phone: {phone}\n\n'
-                    f'Fax workflow:\n{workflow}'
+                    f'Phone: {phone}\n'
+                    f'Email: {email}\n\n'
+                    f'Notes:\n{notes}'
                 ),
                 from_email=settings.EMAIL_HOST_USER,
                 recipient_list=[settings.EMAIL_HOST_USER],
@@ -31,10 +31,10 @@ def faxflow_view(request):
 
             messages.success(
                 request,
-                'Thanks — we received your pilot request and will follow up soon.',
+                'Thanks — we received your free trial request and will follow up soon.',
             )
             return redirect('faxflow')
     else:
-        form = FaxFlowPilotForm()
+        form = FaxFlowTrialForm()
 
     return render(request, 'faxflow.html', {'form': form})

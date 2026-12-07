@@ -1,7 +1,7 @@
 from django import forms
 
 
-class FaxFlowPilotForm(forms.Form):
+class FaxFlowTrialForm(forms.Form):
     name = forms.CharField(
         max_length=255,
         required=True,
@@ -21,14 +21,6 @@ class FaxFlowPilotForm(forms.Form):
             'autocomplete': 'organization',
         }),
     )
-    email = forms.EmailField(
-        required=True,
-        widget=forms.EmailInput(attrs={
-            'placeholder': 'Work email',
-            'class': 'cs-input',
-            'autocomplete': 'email',
-        }),
-    )
     phone = forms.CharField(
         max_length=20,
         required=True,
@@ -38,12 +30,22 @@ class FaxFlowPilotForm(forms.Form):
             'autocomplete': 'tel',
         }),
     )
-    workflow = forms.CharField(
-        required=True,
-        label='Tell us about your fax workflow',
+    email = forms.EmailField(
+        required=False,
+        label='Email (optional)',
+        widget=forms.EmailInput(attrs={
+            'placeholder': 'Work email',
+            'class': 'cs-input',
+            'autocomplete': 'email',
+        }),
+    )
+    notes = forms.CharField(
+        required=False,
+        max_length=1000,
+        label='Anything we should know? (optional)',
         widget=forms.Textarea(attrs={
-            'placeholder': 'How many faxes do you get? Who handles them today?',
+            'placeholder': 'For example, the best time to call. No patient information, please.',
             'class': 'cs-input cs-textarea',
-            'rows': 5,
+            'rows': 3,
         }),
     )

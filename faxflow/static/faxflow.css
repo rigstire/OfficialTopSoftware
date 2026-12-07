@@ -47,6 +47,33 @@
     border-color: #fff;
 }
 
+.faxflow-hero-contact {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.faxflow-hero-contact a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.faxflow-contact-line {
+    text-align: center;
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.faxflow-contact-line a {
+    color: var(--primary-color);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .faxflow-badge {
     display: inline-block;
     font-size: 0.85rem;
