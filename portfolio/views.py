@@ -19,10 +19,9 @@ MEDIA_SECTIONS = [
              "text": "Clean, steady framing on the speaker from the back of the room."},
             {"image": "media/event-telephoto.jpg", "title": "Long-lens ballroom coverage",
              "text": "Telephoto camera for tight shots of the stage without getting in the audience's way."},
-            # To name the speaker, change the title or text on the next card (one line).
             {"video": "media/clip-event-stage.mp4", "poster": "media/clip-event-stage-poster.jpg",
-             "title": "On the floor at a keynote",
-             "text": "A short look from our camera position during a keynote speech at an international forum."},
+             "title": "Stephen Harper keynote",
+             "text": "Former Canadian Prime Minister Stephen Harper on stage, filmed from our camera position on the floor."},
         ],
     },
     {
