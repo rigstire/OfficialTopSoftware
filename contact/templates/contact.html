@@ -25,6 +25,31 @@
   <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
   <script src="{% static 'js/navbar.js' %}"></script>
+  <style>
+    /* Contact info sits directly on the purple page background, so use light text */
+    .contact-info-heading {
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      -webkit-text-fill-color: #ffffff;
+      color: #ffffff;
+    }
+    .contact-info-label {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .contact-info-link {
+      color: #ffffff;
+      font-weight: 400;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-info-link:hover,
+    .contact-info-link:focus {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
   {% include "navbar.html" %}
@@ -40,7 +65,7 @@
     <div class="modern-grid modern-grid-2">
       <!-- Contact Info -->
       <div class="glass-card-sm fade-in-up">
-        <h2 class="modern-heading">Get In Touch</h2>
+        <h2 class="modern-heading contact-info-heading">Get In Touch</h2>
         
         <img loading="lazy" decoding="async" src="{% static 'make.jpeg' %}" alt="Team at TopSoftware" 
              style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 2rem;" />
@@ -51,8 +76,8 @@
               <span style="color: white; font-size: 1.2rem; font-weight: bold;">📞</span>
             </div>
             <div>
-              <div style="font-weight: 600; color: var(--dark-color);">Phone</div>
-              <a href="tel:7607990433" style="color: var(--primary-color); text-decoration: none;">760-799-0433</a>
+              <div class="contact-info-label">Phone</div>
+              <a href="tel:7608011172" class="contact-info-link">(760) 801-1172</a>
             </div>
           </div>
           
@@ -61,8 +86,8 @@
               <span style="color: white; font-size: 1.2rem; font-weight: bold;">✉️</span>
             </div>
             <div>
-              <div style="font-weight: 600; color: var(--dark-color);">Email</div>
-              <a href="mailto:officialtopsoftware@gmail.com" style="color: var(--primary-color); text-decoration: none;">officialtopsoftware@gmail.com</a>
+              <div class="contact-info-label">Email</div>
+              <a href="mailto:isaacchaidez@topsoftware.tech" class="contact-info-link">isaacchaidez@topsoftware.tech</a>
             </div>
           </div>
         </div>
@@ -133,5 +158,6 @@
       </div>
     </div>
   </div>
+  {% include 'footer.html' %}
 </body>
 </html>

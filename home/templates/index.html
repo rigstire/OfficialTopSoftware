@@ -459,8 +459,7 @@
       
       <div class="modern-grid modern-grid-3">
         <div class="feature-card fade-in-up">
-          <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/People/review1.png" 
-               alt="Client" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: block;">
+          <div aria-hidden="true" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); color: white; font-size: 1.5rem; font-weight: 700;">TM</div>
           <div style="text-align: center;">
             <p style="font-style: italic; margin-bottom: 1rem; color: var(--dark-color);">
               "TopSoftware delivered exceptional results on our website redesign. Their professionalism and creativity exceeded our expectations."
@@ -473,8 +472,7 @@
         </div>
         
         <div class="feature-card fade-in-up">
-          <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/People/review2.png" 
-               alt="Client" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: block;">
+          <div aria-hidden="true" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); color: white; font-size: 1.5rem; font-weight: 700;">EV</div>
           <div style="text-align: center;">
             <p style="font-style: italic; margin-bottom: 1rem; color: var(--dark-color);">
               "Their innovative approach and attention to detail transformed our digital presence. We highly recommend TopSoftware."
@@ -487,8 +485,7 @@
         </div>
         
         <div class="feature-card fade-in-up">
-          <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/People/reviews3.png" 
-               alt="Client" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: block;">
+          <div aria-hidden="true" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); color: white; font-size: 1.5rem; font-weight: 700;">VA</div>
           <div style="text-align: center;">
             <p style="font-style: italic; margin-bottom: 1rem; color: var(--dark-color);">
               "The team's expertise and dedication were evident from the start. Their work has had a significant impact on our business growth."
@@ -515,11 +512,6 @@
     </div>
   </div>
   
-  <!-- Footer -->
-  <footer style="background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); padding: 3rem 0; text-align: center; color: rgba(255, 255, 255, 0.8); margin-top: 4rem;">
-    <div class="modern-container">
-      <p style="margin: 0; font-size: 1rem;">&copy; 2025 TopSoftware. All rights reserved.</p>
-    </div>
-  </footer>
+  {% include 'footer.html' %}
 </body>
 </html>
