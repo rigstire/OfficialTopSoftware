@@ -11,6 +11,14 @@ def about_view(request):
     return render(request, "about.html")
 
 
+def privacy_view(request):
+    return render(request, "privacy.html")
+
+
+def terms_view(request):
+    return render(request, "terms.html")
+
+
 # Public pages listed for search engines (URL names). Payment pages are left out on purpose.
 SITEMAP_URL_NAMES = [
     "home",
@@ -20,6 +28,8 @@ SITEMAP_URL_NAMES = [
     "portfolio",
     "contact",
     "sales_application",
+    "privacy",
+    "terms",
 ]
 
 

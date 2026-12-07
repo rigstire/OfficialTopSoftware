@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16824006630">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16824006630');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service | TopSoftware</title>
+  <meta name="description" content="Terms for using the TopSoftware website, topsoftware.tech." />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
+  <script src="{% static 'js/navbar.js' %}"></script>
+  <style>
+    .policy-hero { min-height: 30vh; }
+    .policy-body { max-width: 820px; margin: 0 auto; text-align: left; }
+    .policy-body h2 { font-size: 1.3rem; font-weight: 700; margin: 2rem 0 0.6rem; color: #1f2937; }
+    .policy-body p, .policy-body li { font-size: 1rem; line-height: 1.7; color: #374151; margin: 0 0 0.9rem; }
+    .policy-body ul { padding-left: 1.25rem; margin: 0 0 0.9rem; }
+    .policy-updated { color: #6b7280; font-size: 0.95rem; }
+    .policy-link { color: var(--primary-color, #6366f1); font-weight: 600; text-decoration: none; word-break: break-word; }
+    .policy-link:hover, .policy-link:focus { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  {% include "navbar.html" %}
+
+  <section class="modern-hero policy-hero">
+    <h1>Terms of Service</h1>
+  </section>
+
+  <div class="modern-container">
+    <div class="glass-card policy-body">
+      <p class="policy-updated">Last updated December 7, 2026</p>
+      <p>These terms apply to your use of the website topsoftware.tech, run by Parte LLC, doing business as TopSoftware ("TopSoftware", "we", "us"). By using the website you agree to these terms. If you do not agree, please do not use the website.</p>
+      <h2>Using this website</h2>
+      <p>You may use this website to learn about our services, contact us, request a FaxFlow free trial, apply for a sales position and make payments. Please do not misuse the website: do not try to break or get around its security, interfere with how it works, or submit false information or content that is unlawful or that you have no right to share.</p>
+      <h2>Quotes and pricing</h2>
+      <p>Prices shown on the website are general guides and not a binding offer. The price, scope and timeline for any project are set out in a written quote or agreement between you and TopSoftware. If that agreement and this page differ, the written agreement applies.</p>
+      <h2>Payments, refunds and cancellation</h2>
+      <p>Payments made through our payment page are processed by Stripe. You agree to give accurate payment information and confirm you are authorized to use the payment method.</p>
+      <ul>
+        <li><strong>Project deposits</strong> are non-refundable once work has started.</li>
+        <li><strong>Monthly services</strong> can be cancelled at any time. Service stops at the end of the month you have paid for, and we do not give partial-month refunds.</li>
+        <li><strong>Free trials</strong> can be ended at any time at no charge.</li>
+      </ul>
+      <h2>Content you provide</h2>
+      <p>You are responsible for the text, images, logos and other material you give us for your project, and you confirm you have the right to use them. Please do not send patient information or other sensitive personal information through this website.</p>
+      <h2>Ownership of work</h2>
+      <p>Once a project is paid in full, you own the finished custom work we built for you. TopSoftware keeps its own tools, templates and reusable code, and may show the finished work in its portfolio unless you ask us not to.</p>
+      <p>The content of this website, including its text, design and logos, belongs to TopSoftware or its licensors and may not be copied without permission.</p>
+      <h2>FaxFlow</h2>
+      <p>Information about FaxFlow on this website is general and may change. Use of FaxFlow, including any handling of patient data, is governed by a separate written agreement and Business Associate Agreement, not by these website terms.</p>
+      <h2>No guarantee of results</h2>
+      <p>We work hard on every project, but we do not guarantee specific business results such as search rankings, traffic, leads, sales or time saved. Examples and testimonials on this website describe individual experiences and are not a promise of the same result for you.</p>
+      <h2>Third-party services and links</h2>
+      <p>This website uses and may link to services run by other companies, such as Stripe, Google and YouTube. We are not responsible for their content, services or policies.</p>
+      <h2>Disclaimer</h2>
+      <p>This website and its content are provided "as is" and "as available", without warranties of any kind, to the extent the law allows.</p>
+      <h2>Limitation of liability</h2>
+      <p>To the extent the law allows, TopSoftware is not liable for indirect, incidental, special or consequential damages, or for lost profits, revenue or data. Our total liability for any claim is limited to the amount you paid TopSoftware in the 12 months before the claim.</p>
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the State of Arizona.</p>
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. When we do, we will change the "Last updated" date at the top of this page. Continuing to use the website after a change means you accept the updated terms.</p>
+      <h2>Contact us</h2>
+      <p>Questions about these terms? Email <a href="mailto:isaacchaidez@topsoftware.tech" class="policy-link">isaacchaidez@topsoftware.tech</a> or call <a href="tel:7608011172" class="policy-link">(760) 801-1172</a>.</p>
+    </div>
+  </div>
+  {% include 'footer.html' %}
+</body>
+</html>

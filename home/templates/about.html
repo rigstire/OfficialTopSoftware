@@ -35,15 +35,17 @@
     }
     .about-contact-link:hover,
     .about-contact-link:focus { text-decoration: underline; }
-    .about-team-placeholder {
-      border: 2px dashed #f59e0b;
-      background: #fffbeb;
-      color: #92400e;
-      border-radius: 12px;
-      padding: 1.25rem;
-      font-weight: 600;
-      line-height: 1.5;
+    .about-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .about-team-member { text-align: center; padding: 1rem 0.5rem; }
+    .about-team-initials {
+      width: 84px; height: 84px; border-radius: 50%;
+      margin: 0 auto 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.03em;
     }
+    .about-team-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.25rem; color: #1f2937; }
+    .about-team-role { font-size: 0.98rem; margin: 0; color: #4b5563; line-height: 1.4; }
     .about-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
   </style>
 </head>
@@ -85,6 +87,33 @@
         <div class="feature-card">
           <h3>Software for Doctors' Offices</h3>
           <p>Including FaxFlow, which reads and sorts incoming faxes</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our team -->
+    <div class="glass-card mt-3">
+      <h2 class="modern-title">Our Team</h2>
+      <div class="about-team-grid">
+        <div class="about-team-member">
+          <div class="about-team-initials" aria-hidden="true">IC</div>
+          <h3 class="about-team-name">Isaac Chaidez</h3>
+          <p class="about-team-role">President &amp; Co-Owner</p>
+        </div>
+        <div class="about-team-member">
+          <div class="about-team-initials" aria-hidden="true">NB</div>
+          <h3 class="about-team-name">Nick Brodsky</h3>
+          <p class="about-team-role">Co-Owner</p>
+        </div>
+        <div class="about-team-member">
+          <div class="about-team-initials" aria-hidden="true">C</div>
+          <h3 class="about-team-name">Christopher</h3>
+          <p class="about-team-role">President of Sales</p>
+        </div>
+        <div class="about-team-member">
+          <div class="about-team-initials" aria-hidden="true">EN</div>
+          <h3 class="about-team-name">Ethan Negus</h3>
+          <p class="about-team-role">East Coast Regional Recruiter</p>
         </div>
       </div>
     </div>
