@@ -13,18 +13,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FaxFlow | AI Fax Sorting for Medical Offices | TopSoftware</title>
-  <meta name="description" content="FaxFlow uses AI to read, sort, and act on incoming medical faxes so your staff doesn't have to. Now accepting pilot partners." />
+  <meta name="description" content="FaxFlow uses AI to read, sort, and act on incoming medical faxes so your staff doesn't have to. Try it free for 30 days." />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="FaxFlow — Stop sorting faxes by hand" />
-  <meta property="og:description" content="FaxFlow uses AI to read, sort, and act on incoming medical faxes so your staff doesn't have to. Now accepting pilot partners." />
+  <meta property="og:description" content="FaxFlow uses AI to read, sort, and act on incoming medical faxes so your staff doesn't have to. Try it free for 30 days." />
   <meta property="og:url" content="https://www.topsoftware.tech/faxflow/" />
   <meta property="og:site_name" content="TopSoftware" />
   <!-- TODO: Add og:image once a synthetic share image is available, e.g. faxflow-og-share.png -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="FaxFlow — Stop sorting faxes by hand" />
-  <meta name="twitter:description" content="AI that reads, sorts, and acts on incoming medical faxes. Built with healthcare privacy requirements in mind. Now accepting pilot partners." />
+  <meta name="twitter:description" content="AI that reads, sorts, and acts on incoming medical faxes. Built with healthcare privacy requirements in mind. Try it free for 30 days." />
 
   <!-- Google Fonts -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" />
@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
   <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
-  <link rel="stylesheet" href="{% static 'faxflow.css' %}" />
+  <link rel="stylesheet" href="{% static 'faxflow.css' %}?v=2" />
   <script src="{% static 'js/navbar.js' %}"></script>
 </head>
 <body>
@@ -41,13 +41,17 @@
 
   <!-- Hero -->
   <section class="modern-hero" aria-labelledby="faxflow-hero-heading">
-    <span class="faxflow-badge">Now accepting pilot partners</span>
+    <span class="faxflow-badge">Try it free for 30 days</span>
     <h1 id="faxflow-hero-heading">Stop sorting faxes by hand.</h1>
-    <p>FaxFlow uses AI to read, sort, and act on incoming medical faxes so your staff doesn't have to.</p>
+    <p>FaxFlow uses AI to read and sort incoming medical faxes, then puts every referral in a queue so your staff can book the appointment in a click. It works alongside the EHR you already use.</p>
     <div class="faxflow-hero-actions">
       <a href="#demo" class="modern-btn">Watch the demo</a>
-      <a href="#pilot" class="modern-btn modern-btn-outline">Request a pilot</a>
+      <a href="#trial" class="modern-btn modern-btn-outline">Start a free trial</a>
     </div>
+    <p class="faxflow-hero-contact">
+      Questions? Call <a href="tel:7608011172">(760) 801-1172</a>
+      or email <a href="mailto:isaacchaidez@topsoftware.tech">isaacchaidez@topsoftware.tech</a>
+    </p>
     <div class="faxflow-share">
       <button type="button" class="faxflow-share-btn" id="faxflow-copy-link" aria-live="polite">
         Copy link to share
@@ -120,8 +124,8 @@
           <p>Links related faxes for the same patient so nothing gets scattered.</p>
         </article>
         <article class="feature-card">
-          <h3>Scheduling support</h3>
-          <p>Help schedule and cancel appointments from the same workflow.</p>
+          <h3>Appointment scheduling</h3>
+          <p>Every referral lands in a schedule queue. Your staff books the appointment right there, and can cancel it from the same screen.</p>
         </article>
         <article class="feature-card">
           <h3>Searchable dashboard</h3>
@@ -188,12 +192,24 @@
       </p>
     </section>
 
-    <!-- Pilot / contact -->
-    <section id="pilot" class="glass-card faxflow-section mb-3" aria-labelledby="pilot-heading">
-      <h2 id="pilot-heading" class="modern-title">Request a pilot</h2>
+    <!-- PRICE / PLAN BLOCK GOES HERE (placeholder).
+         The monthly price is not decided yet. When it is, add the plan and price section
+         in this spot, between "Who it's for" and the free trial form. Do not publish a
+         price until the owner confirms it. -->
+
+    <!-- Free trial / contact -->
+    <section id="trial" class="glass-card faxflow-section mb-3" aria-labelledby="trial-heading">
+      <h2 id="trial-heading" class="modern-title">Start a free trial</h2>
       <p class="modern-subtitle">
-        We're looking for offices to try FaxFlow. Built with healthcare privacy requirements in mind —
+        Try it free for 30 days. If it saves your front desk time, it's a monthly fee after that. If not, you walk away.
+      </p>
+      <p class="modern-subtitle">
+        Built with healthcare privacy requirements in mind —
         HIPAA-compliant infrastructure and Business Associate Agreements are part of onboarding before any real patient data is processed.
+      </p>
+      <p class="faxflow-contact-line">
+        Rather talk to a person? Call <a href="tel:7608011172">(760) 801-1172</a>
+        or email <a href="mailto:isaacchaidez@topsoftware.tech">isaacchaidez@topsoftware.tech</a>.
       </p>
 
       {% if messages %}
@@ -205,10 +221,10 @@
       {% endif %}
 
       <p class="faxflow-privacy-note" role="note">
-        Do <strong>not</strong> include patient information in this form. Share only details about your office workflow.
+        Do <strong>not</strong> include patient information in this form. Share only details about your office.
       </p>
 
-      <form class="modern-form" method="post" action="{% url 'faxflow' %}#pilot" novalidate>
+      <form class="modern-form" method="post" action="{% url 'faxflow' %}#trial" novalidate>
         {% csrf_token %}
 
         <div class="form-group">
@@ -224,24 +240,24 @@
         </div>
 
         <div class="form-group">
-          <label for="id_email">Email</label>
-          <input required type="email" name="email" id="id_email" placeholder="Work email" autocomplete="email" value="{{ form.email.value|default:'' }}">
-          {% if form.email.errors %}<p class="modern-text" style="color: var(--error-color);">{{ form.email.errors.0 }}</p>{% endif %}
-        </div>
-
-        <div class="form-group">
           <label for="id_phone">Phone</label>
           <input required type="tel" name="phone" id="id_phone" placeholder="Phone number" autocomplete="tel" value="{{ form.phone.value|default:'' }}">
           {% if form.phone.errors %}<p class="modern-text" style="color: var(--error-color);">{{ form.phone.errors.0 }}</p>{% endif %}
         </div>
 
         <div class="form-group">
-          <label for="id_workflow">Tell us about your fax workflow</label>
-          <textarea required name="workflow" id="id_workflow" rows="5" placeholder="How many faxes do you get? Who handles them today?">{{ form.workflow.value|default:'' }}</textarea>
-          {% if form.workflow.errors %}<p class="modern-text" style="color: var(--error-color);">{{ form.workflow.errors.0 }}</p>{% endif %}
+          <label for="id_email">Email (optional)</label>
+          <input type="email" name="email" id="id_email" placeholder="Work email" autocomplete="email" value="{{ form.email.value|default:'' }}">
+          {% if form.email.errors %}<p class="modern-text" style="color: var(--error-color);">{{ form.email.errors.0 }}</p>{% endif %}
         </div>
 
-        <button class="modern-btn" type="submit" style="width: 100%;">Request a pilot</button>
+        <div class="form-group">
+          <label for="id_notes">Anything we should know? (optional)</label>
+          <textarea name="notes" id="id_notes" rows="3" maxlength="1000" placeholder="For example, the best time to call. No patient information, please.">{{ form.notes.value|default:'' }}</textarea>
+          {% if form.notes.errors %}<p class="modern-text" style="color: var(--error-color);">{{ form.notes.errors.0 }}</p>{% endif %}
+        </div>
+
+        <button class="modern-btn" type="submit" style="width: 100%;">Start a free trial</button>
       </form>
     </section>
 
@@ -258,16 +274,16 @@
           <p>No. FaxFlow works with the faxes your office already receives. It does not replace your fax line or fax machine — it helps your team process what comes in.</p>
         </details>
         <details>
-          <summary>Does it connect to our EHR?</summary>
-          <p>EHR connections are planned as part of pilot and onboarding discussions. What's available depends on your system and setup — we'll talk through that with each pilot partner.</p>
+          <summary>We already have an EHR. Does FaxFlow work with it?</summary>
+          <p>FaxFlow is built for offices that already have an EHR. It sits in front of it and handles the fax pile: reading, sorting, matching the patient and queuing referrals for scheduling. You don't need to change systems to start. A direct connection into your EHR is planned and not built yet.</p>
         </details>
         <details>
           <summary>How is patient data handled?</summary>
-          <p>FaxFlow is a pilot-stage product built with healthcare privacy requirements in mind. HIPAA-compliant infrastructure and Business Associate Agreements are part of onboarding before any real patient data is processed.</p>
+          <p>FaxFlow is built with healthcare privacy requirements in mind. HIPAA-compliant infrastructure and Business Associate Agreements are part of onboarding before any real patient data is processed.</p>
         </details>
         <details>
           <summary>How do we get started?</summary>
-          <p>Use the pilot request form on this page. Tell us about your office and fax volume — without including patient information — and we'll follow up to discuss next steps.</p>
+          <p>Fill out the free trial form on this page, or call (760) 801-1172. Try it free for 30 days. If it saves your front desk time, it's a monthly fee after that. If not, you walk away. Please don't include patient information in the form.</p>
         </details>
       </div>
     </section>
