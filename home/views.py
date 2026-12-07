@@ -26,6 +26,7 @@ SITEMAP_URL_NAMES = [
     "faxflow",
     "pricing",
     "portfolio",
+    "media_portfolio",
     "contact",
     "sales_application",
     "privacy",

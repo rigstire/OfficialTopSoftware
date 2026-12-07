@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo &amp; Video - TopSoftware</title>
+  <meta name="description" content="Event videography, studio production, live multi-camera switching, photography and video editing by TopSoftware.">
+  <!-- Google Fonts: Using Montserrat with weights 300,400,700 -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/corestyles.css' %}">
+  <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4">
+  <script src="{% static 'js/navbar.js' %}"></script>
+  <style>
+    /* Overall Page Styles */
+    body {
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      font-family: "SuisseIntl", "Montserrat", sans-serif;
+      line-height: 1.6;
+    }
+    /* Hero Section */
+    .hero {
+      padding: 140px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 96px;         /* Large size */
+      font-style: italic;       /* Italic styling */
+      text-transform: uppercase;
+      margin: 60px 0 60px;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+      font-weight: 400;
+    }
+    @media (max-width: 1024px) {
+      .hero h1 {
+        font-size: 72px;
+        margin: 42px 0 42px;
+      }
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    /* Project Container */
+    .project-container {
+      width: 100%;
+    }
+    /* Project Sections */
+    .project-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      border-bottom: 1px solid #222;
+    }
+    .project-container .project-section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .project-image,
+    .project-info {
+      flex: 1;
+      padding: 20px;
+    }
+    .project-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .project-info .project-category {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+    .project-info h2 {
+      font-size: 2.5rem;
+      margin: 10px 0;
+      text-transform: uppercase;
+    }
+    .project-info p {
+      font-size: 1.1rem;
+      margin: 15px 0;
+    }
+    .project-info .project-services {
+      margin: 20px 0;
+      font-style: italic;
+      color: #ccc;
+    }
+    .project-info .project-read-more {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #fff;
+      color: #000;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .project-info .project-read-more:hover {
+      background: #ccc;
+      color: #000;
+    }
+    @media (max-width: 768px) {
+      .project-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .project-container .project-section:nth-child(even) {
+        flex-direction: column;
+      }
+    }
+    
+    /* Photo and video cards */
+    .media-thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      background: #000;
+    }
+    video.media-thumb { object-fit: contain; }
+    .media-intro {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+    .media-intro img {
+      width: 44%;
+      max-width: 460px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .media-intro p { margin: 0 0 1rem 0; color: #475569; font-size: 1.1rem; }
+    .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 768px) {
+      .media-intro { flex-direction: column; text-align: center; gap: 1.25rem; }
+      .media-intro img { width: 100%; max-width: none; }
+      .media-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Mobile navigation is handled by navbar.css and navbar.js */
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <!-- Modern Hero Section -->
+  <section class="modern-hero">
+    <h1>Photo &amp; Video</h1>
+    <p>
+      Event videography, studio production, live multi-camera switching, photography and video editing. We bring the cameras, lights and crew, and hand you finished work.
+    </p>
+  </section>
+
+  <div class="modern-container">
+    <div class="glass-card">
+      <h2 class="modern-title">Our Photo &amp; Video Work</h2>
+      <p class="modern-subtitle">A look at real shoots, from conference stages to the studio</p>
+
+      <div class="media-intro">
+        <img src="{% static 'media/isaac-shooting.jpg' %}" alt="Isaac Chaidez of TopSoftware photographing a conference with a telephoto lens" width="1057" height="705">
+        <div>
+          <p>Shoots are led by Isaac Chaidez, TopSoftware's president and co-owner, who works behind the camera himself.</p>
+          <p>Tell us the date, the place and what you need covered, and we'll plan the cameras and crew around it.</p>
+          <a href="{% url 'contact' %}" class="modern-btn">Ask about a shoot</a>
+        </div>
+      </div>
+
+      <div class="modern-grid media-grid">
+        {% for section in sections %}{% for card in section.cards %}
+        <div class="feature-card">
+          {% if card.video %}
+          <video class="media-thumb" controls muted playsinline preload="none" poster="{% static card.poster %}" aria-label="{{ card.title }}">
+            <source src="{% static card.video %}" type="video/mp4">
+          </video>
+          {% else %}
+          <img class="media-thumb" src="{% static card.image %}" alt="{{ card.title }}" loading="lazy" width="1179" height="786">
+          {% endif %}
+          <div style="text-align: left;">
+            <span style="font-size: 0.9rem; color: #8b5cf6; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">{{ section.tag }}</span>
+            <h3 style="margin: 0.5rem 0; font-size: 1.5rem;">{{ card.title }}</h3>
+            <p>{{ card.text }}</p>
+            <a href="{% url 'contact' %}" class="modern-btn">Ask about a shoot</a>
+          </div>
+        </div>
+        {% endfor %}{% endfor %}
+      </div>
+
+      <div class="text-center mt-3">
+        <p style="margin-bottom: 1rem; color: #475569; font-size: 1.1rem;">
+          Call <a href="tel:+17608011172" style="color: inherit; text-decoration: underline;">(760) 801-1172</a>
+          or email <a href="mailto:isaacchaidez@topsoftware.tech" style="color: inherit; text-decoration: underline;">isaacchaidez@topsoftware.tech</a>
+        </p>
+        <a href="{% url 'contact' %}" class="modern-btn modern-btn-outline">Ask about a shoot</a>
+      </div>
+    </div>
+  </div>
+
+  {% include 'footer.html' %}
+</body>
+</html>
