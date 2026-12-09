@@ -18,6 +18,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include
 from django.conf.urls.static import static
+from faxflow.views import faxflow_view
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('contact/',include("contact.urls")),
@@ -27,6 +28,7 @@ urlpatterns = [
     path('payments/',include("payments.urls")),
     path('sales/', include("sales_application.urls")),
     path('faxflow/', include("faxflow.urls")),
+    path('tophealthcare/', faxflow_view, name='tophealthcare'),
 
 ]
 
