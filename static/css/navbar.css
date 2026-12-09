@@ -222,8 +222,8 @@
   }
   
   .mobile-nav-menu li a {
-    font-size: 1.4rem !important;
-    padding: 18px 30px !important;
+    font-size: 1.15rem !important;
+    padding: 14px 12px !important;
   }
 }
 
@@ -250,9 +250,10 @@
 /* Touch-friendly improvements */
 @media screen and (hover: none) and (pointer: coarse) {
   .mobile-nav-menu li a {
-    padding: 24px 40px !important;
-    font-size: 1.7rem !important;
-    min-height: 60px !important;
+    padding: 6px 12px !important;
+    font-size: 1.15rem !important;
+    min-height: 44px !important;
+    white-space: nowrap !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -270,3 +271,13 @@
     font-size: 3rem !important;
   }
 } 
+
+/* Mobile menu: wide enough for the longest item, and scrolls inside the screen */
+.mobile-nav {
+  width: 220px !important;
+  max-width: calc(100vw - 20px) !important;
+}
+
+.mobile-nav.active {
+  max-height: calc(100vh - 80px) !important;
+}
