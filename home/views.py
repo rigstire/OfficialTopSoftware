@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -17,6 +19,17 @@ def privacy_view(request):
 
 def terms_view(request):
     return render(request, "terms.html")
+
+
+# Sign Now: a standalone signing page. The file is served exactly as written
+# (not run through the template engine) so its script is not altered.
+SIGN_NOW_FILE = Path(__file__).resolve().parent / "sign_now" / "sign-now.html"
+
+
+def sign_now_view(request):
+    return HttpResponse(
+        SIGN_NOW_FILE.read_bytes(), content_type="text/html; charset=utf-8"
+    )
 
 
 # Public pages listed for search engines (URL names). Payment pages are left out on purpose.
