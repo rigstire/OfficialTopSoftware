@@ -2,6 +2,8 @@ from pathlib import Path
 
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.template.loader import render_to_string
+from django.templatetags.static import static
 from django.urls import reverse
 
 
@@ -21,15 +23,31 @@ def terms_view(request):
     return render(request, "terms.html")
 
 
-# Sign Now: a standalone signing page. The file is served exactly as written
-# (not run through the template engine) so its script is not altered.
+# Sign Now: a standalone signing page. The file itself is served as written
+# (not run through the template engine) so its script is not altered; the
+# shared site menu is added around it.
 SIGN_NOW_FILE = Path(__file__).resolve().parent / "sign_now" / "sign-now.html"
+
+SIGN_NOW_HEAD = """
+  <link rel="stylesheet" href="{css}?v=5" />
+  <script src="{js}"></script>
+  <style>
+    .navbar{{background:#0b0b14 !important}}
+    .sign-overlay{{z-index:3000 !important}}
+  </style>
+</head>"""
 
 
 def sign_now_view(request):
-    return HttpResponse(
-        SIGN_NOW_FILE.read_bytes(), content_type="text/html; charset=utf-8"
+    page = SIGN_NOW_FILE.read_text(encoding="utf-8")
+    head = SIGN_NOW_HEAD.format(
+        css=static("css/navbar.css"), js=static("js/navbar.js")
     )
+    navbar = render_to_string("navbar.html", request=request)
+    page = page.replace("</head>", head, 1)
+    marker = '<body data-business="allhome">'
+    page = page.replace(marker, marker + "\n" + navbar, 1)
+    return HttpResponse(page, content_type="text/html; charset=utf-8")
 
 
 # Public pages listed for search engines (URL names). Payment pages are left out on purpose.
