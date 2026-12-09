@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sign Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e8ebf0;
+    --surface:#ffffff;
+    --surface-2:#f3f5f8;
+    --ink:#171b23;
+    --muted:#5c6575;
+    --line:#d6dce5;
+    --accent:#c2410c;
+    --accent-soft:#fdeee4;
+    --accent-ink:#ffffff;
+    --danger:#b42318;
+    --ok:#067647;
+    --ok-soft:#e6f4ec;
+    --paper:#ffffff;
+    --paper-ink:#1c1f26;
+    --paper-muted:#6a7280;
+    --shadow:0 18px 45px rgba(23,27,35,.14), 0 2px 8px rgba(23,27,35,.08);
+    --radius:16px;
+  }
+  body[data-business="topsoftware"]{
+    --accent:#4338ca;
+    --accent-soft:#e9e8fd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10131a;
+      --surface:#1a1f2a;
+      --surface-2:#222836;
+      --ink:#f0f2f7;
+      --muted:#a5aebf;
+      --line:#313a4d;
+      --accent-soft:#3a2417;
+      --ok-soft:#123527;
+      --shadow:0 18px 45px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
+    }
+    body[data-business="topsoftware"]{ --accent-soft:#27245c; }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .25s ease;
+  }
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+
+  .intro{max-width:640px;margin:6px 0 18px}
+  .intro h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
+  .intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+
+  /* Business switcher */
+  .switcher{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin:0 0 22px;
+  }
+  .switcher button{
+    appearance:none;border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:var(--radius);
+    padding:16px;text-align:left;min-height:76px;
+    display:flex;flex-direction:column;gap:3px;justify-content:center;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .switcher .biz-name{font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .switcher .biz-sub{font-size:13.5px;color:var(--muted);line-height:1.35}
+  .switcher .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .switcher [data-biz="allhome"] .dot{background:#c2410c}
+  .switcher [data-biz="topsoftware"] .dot{background:#4338ca}
+  .switcher button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .switcher button[aria-pressed="true"] .biz-sub{color:var(--ink);opacity:.75}
+
+  .layout{display:grid;gap:22px}
+  @media (min-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+    .preview-col{position:sticky;top:20px}
+  }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;margin-bottom:22px;
+  }
+  .step-head{display:flex;align-items:center;gap:11px;margin:0 0 16px}
+  .step-num{
+    width:30px;height:30px;border-radius:50%;flex:none;
+    background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-weight:800;font-size:15px;
+  }
+  .step-head h2{font-size:18px;margin:0;letter-spacing:-.01em}
+  .step-head p{margin:1px 0 0;color:var(--muted);font-size:13.5px}
+
+  label.field{display:block;margin-bottom:16px}
+  label.field:last-child{margin-bottom:0}
+  .field-label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--surface-2);color:var(--ink);
+    padding:13px 14px;font-size:17px;line-height:1.4;min-height:52px;
+  }
+  .field textarea{resize:vertical;min-height:96px}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.75}
+  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--danger)}
+  .price-wrap{position:relative}
+  .price-wrap .dollar{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    font-size:17px;font-weight:700;color:var(--muted);pointer-events:none;
+  }
+  .price-wrap input{padding-left:32px}
+
+  /* Paper preview */
+  .paper{
+    background:var(--paper);color:var(--paper-ink);
+    border-radius:6px;box-shadow:var(--shadow);
+    padding:34px 30px 30px;
+    font-family:"Newsreader",Georgia,serif;
+  }
+  .paper-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .paper-biz{font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--accent)}
+  .paper-date{font-size:14.5px;color:var(--paper-muted)}
+  .paper h3{font-size:26px;margin:16px 0 4px;font-weight:600;letter-spacing:-.01em}
+  .paper-rule{height:2px;background:var(--paper-ink);opacity:.85;margin:12px 0 20px}
+  .paper-row{margin-bottom:16px}
+  .paper-row .k{
+    font-family:"Libre Franklin",sans-serif;font-size:11.5px;font-weight:700;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--paper-muted);margin-bottom:3px;
+  }
+  .paper-row .v{font-size:19px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+  .paper-row .v.empty{color:#b3bac5}
+  .paper-price{font-size:24px;font-weight:600}
+  .paper-agree{font-size:16.5px;line-height:1.55;color:#3c424e;margin:22px 0 8px}
+  .paper-sig{margin-top:26px}
+  .paper-sig img{display:none;max-width:280px;max-height:92px}
+  .paper-sig .sig-line{border-bottom:1.5px solid var(--paper-ink);height:56px;display:flex;align-items:flex-end}
+  .paper-sig.has-sig .sig-line{height:auto;border-bottom:1.5px solid var(--paper-ink)}
+  .paper-sig.has-sig img{display:block}
+  .paper-sig .sig-caption{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:"Libre Franklin",sans-serif;font-size:13px;color:var(--paper-muted);margin-top:7px;
+  }
+
+  /* Signature pad */
+  .pad-wrap{position:relative}
+  canvas#pad{
+    display:block;width:100%;height:230px;
+    background:#ffffff;border:1.5px solid var(--line);border-radius:12px;
+    touch-action:none;cursor:crosshair;
+  }
+  canvas#pad.invalid{border-color:var(--danger)}
+  .pad-hint{
+    position:absolute;inset:0;display:grid;place-items:center;
+    color:#9aa3b2;font-size:17px;font-weight:600;pointer-events:none;
+    text-align:center;padding:20px;
+  }
+  .pad-baseline{
+    position:absolute;left:26px;right:26px;bottom:44px;
+    border-bottom:2px dashed #c9d1dd;pointer-events:none;
+  }
+  .pad-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .pad-actions .note{color:var(--muted);font-size:13.5px}
+  .btn-clear{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px;
+  }
+
+  .status{display:none;border-radius:12px;padding:13px 15px;font-size:15px;line-height:1.45;margin-bottom:16px}
+  .status.show{display:block}
+  .status.error{background:#fdecea;color:#7a1d15;border:1px solid #f3c2bc}
+  .status.ok{background:var(--ok-soft);color:var(--ink);border:1px solid var(--ok)}
+  @media (prefers-color-scheme: dark){
+    .status.error{background:#3d1712;color:#f5c6c0;border-color:#7a2d24}
+  }
+
+  .actions{display:grid;gap:10px}
+  .btn-download{
+    appearance:none;border:none;border-radius:14px;
+    background:var(--accent);color:var(--accent-ink);
+    font-size:17.5px;font-weight:800;padding:17px 20px;min-height:60px;width:100%;
+  }
+  .btn-download:active{transform:translateY(1px)}
+  .btn-new{
+    appearance:none;border:1.5px solid var(--line);background:transparent;
+    color:var(--ink);border-radius:14px;font-size:15.5px;font-weight:700;
+    padding:13px 20px;min-height:50px;width:100%;
+  }
+  .fineprint{color:var(--muted);font-size:13px;line-height:1.5;margin:14px 2px 0;text-align:center}
+
+  /* Upload a customer form */
+  .upload-box{
+    border:1.5px dashed var(--line);border-radius:12px;
+    padding:15px;margin-bottom:16px;background:var(--surface-2);
+  }
+  .upload-box strong{font-size:15.5px}
+  .upload-box p{margin:4px 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+  .btn-upload{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--accent);color:var(--accent);
+    border-radius:999px;padding:10px 20px;font-weight:800;min-height:46px;cursor:pointer;
+    background:var(--surface);
+  }
+  .upload-file{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:12px;font-size:14.5px;font-weight:700;word-break:break-all;
+  }
+  .upload-file button{
+    appearance:none;border:none;background:none;color:var(--danger);
+    font-weight:700;min-height:40px;padding:6px 4px;flex:none;
+  }
+  .sig-pos{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:700}
+  .sig-pos button{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;font-size:13.5px;
+  }
+  .sig-pos button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin:4px 0 16px}
+  .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+  .btn-hand{
+    appearance:none;border:none;border-radius:14px;width:100%;
+    background:var(--ink);color:var(--bg);
+    font-size:16.5px;font-weight:800;padding:15px 18px;min-height:56px;margin-top:18px;
+  }
+
+  /* Uploaded form preview */
+  .form-preview{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  }
+  .form-preview-head{font-weight:800;font-size:15.5px;margin-bottom:12px;word-break:break-all}
+  .form-img-wrap{position:relative}
+  .form-img-wrap>img:first-child{width:100%;display:block;border:1px solid var(--line);border-radius:6px}
+  #form-sig-overlay{
+    position:absolute;bottom:3%;width:38%;mix-blend-mode:multiply;pointer-events:none;
+  }
+  #form-sig-overlay.pos-left{left:4%}
+  #form-sig-overlay.pos-center{left:31%}
+  #form-sig-overlay.pos-right{right:4%}
+  #form-pdf{width:100%;height:560px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .form-note{color:var(--muted);font-size:13.5px;line-height:1.5;margin:12px 0 0}
+
+  /* Hand-the-phone signing screen */
+  .sign-overlay{
+    position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);
+    overflow-y:auto;
+    padding:18px 16px max(24px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay-inner{max-width:640px;margin:0 auto}
+  .btn-back{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px;
+  }
+  .overlay-biz{color:var(--accent);font-weight:800;font-size:17px;margin:20px 0 2px}
+  .sign-overlay h2{font-size:30px;margin:0 0 12px;letter-spacing:-.02em}
+  .overlay-summary{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;font-size:16px;line-height:1.55;white-space:pre-line;margin-bottom:16px;
+    word-break:break-word;
+  }
+  #overlay-form-img{width:100%;max-height:30vh;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+  .sign-overlay canvas#pad{height:min(42vh,340px)}
+  .overlay-status{min-height:22px;color:var(--danger);font-weight:700;font-size:15px;margin:10px 0 0}
+  .overlay-actions{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px;align-items:stretch}
+  .overlay-actions .btn-clear{min-height:60px;padding:10px 20px}
+
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 40px}
+    .card{padding:17px 15px}
+    .paper{padding:26px 20px 24px}
+    .switcher button{padding:14px 13px;min-height:72px}
+    .switcher .biz-name{font-size:17px}
+    canvas#pad{height:210px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body data-business="allhome">
+<main class="wrap">
+
+  <div class="intro">
+    <h1>Sign Now</h1>
+    <p>Fill in the job, hand them the phone, and they sign right here. Then download the signed copy.</p>
+  </div>
+
+  <div class="switcher" role="group" aria-label="Choose business">
+    <button type="button" data-biz="allhome" aria-pressed="true">
+      <span class="biz-name"><span class="dot" aria-hidden="true"></span>All Home</span>
+      <span class="biz-sub">Home services contract</span>
+    </button>
+    <button type="button" data-biz="topsoftware" aria-pressed="false">
+      <span class="biz-name"><span class="dot" aria-hidden="true"></span>TopSoftware</span>
+      <span class="biz-sub">Software &amp; website contract</span>
+    </button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- Step 1: details -->
+      <section class="card" aria-labelledby="details-h">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="details-h">Fill in the details</h2>
+            <p id="details-sub">For the All Home contract.</p>
+          </div>
+        </div>
+
+        <div class="upload-box">
+          <strong>Have a form for this customer?</strong>
+          <p>Upload their PDF, or a photo of the form, and they sign right on it.</p>
+          <label class="btn-upload" for="f-upload">Upload form</label>
+          <input id="f-upload" type="file" accept="application/pdf,image/*" hidden />
+          <div class="upload-file" id="upload-file" hidden>
+            <span id="upload-name"></span>
+            <button type="button" id="btn-remove-upload">Remove</button>
+          </div>
+          <div class="sig-pos" id="sig-pos" hidden>
+            <span>Signature goes:</span>
+            <button type="button" data-pos="left" aria-pressed="true">Bottom left</button>
+            <button type="button" data-pos="center" aria-pressed="false">Bottom center</button>
+            <button type="button" data-pos="right" aria-pressed="false">Bottom right</button>
+          </div>
+        </div>
+
+        <div class="divider"><span>or fill in</span></div>
+
+        <label class="field">
+          <span class="field-label">Customer name</span>
+          <input id="f-name" type="text" autocomplete="name" placeholder="e.g. Maria Garcia" />
+        </label>
+
+        <label class="field">
+          <span class="field-label" id="work-label">Reason for work</span>
+          <textarea id="f-work" placeholder="What work is being done?"></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Price</span>
+          <span class="price-wrap">
+            <span class="dollar" aria-hidden="true">$</span>
+            <input id="f-price" type="text" inputmode="decimal" placeholder="0.00" aria-label="Price in dollars" />
+          </span>
+        </label>
+
+        <button type="button" class="btn-hand" id="btn-hand">Ready — hand phone to customer</button>
+      </section>
+
+      <!-- Step 2: signature -->
+      <section class="card" aria-labelledby="sign-h">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="sign-h">Customer signs here</h2>
+            <p>Hand them the phone — sign with a finger.</p>
+          </div>
+        </div>
+
+        <div id="pad-slot">
+        <div class="pad-wrap" id="pad-wrap">
+          <canvas id="pad" width="1000" height="460" aria-label="Signature pad. Draw your signature here."></canvas>
+          <div class="pad-baseline" aria-hidden="true"></div>
+          <div class="pad-hint" id="pad-hint">Sign here</div>
+        </div>
+        </div>
+        <div class="pad-actions">
+          <span class="note" id="pad-note">Not signed yet</span>
+          <button type="button" class="btn-clear" id="btn-clear">Clear signature</button>
+        </div>
+      </section>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-download" id="btn-download">Download signed PDF</button>
+        <button type="button" class="btn-new" id="btn-new">Start a new customer</button>
+      </div>
+      <p class="fineprint">The signed PDF downloads to this device. Send it to the customer or keep it with the job.</p>
+    </div>
+
+    <!-- Live contract preview -->
+    <div class="preview-col">
+      <div class="form-preview" id="form-preview" hidden>
+        <div class="form-preview-head" id="form-preview-title">Customer form</div>
+        <div class="form-img-wrap" id="form-img-wrap" hidden>
+          <img id="form-img" alt="Uploaded customer form" />
+          <img id="form-sig-overlay" alt="" hidden />
+        </div>
+        <iframe id="form-pdf" title="Uploaded customer form" hidden></iframe>
+        <p class="form-note" id="form-note"></p>
+      </div>
+      <div class="paper" id="paper" aria-label="Contract preview">
+        <div class="paper-top">
+          <span class="paper-biz" id="p-biz">All Home</span>
+          <span class="paper-date" id="p-date"></span>
+        </div>
+        <h3>Agreement</h3>
+        <div class="paper-rule"></div>
+
+        <div class="paper-row">
+          <div class="k">Customer</div>
+          <div class="v empty" id="p-name">Customer name</div>
+        </div>
+        <div class="paper-row">
+          <div class="k" id="p-work-k">Reason for work</div>
+          <div class="v empty" id="p-work">Work to be done</div>
+        </div>
+        <div class="paper-row">
+          <div class="k">Price</div>
+          <div class="v paper-price empty" id="p-price">$0.00</div>
+        </div>
+
+        <p class="paper-agree" id="p-agree">By signing below, the customer agrees to the work and price listed above.</p>
+
+        <div class="paper-sig" id="p-sig">
+          <div class="sig-line"><img id="p-sig-img" alt="Customer signature" /></div>
+          <div class="sig-caption">
+            <span id="p-sig-name">Customer signature</span>
+            <span id="p-sig-date"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="sign-overlay" id="sign-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-h">
+  <div class="overlay-inner">
+    <button type="button" class="btn-back" id="btn-overlay-back">&larr; Back</button>
+    <p class="overlay-biz" id="overlay-biz"></p>
+    <h2 id="overlay-h">Please sign below</h2>
+    <div class="overlay-summary" id="overlay-summary"></div>
+    <img id="overlay-form-img" alt="Customer form" hidden />
+    <div id="overlay-pad-slot"></div>
+    <p class="overlay-status" id="overlay-status" aria-live="polite"></p>
+    <div class="overlay-actions">
+      <button type="button" class="btn-clear" id="btn-overlay-clear">Clear</button>
+      <button type="button" class="btn-download" id="btn-overlay-done">Done signing</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var BUSINESSES = {
+    allhome: {
+      name: "All Home",
+      workLabel: "Reason for work",
+      workPlaceholder: "What work is being done? e.g. Roof repair over the garage",
+      detailsSub: "For the All Home contract."
+    },
+    topsoftware: {
+      name: "TopSoftware",
+      workLabel: "Reason for work",
+      workPlaceholder: "What work is being done? e.g. New website for the practice",
+      detailsSub: "For the TopSoftware contract."
+    }
+  };
+
+  function todayLabel(){
+    return new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  }
+
+  // Independent in-memory state per business, kept while switching tabs.
+  function blankState(){ return {name:"",work:"",price:"",sigData:null,signed:false,strokes:[],upload:null,sigPos:"left"}; }
+  var state = { allhome: blankState(), topsoftware: blankState() };
+  var current = "allhome";
+
+  var els = {
+    name: document.getElementById("f-name"),
+    work: document.getElementById("f-work"),
+    price: document.getElementById("f-price"),
+    workLabel: document.getElementById("work-label"),
+    detailsSub: document.getElementById("details-sub"),
+    pad: document.getElementById("pad"),
+    padHint: document.getElementById("pad-hint"),
+    padNote: document.getElementById("pad-note"),
+    status: document.getElementById("status"),
+    pBiz: document.getElementById("p-biz"),
+    pDate: document.getElementById("p-date"),
+    pName: document.getElementById("p-name"),
+    pWorkK: document.getElementById("p-work-k"),
+    pWork: document.getElementById("p-work"),
+    pPrice: document.getElementById("p-price"),
+    pSig: document.getElementById("p-sig"),
+    pSigImg: document.getElementById("p-sig-img"),
+    pSigName: document.getElementById("p-sig-name"),
+    pSigDate: document.getElementById("p-sig-date"),
+    upload: document.getElementById("f-upload"),
+    uploadFile: document.getElementById("upload-file"),
+    uploadName: document.getElementById("upload-name"),
+    sigPos: document.getElementById("sig-pos"),
+    paper: document.getElementById("paper"),
+    formPreview: document.getElementById("form-preview"),
+    formPreviewTitle: document.getElementById("form-preview-title"),
+    formImgWrap: document.getElementById("form-img-wrap"),
+    formImg: document.getElementById("form-img"),
+    formSigOverlay: document.getElementById("form-sig-overlay"),
+    formPdf: document.getElementById("form-pdf"),
+    formNote: document.getElementById("form-note"),
+    padSlot: document.getElementById("pad-slot"),
+    padWrap: document.getElementById("pad-wrap"),
+    overlay: document.getElementById("sign-overlay"),
+    overlayBiz: document.getElementById("overlay-biz"),
+    overlaySummary: document.getElementById("overlay-summary"),
+    overlayFormImg: document.getElementById("overlay-form-img"),
+    overlayPadSlot: document.getElementById("overlay-pad-slot"),
+    overlayStatus: document.getElementById("overlay-status")
+  };
+  var switchButtons = Array.prototype.slice.call(document.querySelectorAll(".switcher button"));
+
+  function formatPrice(raw){
+    var n = parseFloat(String(raw).replace(/[^0-9.]/g,""));
+    if (isNaN(n)) return null;
+    return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+
+  function setStatus(msg, kind){
+    els.status.textContent = msg || "";
+    els.status.className = "status" + (msg ? " show " + kind : "");
+  }
+
+  /* ---------- Signature pad ---------- */
+  var ctx = els.pad.getContext("2d");
+  var drawing = false, last = null, lastMid = null, currentStroke = null;
+
+  function clearPadCanvas(){
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0,0,els.pad.width,els.pad.height);
+  }
+  clearPadCanvas();
+
+  function padPoint(e){
+    var r = els.pad.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (els.pad.width / r.width),
+      y: (e.clientY - r.top) * (els.pad.height / r.height),
+      scale: els.pad.width / r.width
+    };
+  }
+
+  function markSigned(){
+    var s = state[current];
+    if (!s.signed){
+      s.signed = true;
+      els.padHint.style.display = "none";
+      els.pad.classList.remove("invalid");
+      els.padNote.textContent = "Signed";
+    }
+  }
+
+  els.pad.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    els.pad.setPointerCapture(e.pointerId);
+    drawing = true;
+    last = padPoint(e);
+    lastMid = last;
+    currentStroke = [last];
+    // A dot, so a tap still leaves a mark.
+    ctx.fillStyle = "#1c1f26";
+    ctx.beginPath();
+    ctx.arc(last.x, last.y, 1.6 * last.scale, 0, Math.PI * 2);
+    ctx.fill();
+    markSigned();
+  });
+  els.pad.addEventListener("pointermove", function(e){
+    if (!drawing) return;
+    e.preventDefault();
+    var p = padPoint(e);
+    var mid = { x:(last.x + p.x)/2, y:(last.y + p.y)/2 };
+    ctx.strokeStyle = "#1c1f26";
+    ctx.lineWidth = 2.8 * p.scale;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(lastMid.x, lastMid.y);
+    ctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
+    ctx.stroke();
+    last = p;
+    lastMid = mid;
+    if (currentStroke) currentStroke.push(p);
+  });
+  function endStroke(){
+    if (!drawing) return;
+    drawing = false;
+    if (currentStroke && currentStroke.length) state[current].strokes.push(currentStroke);
+    currentStroke = null;
+    saveSignature();
+    render();
+  }
+
+  function drawStrokes(context){
+    context.strokeStyle = "#1c1f26";
+    context.fillStyle = "#1c1f26";
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    state[current].strokes.forEach(function(stroke){
+      if (!stroke.length) return;
+      if (stroke.length === 1){
+        context.beginPath();
+        context.arc(stroke[0].x, stroke[0].y, 1.6 * stroke[0].scale, 0, Math.PI * 2);
+        context.fill();
+        return;
+      }
+      context.lineWidth = 2.8 * stroke[0].scale;
+      context.beginPath();
+      context.moveTo(stroke[0].x, stroke[0].y);
+      for (var i = 1; i < stroke.length - 1; i++){
+        var midX = (stroke[i].x + stroke[i+1].x) / 2;
+        var midY = (stroke[i].y + stroke[i+1].y) / 2;
+        context.quadraticCurveTo(stroke[i].x, stroke[i].y, midX, midY);
+      }
+      var lastPt = stroke[stroke.length - 1];
+      context.lineTo(lastPt.x, lastPt.y);
+      context.stroke();
+    });
+  }
+
+  function transparentSignatureCanvas(){
+    var c = document.createElement("canvas");
+    c.width = els.pad.width; c.height = els.pad.height;
+    drawStrokes(c.getContext("2d"));
+    return c;
+  }
+
+  function clearSignature(){
+    var s = state[current];
+    s.signed = false;
+    s.sigData = null;
+    s.strokes = [];
+    clearPadCanvas();
+    els.padHint.style.display = "grid";
+    els.padNote.textContent = "Not signed yet";
+    render();
+  }
+  els.pad.addEventListener("pointerup", endStroke);
+  els.pad.addEventListener("pointercancel", endStroke);
+
+  function saveSignature(){
+    var s = state[current];
+    s.sigData = s.signed ? els.pad.toDataURL("image/png") : null;
+  }
+
+  function restoreSignature(){
+    clearPadCanvas();
+    var s = state[current];
+    els.padHint.style.display = s.signed ? "none" : "grid";
+    els.padNote.textContent = s.signed ? "Signed" : "Not signed yet";
+    if (s.signed) drawStrokes(ctx);
+  }
+
+  document.getElementById("btn-clear").addEventListener("click", clearSignature);
+
+  /* ---------- Form <-> state <-> preview ---------- */
+  function readForm(){
+    var s = state[current];
+    s.name = els.name.value;
+    s.work = els.work.value;
+    s.price = els.price.value;
+  }
+
+  function render(){
+    var s = state[current];
+    var biz = BUSINESSES[current];
+    els.pBiz.textContent = biz.name;
+    els.pDate.textContent = todayLabel();
+    els.pWorkK.textContent = biz.workLabel;
+
+    els.pName.textContent = s.name.trim() || "Customer name";
+    els.pName.classList.toggle("empty", !s.name.trim());
+    els.pWork.textContent = s.work.trim() || "Work to be done";
+    els.pWork.classList.toggle("empty", !s.work.trim());
+    var price = formatPrice(s.price);
+    els.pPrice.textContent = price || "$0.00";
+    els.pPrice.classList.toggle("empty", !price);
+
+    if (s.signed && s.sigData){
+      els.pSigImg.src = s.sigData;
+      els.pSig.classList.add("has-sig");
+    } else {
+      els.pSigImg.removeAttribute("src");
+      els.pSig.classList.remove("has-sig");
+    }
+    els.pSigName.textContent = s.name.trim() ? s.name.trim() : "Customer signature";
+    els.pSigDate.textContent = s.signed ? todayLabel() : "";
+    renderUpload();
+  }
+
+  function renderUpload(){
+    var s = state[current];
+    var up = s.upload;
+    els.uploadFile.hidden = !up;
+    els.sigPos.hidden = !up;
+    if (up) els.uploadName.textContent = up.name;
+    Array.prototype.forEach.call(els.sigPos.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-pos") === s.sigPos ? "true" : "false");
+    });
+
+    els.formPreview.hidden = !up;
+    els.paper.style.display = up ? "none" : "";
+    if (!up){
+      els.formImgWrap.hidden = true;
+      els.formPdf.hidden = true;
+      return;
+    }
+    els.formPreviewTitle.textContent = up.name;
+    if (up.kind === "image"){
+      els.formImgWrap.hidden = false;
+      els.formPdf.hidden = true;
+      if (els.formImg.getAttribute("src") !== up.url) els.formImg.src = up.url;
+      if (s.signed && s.sigData){
+        els.formSigOverlay.src = s.sigData;
+        els.formSigOverlay.className = "pos-" + s.sigPos;
+        els.formSigOverlay.hidden = false;
+      } else {
+        els.formSigOverlay.hidden = true;
+      }
+      els.formNote.textContent = s.signed
+        ? "That's how the signature will sit on the form."
+        : "Once they sign below, the signature will appear on the form here.";
+    } else {
+      els.formImgWrap.hidden = true;
+      els.formPdf.hidden = false;
+      if (els.formPdf.getAttribute("src") !== up.url) els.formPdf.src = up.url;
+      els.formNote.textContent = "The signature will be placed at the bottom " + s.sigPos +
+        " of the last page of this PDF.";
+    }
+  }
+
+  /* ---------- Upload a customer form ---------- */
+  els.upload.addEventListener("change", function(){
+    var file = els.upload.files && els.upload.files[0];
+    if (!file) return;
+    var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    var isImage = /^image\//.test(file.type);
+    if (!isPdf && !isImage){
+      setStatus("That file type won't work here. Upload a PDF or a photo of the form.", "error");
+      els.upload.value = "";
+      return;
+    }
+    var finish = function(bytes){
+      var s = state[current];
+      if (s.upload && s.upload.url) URL.revokeObjectURL(s.upload.url);
+      s.upload = {
+        name: file.name,
+        kind: isPdf ? "pdf" : "image",
+        url: URL.createObjectURL(file),
+        bytes: bytes || null
+      };
+      setStatus("Form added. Hand them the phone to sign.", "ok");
+      render();
+    };
+    if (isPdf && file.arrayBuffer){
+      file.arrayBuffer().then(finish).catch(function(){ finish(null); });
+    } else {
+      finish(null);
+    }
+  });
+
+  document.getElementById("btn-remove-upload").addEventListener("click", function(){
+    var s = state[current];
+    if (s.upload && s.upload.url) URL.revokeObjectURL(s.upload.url);
+    s.upload = null;
+    els.upload.value = "";
+    setStatus("", "");
+    render();
+  });
+
+  Array.prototype.forEach.call(els.sigPos.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      state[current].sigPos = b.getAttribute("data-pos");
+      render();
+    });
+  });
+
+  [els.name, els.work, els.price].forEach(function(input){
+    input.addEventListener("input", function(){
+      input.removeAttribute("aria-invalid");
+      readForm();
+      render();
+    });
+  });
+
+  function switchBusiness(key){
+    readForm();
+    saveSignature();
+    current = key;
+    document.body.setAttribute("data-business", key);
+    switchButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-biz") === key ? "true" : "false");
+    });
+    var biz = BUSINESSES[key];
+    var s = state[key];
+    els.detailsSub.textContent = biz.detailsSub;
+    els.workLabel.textContent = biz.workLabel;
+    els.work.placeholder = biz.workPlaceholder;
+    els.name.value = s.name;
+    els.work.value = s.work;
+    els.price.value = s.price;
+    [els.name, els.work, els.price].forEach(function(i){ i.removeAttribute("aria-invalid"); });
+    els.pad.classList.remove("invalid");
+    setStatus("", "");
+    restoreSignature();
+    render();
+  }
+  switchButtons.forEach(function(b){
+    b.addEventListener("click", function(){ switchBusiness(b.getAttribute("data-biz")); });
+  });
+
+  document.getElementById("btn-new").addEventListener("click", function(){
+    if (state[current].upload && state[current].upload.url) URL.revokeObjectURL(state[current].upload.url);
+    state[current] = blankState();
+    els.upload.value = "";
+    els.name.value = ""; els.work.value = ""; els.price.value = "";
+    [els.name, els.work, els.price].forEach(function(i){ i.removeAttribute("aria-invalid"); });
+    els.pad.classList.remove("invalid");
+    clearPadCanvas();
+    els.padHint.style.display = "grid";
+    els.padNote.textContent = "Not signed yet";
+    setStatus("Ready for the next " + BUSINESSES[current].name + " customer.", "ok");
+    render();
+    els.name.focus();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- Signed PDF (built in the browser, no server) ---------- */
+  function pdfEscape(t){
+    return String(t)
+      .replace(/[“”]/g,'"').replace(/[‘’]/g,"'")
+      .replace(/[–—]/g,"-").replace(/…/g,"...")
+      .replace(/[^\x20-\x7E\xA0-\xFF]/g,"")
+      .replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  }
+  function wrapText(text, maxChars){
+    var lines = [];
+    String(text).split(/\n/).forEach(function(para){
+      var words = para.split(/\s+/).filter(Boolean);
+      if (!words.length){ lines.push(""); return; }
+      var line = "";
+      words.forEach(function(w){
+        if ((line + " " + w).trim().length > maxChars && line){
+          lines.push(line); line = w;
+        } else {
+          line = (line + " " + w).trim();
+        }
+      });
+      if (line) lines.push(line);
+    });
+    return lines;
+  }
+  function base64ToBytes(b64){
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function strBytes(str){
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i) & 0xff;
+    return bytes;
+  }
+
+  function buildPdf(){
+    var s = state[current];
+    var biz = BUSINESSES[current];
+    var price = formatPrice(s.price) || "$0.00";
+    var date = todayLabel();
+
+    // Signature as JPEG so it can be embedded directly.
+    var jpegData = els.pad.toDataURL("image/jpeg", 0.92).split(",")[1];
+    var jpeg = base64ToBytes(jpegData);
+
+    var c = [];
+    function text(x, y, size, bold, str){
+      c.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + x + " " + y +
+             " Td (" + pdfEscape(str) + ") Tj ET");
+    }
+    // Header
+    text(64, 716, 22, true, biz.name);
+    text(430, 716, 11, false, date);
+    text(64, 678, 26, true, "Agreement");
+    c.push("64 660 484 2 re f");
+
+    var y = 622;
+    function field(label, valueLines, valueSize){
+      text(64, y, 9.5, true, label.toUpperCase());
+      y -= 24;
+      valueLines.forEach(function(line){
+        text(64, y, valueSize, false, line);
+        y -= valueSize + 7;
+      });
+      y -= 12;
+    }
+    field("Customer", wrapText(s.name.trim(), 62), 15);
+    field(biz.workLabel, wrapText(s.work.trim(), 62), 14);
+    field("Price", [price], 18);
+
+    y -= 6;
+    wrapText("By signing below, the customer agrees to the work and price listed above.", 74)
+      .forEach(function(line){ text(64, y, 12.5, false, line); y -= 19; });
+
+    // Signature image + line
+    var sigW = 300, sigH = 138;
+    var sigY = Math.max(y - sigH - 10, 150);
+    c.push("q " + sigW + " 0 0 " + sigH + " 64 " + sigY + " cm /Im1 Do Q");
+    c.push("64 " + (sigY - 4) + " 320 1.2 re f");
+    text(64, sigY - 24, 11, false, s.name.trim());
+    text(400, sigY - 24, 11, false, date);
+
+    var content = strBytes(c.join("\n"));
+
+    var objects = [];
+    objects[1] = strBytes("<< /Type /Catalog /Pages 2 0 R >>");
+    objects[2] = strBytes("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    objects[3] = strBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] " +
+      "/Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> " +
+      "/XObject << /Im1 7 0 R >> >> >>");
+    objects[4] = content; // wrapped as stream below
+    objects[5] = strBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    objects[6] = strBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    objects[7] = jpeg;
+
+    var parts = [];
+    var offsets = [0];
+    var length = 0;
+    function push(bytes){ parts.push(bytes); length += bytes.length; }
+
+    push(strBytes("%PDF-1.4\n"));
+    for (var i = 1; i <= 7; i++){
+      offsets[i] = length;
+      if (i === 4){
+        push(strBytes("4 0 obj\n<< /Length " + content.length + " >>\nstream\n"));
+        push(content);
+        push(strBytes("\nendstream\nendobj\n"));
+      } else if (i === 7){
+        push(strBytes("7 0 obj\n<< /Type /XObject /Subtype /Image /Width " + els.pad.width +
+          " /Height " + els.pad.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
+          "/Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"));
+        push(jpeg);
+        push(strBytes("\nendstream\nendobj\n"));
+      } else {
+        push(strBytes(i + " 0 obj\n"));
+        push(objects[i]);
+        push(strBytes("\nendobj\n"));
+      }
+    }
+    var xrefPos = length;
+    var xref = "xref\n0 8\n0000000000 65535 f \n";
+    for (var j = 1; j <= 7; j++){
+      xref += ("0000000000" + offsets[j]).slice(-10) + " 00000 n \n";
+    }
+    xref += "trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    push(strBytes(xref));
+
+    return new Blob(parts, {type:"application/pdf"});
+  }
+
+
+  /* ---------- Validation + hand-the-phone screen ---------- */
+  function missingItems(includeSignature){
+    readForm();
+    saveSignature();
+    var s = state[current];
+    var missing = [];
+    if (!s.upload){
+      if (!s.name.trim()){ missing.push("customer name"); els.name.setAttribute("aria-invalid","true"); }
+      if (!s.work.trim()){ missing.push("reason for work"); els.work.setAttribute("aria-invalid","true"); }
+      if (!formatPrice(s.price) || parseFloat(s.price.replace(/[^0-9.]/g,"")) <= 0){
+        missing.push("price"); els.price.setAttribute("aria-invalid","true");
+      }
+    }
+    if (includeSignature && !s.signed){
+      missing.push("customer signature");
+      els.pad.classList.add("invalid");
+    }
+    return missing;
+  }
+
+  function openSignScreen(){
+    var missing = missingItems(false);
+    if (missing.length){
+      setStatus("Fill in first: " + missing.join(", ") + ".", "error");
+      var firstBad = document.querySelector('[aria-invalid="true"]');
+      if (firstBad){
+        firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+        firstBad.focus({preventScroll:true});
+      }
+      return;
+    }
+    var s = state[current];
+    els.overlayBiz.textContent = BUSINESSES[current].name;
+    var lines = [];
+    if (s.upload) lines.push(s.upload.name);
+    if (s.name.trim()) lines.push("Customer: " + s.name.trim());
+    if (s.work.trim()) lines.push("Work: " + s.work.trim());
+    var price = formatPrice(s.price);
+    if (price) lines.push("Price: " + price);
+    els.overlaySummary.textContent = lines.join("\n");
+    if (s.upload && s.upload.kind === "image"){
+      els.overlayFormImg.src = s.upload.url;
+      els.overlayFormImg.hidden = false;
+    } else {
+      els.overlayFormImg.hidden = true;
+      els.overlayFormImg.removeAttribute("src");
+    }
+    els.overlayStatus.textContent = "";
+    els.overlayPadSlot.appendChild(els.padWrap);
+    els.overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    els.overlay.scrollTop = 0;
+  }
+
+  function closeSignScreen(){
+    els.padSlot.appendChild(els.padWrap);
+    els.overlay.hidden = true;
+    document.body.style.overflow = "";
+    render();
+  }
+
+  document.getElementById("btn-hand").addEventListener("click", openSignScreen);
+  document.getElementById("btn-overlay-back").addEventListener("click", closeSignScreen);
+  document.getElementById("btn-overlay-clear").addEventListener("click", function(){
+    clearSignature();
+    els.overlayStatus.textContent = "";
+  });
+  document.getElementById("btn-overlay-done").addEventListener("click", function(){
+    saveSignature();
+    if (!state[current].signed){
+      els.overlayStatus.textContent = "Please sign in the box first.";
+      els.pad.classList.add("invalid");
+      return;
+    }
+    closeSignScreen();
+    setStatus("Signed. Download the signed copy below.", "ok");
+    document.getElementById("btn-download").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* ---------- Signing an uploaded form ---------- */
+  function stampUploadedPdf(){
+    var s = state[current];
+    if (!window.PDFLib || !s.upload.bytes){
+      return Promise.reject(new Error("pdf signer unavailable"));
+    }
+    var pngB64 = transparentSignatureCanvas().toDataURL("image/png").split(",")[1];
+    return PDFLib.PDFDocument.load(s.upload.bytes.slice(0)).then(function(doc){
+      return doc.embedPng(base64ToBytes(pngB64)).then(function(png){
+        return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){
+          var pages = doc.getPages();
+          var page = pages[pages.length - 1];
+          var size = page.getSize();
+          var w = Math.min(220, size.width * 0.38);
+          var h = w * (els.pad.height / els.pad.width);
+          var margin = 48;
+          var x = s.sigPos === "right" ? size.width - margin - w
+                : s.sigPos === "center" ? (size.width - w) / 2
+                : margin;
+          var y = margin + 26;
+          page.drawImage(png, {x:x, y:y, width:w, height:h});
+          var caption = (s.name.trim() ? s.name.trim() + "  ·  " : "") + todayLabel();
+          page.drawText(caption, {x:x, y:margin + 8, size:10, font:font});
+          return doc.save();
+        });
+      });
+    }).then(function(bytes){
+      return new Blob([bytes], {type:"application/pdf"});
+    });
+  }
+
+  function buildImageFormPdf(){
+    var s = state[current];
+    var img = els.formImg;
+    if (!img.naturalWidth) throw new Error("form image not loaded");
+    var maxDim = 1800;
+    var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    var cctx = canvas.getContext("2d");
+    cctx.fillStyle = "#ffffff";
+    cctx.fillRect(0,0,canvas.width,canvas.height);
+    cctx.drawImage(img,0,0,canvas.width,canvas.height);
+    var sigW = canvas.width * 0.36;
+    var sigH = sigW * (els.pad.height / els.pad.width);
+    var marginX = canvas.width * 0.04;
+    var sigX = s.sigPos === "right" ? canvas.width - marginX - sigW
+             : s.sigPos === "center" ? (canvas.width - sigW) / 2
+             : marginX;
+    var sigY = canvas.height - sigH - canvas.height * 0.04;
+    cctx.drawImage(transparentSignatureCanvas(), sigX, sigY, sigW, sigH);
+
+    var jpeg = base64ToBytes(canvas.toDataURL("image/jpeg",0.92).split(",")[1]);
+    var availW = 540, availH = 720;
+    var fit = Math.min(availW / canvas.width, availH / canvas.height);
+    var drawW = Math.round(canvas.width * fit);
+    var drawH = Math.round(canvas.height * fit);
+    var drawX = Math.round((612 - drawW) / 2);
+    var drawY = Math.round((792 - drawH) / 2);
+    var content = strBytes("q " + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm /Im1 Do Q");
+
+    var objects = [];
+    objects[1] = strBytes("<< /Type /Catalog /Pages 2 0 R >>");
+    objects[2] = strBytes("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    objects[3] = strBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] " +
+      "/Contents 4 0 R /Resources << /XObject << /Im1 5 0 R >> >> >>");
+    var parts = [], offsets = [0], length = 0;
+    function push(bytes){ parts.push(bytes); length += bytes.length; }
+    push(strBytes("%PDF-1.4\n"));
+    for (var i = 1; i <= 5; i++){
+      offsets[i] = length;
+      if (i === 4){
+        push(strBytes("4 0 obj\n<< /Length " + content.length + " >>\nstream\n"));
+        push(content);
+        push(strBytes("\nendstream\nendobj\n"));
+      } else if (i === 5){
+        push(strBytes("5 0 obj\n<< /Type /XObject /Subtype /Image /Width " + canvas.width +
+          " /Height " + canvas.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
+          "/Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"));
+        push(jpeg);
+        push(strBytes("\nendstream\nendobj\n"));
+      } else {
+        push(strBytes(i + " 0 obj\n"));
+        push(objects[i]);
+        push(strBytes("\nendobj\n"));
+      }
+    }
+    var xrefPos = length;
+    var xref = "xref\n0 6\n0000000000 65535 f \n";
+    for (var j = 1; j <= 5; j++){
+      xref += ("0000000000" + offsets[j]).slice(-10) + " 00000 n \n";
+    }
+    xref += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    push(strBytes(xref));
+    return new Blob(parts, {type:"application/pdf"});
+  }
+
+  function downloadBlob(blob, fileName){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setStatus("Signed copy downloaded: " + fileName, "ok");
+  }
+
+  document.getElementById("btn-download").addEventListener("click", function(){
+    var missing = missingItems(true);
+    var s = state[current];
+    if (missing.length){
+      setStatus("Still needed before downloading: " + missing.join(", ") + ".", "error");
+      var firstBad = document.querySelector('[aria-invalid="true"]') || els.pad;
+      firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      if (firstBad !== els.pad) firstBad.focus({preventScroll:true});
+      return;
+    }
+    var safeName = s.name.trim().replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,"");
+    if (!safeName && s.upload){
+      safeName = s.upload.name.replace(/\.[^.]+$/,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,"");
+    }
+    if (!safeName) safeName = "customer";
+    var fileName = BUSINESSES[current].name.replace(/\s+/g,"-") + "-" + safeName + "-signed.pdf";
+
+    if (s.upload && s.upload.kind === "pdf"){
+      setStatus("Putting the signature on the PDF…", "ok");
+      stampUploadedPdf().then(function(blob){
+        downloadBlob(blob, fileName);
+      }).catch(function(){
+        setStatus("Couldn't put the signature on that PDF. Check the connection and try again, or upload a photo of the form instead.", "error");
+      });
+      return;
+    }
+    try {
+      var blob = (s.upload && s.upload.kind === "image") ? buildImageFormPdf() : buildPdf();
+      downloadBlob(blob, fileName);
+    } catch (err) {
+      setStatus("Couldn't build the signed copy. Try again, or clear the signature and re-sign.", "error");
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
