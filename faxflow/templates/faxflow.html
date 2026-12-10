@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
   <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
-  <link rel="stylesheet" href="{% static 'faxflow.css' %}?v=3" />
+  <link rel="stylesheet" href="{% static 'faxflow.css' %}?v=4" />
   <script src="{% static 'js/navbar.js' %}"></script>
 </head>
 <body>
@@ -47,6 +47,7 @@
     <p>FaxFlow, from TopHealthcare, uses AI to read and sort incoming medical faxes, then puts every referral in a queue so your staff can book the appointment in a click. It works alongside the EHR you already use.</p>
     <div class="faxflow-hero-actions">
       <a href="#demo" class="modern-btn">Watch the demo</a>
+      <a href="https://topsoftware-sign.netlify.app/book/" class="modern-btn modern-btn-outline">Book a quick Zoom demo</a>
       <a href="#trial" class="modern-btn modern-btn-outline">Start a free trial</a>
     </div>
     <p class="faxflow-hero-contact">
@@ -99,11 +100,57 @@
       </div>
     </section>
 
+    <!-- One referral, start to finish -->
+    <section class="glass-card faxflow-section mb-3" aria-labelledby="journey-heading">
+      <h2 id="journey-heading" class="modern-title">One referral, start to finish</h2>
+      <p class="modern-subtitle">Sample data only. Emily Johnson is a made-up patient from our demo.</p>
+      <div class="faxflow-journey">
+        <div class="faxflow-journey-col faxflow-journey-old">
+          <h3>The old way</h3>
+          <ul>
+            <li>The referral prints out or sits in the fax inbox with everything else.</li>
+            <li>Someone reads it page by page to find the patient and what they need.</li>
+            <li>They look the patient up, or type in a new one.</li>
+            <li>The referral waits in a stack until someone has time to schedule it.</li>
+          </ul>
+        </div>
+        <div class="faxflow-journey-col faxflow-journey-new">
+          <h3>With FaxFlow</h3>
+          <ol>
+            <li>
+              <strong>The fax comes in.</strong>
+              A referral for Emily Johnson reaches your office the same way faxes do today.
+            </li>
+            <li>
+              <strong>FaxFlow reads it.</strong>
+              It marks the fax as a referral and pulls out the patient's name, date of birth, and the appointment needed.
+            </li>
+            <li>
+              <strong>The patient is matched.</strong>
+              Emily is already in FaxFlow, so the fax is linked to her. If she were new, FaxFlow would add her.
+            </li>
+            <li>
+              <strong>It lands in the schedule queue.</strong>
+              Every referral goes to one ready-to-schedule list. Lab results and other faxes stay out of it.
+            </li>
+            <li>
+              <strong>Your staff books it.</strong>
+              They schedule the appointment from the queue, and it moves onto the schedule. They can cancel it from the same screen.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!-- Features -->
     <section class="glass-card faxflow-section mb-3" aria-labelledby="features-heading">
       <h2 id="features-heading" class="modern-title">Features</h2>
-      <p class="modern-subtitle">Built for busy front desks and clinical coordinators</p>
+      <p class="modern-subtitle">Referral scheduling first, built for busy front desks</p>
       <div class="modern-grid modern-grid-3">
+        <article class="feature-card">
+          <h3>Referral scheduling</h3>
+          <p>Every referral lands in a schedule queue. Your staff books the appointment right there, and can cancel it from the same screen.</p>
+        </article>
         <article class="feature-card">
           <h3>Automatic classification</h3>
           <p>Sorts referrals, lab results, insurance authorizations, records requests, and more.</p>
@@ -123,10 +170,6 @@
         <article class="feature-card">
           <h3>Patient matching</h3>
           <p>Links related faxes for the same patient so nothing gets scattered.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Appointment scheduling</h3>
-          <p>Every referral lands in a schedule queue. Your staff books the appointment right there, and can cancel it from the same screen.</p>
         </article>
         <article class="feature-card">
           <h3>Searchable dashboard</h3>
@@ -150,6 +193,13 @@
         </iframe>
       </div>
       <p class="faxflow-caption">This demo uses synthetic sample data only. No real patient information is shown.</p>
+      <div class="faxflow-demo-cta">
+        <p>Want to see it with your own office in mind? We'll walk you through it on a quick Zoom.</p>
+        <div class="faxflow-demo-cta-actions">
+          <a href="https://topsoftware-sign.netlify.app/book/" class="modern-btn">Book a quick Zoom demo</a>
+          <a href="tel:7608011172" class="modern-btn modern-btn-outline">Call (760) 801-1172</a>
+        </div>
+      </div>
     </section>
 
     <!-- Screenshots -->
@@ -188,9 +238,74 @@
     <section class="glass-card faxflow-section mb-3" aria-labelledby="audience-heading">
       <h2 id="audience-heading" class="modern-title">Who it's for</h2>
       <p class="modern-text text-center" style="max-width: 42rem; margin-left: auto; margin-right: auto;">
-        FaxFlow is designed for small and mid-size practices, imaging centers, and specialty clinics —
-        especially offices that don't already have a fax workflow system in place.
+        FaxFlow is designed for small and mid-size practices, imaging centers, and specialty clinics.
+        Most offices we talk to already have an EHR, and that's fine: FaxFlow works alongside the system you already use.
+        If referrals and records still reach you by fax, it's built for you.
       </p>
+      <div class="modern-grid modern-grid-3 faxflow-specialties">
+        <article class="feature-card">
+          <h3>Dermatology</h3>
+          <p>Referrals from other offices go straight to the schedule queue. Lab results are sorted on their own, so they don't crowd the scheduling list.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Imaging centers</h3>
+          <p>Referrals for scans come in by fax all day. Each one lands in the queue with the patient and the appointment needed already pulled out.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Urgent care</h3>
+          <p>Lab results, records requests, and referrals arrive mixed together. FaxFlow sorts them by type so your front desk isn't reading every page.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Internal medicine</h3>
+          <p>Each fax is linked to the right patient, so a second fax for the same person doesn't create a second patient.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Vein and vascular</h3>
+          <p>Referrals from other doctors are your new patients. Each one shows up in the schedule queue, ready for your staff to book.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Front-desk hours calculator (their own numbers in; no savings figure, no price) -->
+    <section id="hours" class="glass-card faxflow-section mb-3" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="modern-title">How much time do faxes take your front desk?</h2>
+      <p class="modern-subtitle">Put in your own numbers. Nothing is sent or saved.</p>
+      <div class="faxflow-calc">
+        <div class="faxflow-calc-inputs">
+          <div class="form-group">
+            <label for="calc-faxes">Faxes and referrals per day</label>
+            <input type="number" id="calc-faxes" inputmode="numeric" min="0" step="1" placeholder="Your number">
+          </div>
+          <div class="form-group">
+            <label for="calc-minutes">Minutes your staff spends on each one</label>
+            <input type="number" id="calc-minutes" inputmode="decimal" min="0" step="0.5" placeholder="Your number">
+          </div>
+          <div class="form-group">
+            <label for="calc-days">Days open per week</label>
+            <input type="number" id="calc-days" inputmode="numeric" min="1" max="7" step="1" value="5">
+          </div>
+        </div>
+        <div class="faxflow-calc-result" id="calc-result" aria-live="polite">
+          <p class="faxflow-calc-empty" id="calc-empty">Enter your numbers to see the time your front desk spends on faxes now.</p>
+          <div class="faxflow-calc-figures" id="calc-figures" hidden>
+            <p class="faxflow-calc-label">Time your front desk spends on faxes now</p>
+            <p class="faxflow-calc-line"><span class="faxflow-calc-number" id="calc-week">0</span> hours a week</p>
+            <p class="faxflow-calc-line"><span class="faxflow-calc-number" id="calc-month">0</span> hours a month</p>
+            <p class="faxflow-calc-note">Based only on the numbers you entered. A month is counted as 52 weeks divided by 12.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we protect patient data -->
+    <section id="privacy" class="glass-card faxflow-section mb-3" aria-labelledby="protect-heading">
+      <h2 id="protect-heading" class="modern-title">How we protect patient data</h2>
+      <ul class="faxflow-protect">
+        <li><strong>HIPAA-compliant infrastructure.</strong> FaxFlow is built with healthcare privacy requirements in mind.</li>
+        <li><strong>Business Associate Agreement first.</strong> A BAA is part of onboarding, before any real patient data is processed.</li>
+        <li><strong>No real patients in our demo.</strong> The demo video and screenshots on this page use synthetic sample data only.</li>
+        <li><strong>No patient details in our forms.</strong> We ask you not to put patient information in the form on this page. Share only details about your office.</li>
+      </ul>
     </section>
 
     <!-- PRICE / PLAN BLOCK GOES HERE (placeholder).
@@ -283,6 +398,22 @@
           <p>FaxFlow is built with healthcare privacy requirements in mind. HIPAA-compliant infrastructure and Business Associate Agreements are part of onboarding before any real patient data is processed.</p>
         </details>
         <details>
+          <summary>Will FaxFlow replace my front desk staff?</summary>
+          <p>No. FaxFlow does the reading and sorting. Your staff still review what comes in and book the appointments. It takes the fax pile off their plate, not their job.</p>
+        </details>
+        <details>
+          <summary>What if the AI reads a fax wrong?</summary>
+          <p>Your staff are always the last step. Every referral goes to the schedule queue for a person to look over, and FaxFlow does not book an appointment on its own. Real faxes are often blurry, so our demo includes a blurry one to show how FaxFlow reads it.</p>
+        </details>
+        <details>
+          <summary>How long does setup take?</summary>
+          <p>We set it up with you, hands-on. On a quick Zoom we look at how faxes reach your office and how you schedule, and we give you a timeline for your office then.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>FaxFlow is a monthly fee. We go over pricing on a quick Zoom, once we've seen how your office handles faxes and referrals.</p>
+        </details>
+        <details>
           <summary>How do we get started?</summary>
           <p>Fill out the free trial form on this page, or call (760) 801-1172. Try it free for 30 days. If it saves your front desk time, it's a monthly fee after that. If not, you walk away. Please don't include patient information in the form.</p>
         </details>
@@ -310,6 +441,34 @@
           window.prompt('Copy this link:', url);
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var faxes = document.getElementById('calc-faxes');
+      var minutes = document.getElementById('calc-minutes');
+      var days = document.getElementById('calc-days');
+      var empty = document.getElementById('calc-empty');
+      var figures = document.getElementById('calc-figures');
+      var week = document.getElementById('calc-week');
+      var month = document.getElementById('calc-month');
+      if (!faxes || !minutes || !days) return;
+      function fmt(n) {
+        var r = Math.round(n * 10) / 10;
+        return r.toLocaleString('en-US', { maximumFractionDigits: 1 });
+      }
+      function update() {
+        var f = parseFloat(faxes.value), m = parseFloat(minutes.value), d = parseFloat(days.value);
+        var ok = f > 0 && m > 0 && d >= 1 && d <= 7;
+        figures.hidden = !ok;
+        empty.hidden = ok;
+        if (!ok) return;
+        var perWeek = f * m * d / 60;
+        week.textContent = fmt(perWeek);
+        month.textContent = fmt(perWeek * 52 / 12);
+      }
+      [faxes, minutes, days].forEach(function (el) { el.addEventListener('input', update); });
+      update();
     })();
   </script>
   {% include 'footer.html' %}
