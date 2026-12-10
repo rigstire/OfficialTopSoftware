@@ -54,6 +54,7 @@ def sign_now_view(request):
 SITEMAP_URL_NAMES = [
     "home",
     "about",
+    "tophealthcare",
     "faxflow",
     "pricing",
     "portfolio",

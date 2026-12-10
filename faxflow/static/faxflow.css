@@ -231,3 +231,268 @@
         text-align: center;
     }
 }
+
+/* ---- One referral, start to finish ---- */
+.faxflow-journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 1.5rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.faxflow-journey-col {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: var(--border-radius-sm);
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.faxflow-journey-col h3 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.faxflow-journey-old {
+    background: rgba(241, 245, 249, 0.9);
+}
+
+.faxflow-journey-old h3 {
+    color: #475569;
+}
+
+.faxflow-journey-new {
+    border-color: var(--primary-color);
+}
+
+.faxflow-journey ul,
+.faxflow-journey ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faxflow-journey li {
+    color: var(--dark-color);
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.faxflow-journey li:last-child {
+    margin-bottom: 0;
+}
+
+.faxflow-journey-old li {
+    color: #475569;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.faxflow-journey-old li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 2px;
+    background: #94a3b8;
+}
+
+.faxflow-journey ol {
+    counter-reset: journey;
+}
+
+.faxflow-journey ol li {
+    counter-increment: journey;
+    position: relative;
+    padding-left: 2.75rem;
+    min-height: 2rem;
+}
+
+.faxflow-journey ol li::before {
+    content: counter(journey);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.faxflow-journey ol li strong {
+    display: block;
+}
+
+/* ---- Book a quick Zoom demo ---- */
+.faxflow-demo-cta {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.faxflow-demo-cta p {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.faxflow-demo-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* ---- Specialty cards ---- */
+.faxflow-specialties {
+    margin-bottom: 0;
+}
+
+.faxflow-specialties .feature-card {
+    cursor: default;
+}
+
+/* ---- Front-desk hours calculator ---- */
+.faxflow-calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 56rem;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.faxflow-calc-inputs,
+.faxflow-calc-result {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: var(--border-radius-sm);
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.faxflow-calc-inputs .form-group {
+    margin-bottom: 1rem;
+}
+
+.faxflow-calc-inputs .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.faxflow-calc-inputs label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.4rem;
+}
+
+.faxflow-calc-inputs input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 0.9rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--dark-color);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius-sm);
+}
+
+.faxflow-calc-inputs input:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+}
+
+.faxflow-calc-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-color: var(--primary-color);
+}
+
+.faxflow-calc-empty {
+    color: #475569;
+    margin: 0;
+}
+
+.faxflow-calc-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0 0 0.75rem;
+}
+
+.faxflow-calc-line {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+}
+
+.faxflow-calc-number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 0.35rem;
+}
+
+.faxflow-calc-note {
+    color: #475569;
+    font-size: 0.9rem;
+    margin: 0.75rem 0 0;
+}
+
+/* ---- How we protect patient data ---- */
+.faxflow-protect {
+    list-style: none;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0;
+    text-align: left;
+}
+
+.faxflow-protect li {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--border-radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+.faxflow-protect li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .faxflow-journey,
+    .faxflow-calc {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faxflow-journey-col,
+    .faxflow-calc-inputs,
+    .faxflow-calc-result {
+        padding: 1.25rem;
+    }
+
+    .faxflow-demo-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .faxflow-demo-cta-actions .modern-btn {
+        text-align: center;
+    }
+}
