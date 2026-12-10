@@ -234,6 +234,18 @@
   .sig-pos button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
   .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin:4px 0 16px}
   .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+  .btn-send{
+    appearance:none;width:100%;margin-top:10px;min-height:52px;padding:12px 16px;border-radius:12px;
+    border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;font-size:16.5px;cursor:pointer;
+  }
+  .send-box{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .send-box p{margin:6px 0 10px;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .send-box input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px}
+  .send-actions{display:flex;gap:10px;margin-top:10px}
+  .send-actions button{
+    appearance:none;flex:1;min-height:48px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;cursor:pointer;
+  }
+  .send-box .send-note{margin:10px 0 0;min-height:20px;font-weight:700;color:var(--ink)}
   .btn-hand{
     appearance:none;border:none;border-radius:14px;width:100%;
     background:var(--ink);color:var(--bg);
@@ -373,6 +385,17 @@
         </label>
 
         <button type="button" class="btn-hand" id="btn-hand">Ready — hand phone to customer</button>
+        <button type="button" class="btn-send" id="btn-send">Send to customer to sign remotely</button>
+        <div class="send-box" id="send-box" hidden>
+          <strong>Link for the customer</strong>
+          <p>Paste it in Zoom chat or text it. They open it, sign, and press Done. The signed copy is emailed to you.</p>
+          <input id="send-link" type="text" readonly aria-label="Customer signing link" />
+          <div class="send-actions">
+            <button type="button" id="btn-copy-link">Copy link</button>
+            <button type="button" id="btn-share-link" hidden>Share</button>
+          </div>
+          <p class="send-note" id="send-note" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <!-- Step 2: signature -->
@@ -1093,6 +1116,73 @@
   }
 
   document.getElementById("btn-hand").addEventListener("click", openSignScreen);
+
+  /* ---------- Send to customer: a link they open and sign on their own phone ---------- */
+  // The agreement details go after the # in the link, which browsers never send to a server.
+  var REMOTE_SIGN_URL = "https://topsoftware-sign.netlify.app/";
+  var sendEls = {
+    box: document.getElementById("send-box"),
+    link: document.getElementById("send-link"),
+    note: document.getElementById("send-note"),
+    share: document.getElementById("btn-share-link")
+  };
+  function hideSendBox(){ sendEls.box.hidden = true; sendEls.link.value = ""; sendEls.note.textContent = ""; }
+  function buildCustomerLink(){
+    var s = state[current];
+    var d = { b: current === "topsoftware" ? "t" : "a", n: s.name.trim(), w: s.work.trim(),
+              p: String(parseFloat(s.price.replace(/[^0-9.]/g,""))) };
+    if (s.address.trim()) d.a = s.address.trim();
+    if (s.phone.trim()) d.t = s.phone.trim();
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return REMOTE_SIGN_URL + "#" + btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  document.getElementById("btn-send").addEventListener("click", function(){
+    hideSendBox();
+    if (state[current].upload){
+      setStatus("Sending a link works with the fill-in agreement only. Remove the uploaded form, or have them sign it in person.", "error");
+      return;
+    }
+    var missing = missingItems(false);
+    if (missing.length){
+      setStatus("Fill in first: " + missing.join(", ") + ".", "error");
+      var firstBad = document.querySelector('[aria-invalid="true"]');
+      if (firstBad){
+        firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+        firstBad.focus({preventScroll:true});
+      }
+      return;
+    }
+    setStatus("", "");
+    sendEls.link.value = buildCustomerLink();
+    sendEls.share.hidden = !navigator.share;
+    sendEls.box.hidden = false;
+    sendEls.box.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  document.getElementById("btn-copy-link").addEventListener("click", function(){
+    var link = sendEls.link.value;
+    function ok(){ sendEls.note.textContent = "Link copied. Paste it in Zoom chat or a text."; }
+    function fallback(){
+      sendEls.link.focus(); sendEls.link.select();
+      try { if (document.execCommand("copy")) { ok(); return; } } catch (err) {}
+      sendEls.note.textContent = "Press and hold the link to copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(ok, fallback);
+    } else { fallback(); }
+  });
+  sendEls.share.addEventListener("click", function(){
+    var biz = BUSINESSES[current];
+    navigator.share({ title: (biz.fullName || biz.name) + " agreement", text: "Please review and sign your agreement:", url: sendEls.link.value })
+      .catch(function(){});
+  });
+  // The link is only right for what was typed when it was made, so hide it when anything changes.
+  [els.name, els.address, els.phone, els.work, els.price].forEach(function(input){
+    input.addEventListener("input", hideSendBox);
+  });
+  switchButtons.forEach(function(b){ b.addEventListener("click", hideSendBox); });
+  document.getElementById("btn-new").addEventListener("click", hideSendBox);
   document.getElementById("btn-overlay-back").addEventListener("click", closeSignScreen);
   document.getElementById("btn-overlay-clear").addEventListener("click", function(){
     clearSignature();
