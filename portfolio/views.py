@@ -49,6 +49,28 @@ MEDIA_SECTIONS = [
         ],
     },
     {
+        "tag": "Wedding photography",
+        "cards": [
+            {"image": "media/wedding-1.jpg", "title": "Couple portraits",
+             "text": "The bride and groom sharing a laugh in front of the floral backdrop."},
+            {"image": "media/wedding-2.jpg", "title": "The dip",
+             "text": "A candid moment between the newlyweds, caught mid-laugh."},
+            {"image": "media/wedding-3.jpg", "title": "Quiet moments",
+             "text": "A kiss on the cheek in soft evening light."},
+        ],
+    },
+    {
+        "tag": "Prom photography",
+        "cards": [
+            {"image": "media/prom-1.jpg", "title": "Prom couples",
+             "text": "Walking hand in hand with the sun behind them."},
+            {"image": "media/prom-2.jpg", "title": "Posed portraits",
+             "text": "Corsage, boutonniere and big smiles in golden-hour light."},
+            {"image": "media/prom-3.jpg", "title": "Individual portraits",
+             "text": "A close-up portrait in warm evening sun."},
+        ],
+    },
+    {
         "tag": "Photography",
         "cards": [
             {"image": "media/photo-capitol-night.jpg", "title": "Night and landmark photography",
