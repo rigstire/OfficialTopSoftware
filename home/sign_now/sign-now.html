@@ -304,6 +304,101 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important}
   }
+
+  /* ---------- All Home work order (extra form choice) ---------- */
+  .formtype{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:-10px 0 22px}
+  body[data-business="allhome"] .formtype{display:grid}
+  .formtype button{
+    appearance:none;border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:14px;padding:11px 14px;text-align:left;min-height:58px;
+    display:flex;flex-direction:column;gap:2px;justify-content:center;
+  }
+  .formtype .ft-name{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .formtype .ft-sub{font-size:12.5px;color:var(--muted);line-height:1.3}
+  .formtype button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .formtype button[aria-pressed="true"] .ft-sub{color:var(--ink);opacity:.75}
+
+  #wo{display:none;max-width:860px;margin:0 auto}
+  body[data-business="allhome"][data-form="workorder"] #wo{display:block}
+  body[data-business="allhome"][data-form="workorder"] .layout{display:none}
+
+  .wo-sheet{
+    background:#fff;color:#111;border-radius:6px;box-shadow:var(--shadow);
+    padding:22px;margin-bottom:22px;color-scheme:light;
+    font-family:"Times New Roman",Times,"Newsreader",Georgia,serif;
+  }
+  .wo-frame{border:1px solid #555;padding:18px 16px 22px}
+  .wo-sheet input,.wo-sheet select,.wo-sheet textarea{
+    font-family:inherit;font-size:17px;line-height:1.3;color:#111;
+    background:#f6f7f9;border:0;border-bottom:1.5px solid #9aa3b2;border-radius:4px 4px 0 0;
+    padding:8px 8px;min-height:42px;width:100%;min-width:0;margin:0;
+  }
+  .wo-sheet select{appearance:auto}
+  .wo-sheet textarea{resize:vertical;min-height:64px;display:block}
+  .wo-sheet input:focus,.wo-sheet select:focus,.wo-sheet textarea:focus{outline:2px solid #c2410c;outline-offset:1px;background:#fff}
+  .wo-sheet input::placeholder,.wo-sheet textarea::placeholder{color:#8a93a3;opacity:1}
+  .wo-sheet b,.wo-sheet .wo-k{font-weight:700}
+  .wo-red{color:#c81e1e}
+
+  .wo-top{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:14px}
+  .wo-logo{border:1px solid #555;padding:10px;display:grid;place-items:center;background:#fff}
+  .wo-logo img{display:block;width:100%;height:auto}
+  .wo-title{font-size:16px;font-weight:700;text-align:center;margin:4px 0 8px;letter-spacing:.02em}
+  .wo-box{border:1.5px solid #222;padding:6px 10px}
+  .wo-line{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .wo-line .wo-k{flex:none;font-size:17px;white-space:nowrap}
+
+  .wo-table{border:1px solid #555;border-bottom:0}
+  .wo-th{background:#e4e4e4;text-align:center;font-weight:700;font-size:16px;padding:7px 8px;border-bottom:1px solid #555}
+  .wo-qrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555}
+  .wo-qrow .wo-cell{display:flex;align-items:center;gap:8px;padding:4px 8px;min-width:0}
+  .wo-qrow .wo-cell + .wo-cell{border-left:1px solid #555}
+  .wo-row{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid #555}
+  .wo-row .wo-k,.wo-cell .wo-k{flex:none;font-size:16px;white-space:nowrap}
+  .wo-row:not(.wo-remarks) textarea{min-height:42px;resize:none;overflow:hidden}
+  .wo-gap{height:20px;border-bottom:1px solid #555}
+  .wo-remarks{background:#e4e4e4;align-items:flex-start}
+  .wo-remarks .wo-k{padding-top:9px}
+  .wo-remarks textarea{background:#fff}
+  .wo-money{color:#c81e1e !important;font-weight:700}
+
+  .wo-sign{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin:26px 12px 0;align-items:start}
+  .wo-sigblock{min-width:0}
+  .wo-sigblock .wo-k{font-size:17px;display:block;margin-bottom:6px}
+  .wo-pad-wrap{position:relative;border:1.5px dashed #9aa3b2;border-radius:8px;background:#fff;overflow:hidden}
+  .wo-pad-wrap canvas{display:block;width:100%;height:120px;touch-action:none;cursor:crosshair}
+  .wo-pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#8a93a3;font-size:15px;pointer-events:none;font-family:"Libre Franklin",system-ui,sans-serif}
+  .wo-pad-line{position:absolute;left:14px;right:14px;bottom:22px;border-bottom:1px solid #b9c0cc;pointer-events:none}
+  .wo-sig-actions{display:flex;justify-content:flex-end;margin-top:6px}
+  .wo-sig-actions button{
+    appearance:none;border:1.5px solid #c9cfd9;background:#fff;color:#111;border-radius:999px;
+    padding:8px 16px;font-weight:700;font-size:14px;min-height:40px;font-family:"Libre Franklin",system-ui,sans-serif;
+  }
+  .wo-date{grid-column:1 / -1;max-width:300px}
+
+  .wo-foot{border:1.5px solid #222;margin:26px 8px 0;padding:10px 12px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:13.5px;line-height:1.5}
+  .wo-foot label{display:block}
+  .wo-foot label + label{margin-top:8px}
+  .wo-foot input{display:inline-block;width:auto;font-family:inherit;font-size:16px;color:#c81e1e;font-weight:700;min-height:38px;padding:5px 8px;vertical-align:middle}
+  .wo-foot #wo-contact{width:170px}
+  .wo-foot #wo-valid{width:64px;text-align:center}
+
+  @media (max-width:620px){
+    .wo-sheet{padding:10px}
+    .wo-frame{padding:12px 9px 16px}
+    .wo-top{grid-template-columns:1fr;gap:10px}
+    .wo-logo{max-width:210px}
+    .wo-title{text-align:left;font-size:15px}
+    .wo-line,.wo-row,.wo-qrow .wo-cell{flex-direction:column;align-items:stretch;gap:3px}
+    .wo-line .wo-k,.wo-row .wo-k,.wo-cell .wo-k{font-size:14.5px}
+    .wo-remarks .wo-k{padding-top:0}
+    .wo-qrow{grid-template-columns:1fr}
+    .wo-qrow .wo-cell + .wo-cell{border-left:0;border-top:1px solid #555}
+    .wo-sign{grid-template-columns:1fr;margin:20px 2px 0}
+    .wo-date{max-width:none}
+    .wo-foot{margin:20px 0 0}
+    .wo-pad-wrap canvas{height:150px}
+  }
 </style>
 </head>
 <body data-business="allhome">
@@ -322,6 +417,18 @@
     <button type="button" data-biz="topsoftware" aria-pressed="false">
       <span class="biz-name"><span class="dot" aria-hidden="true"></span>TopSoftware</span>
       <span class="biz-sub">Software &amp; website contract</span>
+    </button>
+  </div>
+
+  <!-- All Home only: choose the short agreement (as before) or the work order sheet -->
+  <div class="formtype" role="group" aria-label="Choose All Home form">
+    <button type="button" data-form="agreement" aria-pressed="true">
+      <span class="ft-name">Agreement</span>
+      <span class="ft-sub">Job, price, customer signs</span>
+    </button>
+    <button type="button" data-form="workorder" aria-pressed="false">
+      <span class="ft-name">Work order</span>
+      <span class="ft-sub">Quotes and work details sheet</span>
     </button>
   </div>
 
@@ -482,6 +589,90 @@
       </div>
     </div>
   </div>
+
+  <!-- All Home work order sheet: type in, optional signature, save as PDF. Nothing is sent anywhere. -->
+  <section id="wo" aria-label="All Home work order">
+    <div class="wo-sheet">
+     <div class="wo-frame">
+      <div class="wo-top">
+        <div class="wo-logo"><img id="wo-logo" alt="All Home Roofing &amp; Exteriors logo" /></div>
+        <div>
+          <h2 class="wo-title">NEW CUSTOMER INFORMATION FORM</h2>
+          <div class="wo-box">
+            <label class="wo-line"><span class="wo-k">Customer Name:</span><input id="wo-cname" type="text" maxlength="80" autocomplete="off" /></label>
+            <label class="wo-line"><span class="wo-k">Address:</span><input id="wo-addr" type="text" maxlength="120" autocomplete="off" /></label>
+            <label class="wo-line"><span class="wo-k">Email:</span><input id="wo-email" type="email" inputmode="email" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+            <label class="wo-line"><span class="wo-k">Phone:</span><input id="wo-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="off" /></label>
+            <label class="wo-line"><span class="wo-k">Quote Number:</span><input id="wo-qnum" type="text" maxlength="30" autocomplete="off" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="wo-table">
+        <div class="wo-th">Quotation &amp; Work Order Details Below</div>
+      <div class="wo-qrow">
+        <label class="wo-cell"><span class="wo-k">Quote 1:</span><input id="wo-q1" class="wo-money" type="text" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="$" /></label>
+        <label class="wo-cell"><span class="wo-k">Status:</span>
+          <select id="wo-s1">
+            <option value="">(leave blank)</option>
+            <option value="approved">Quote Approved by Customer</option>
+            <option value="hold">Quote Put on Hold by Customer</option>
+          </select>
+        </label>
+      </div>
+      <label class="wo-row"><span class="wo-k">Work order Details 1:</span><textarea id="wo-d1" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 2:</span><textarea id="wo-d2" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 3:</span><textarea id="wo-d3" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 4:</span><textarea id="wo-d4" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 5:</span><textarea id="wo-d5" rows="1" maxlength="200"></textarea></label>
+        <div class="wo-gap"></div>
+      <div class="wo-qrow">
+        <label class="wo-cell"><span class="wo-k">Quote 2:</span><input id="wo-q2" class="wo-money" type="text" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="$" /></label>
+        <label class="wo-cell"><span class="wo-k">Status:</span>
+          <select id="wo-s2">
+            <option value="">(leave blank)</option>
+            <option value="approved">Quote Approved by Customer</option>
+            <option value="hold">Quote Put on Hold by Customer</option>
+          </select>
+        </label>
+      </div>
+      <label class="wo-row"><span class="wo-k">Work order Details 6:</span><textarea id="wo-d6" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 7:</span><textarea id="wo-d7" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 8:</span><textarea id="wo-d8" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 9:</span><textarea id="wo-d9" rows="1" maxlength="200"></textarea></label>
+      <label class="wo-row"><span class="wo-k">Work order Details 10:</span><textarea id="wo-d10" rows="1" maxlength="200"></textarea></label>
+        <div class="wo-gap"></div>
+        <label class="wo-row wo-remarks"><span class="wo-k">Remarks:</span><textarea id="wo-remarks" rows="2" maxlength="500"></textarea></label>
+      </div>
+
+      <div class="wo-sign">
+        <label class="wo-line"><span class="wo-k">Name<span class="wo-red">*</span>:</span><input id="wo-name" type="text" maxlength="60" autocomplete="off" /></label>
+        <div class="wo-sigblock">
+          <span class="wo-k">Signature<span class="wo-red">*</span>:</span>
+          <div class="wo-pad-wrap">
+            <canvas id="wo-pad" width="900" height="300" aria-label="Signature pad. Sign with a finger. Optional."></canvas>
+            <div class="wo-pad-line" aria-hidden="true"></div>
+            <div class="wo-pad-hint" id="wo-pad-hint">Sign here with a finger (optional)</div>
+          </div>
+          <div class="wo-sig-actions"><button type="button" id="wo-clear-sig">Clear signature</button></div>
+        </div>
+        <label class="wo-line wo-date"><span class="wo-k">Date<span class="wo-red">*</span>:</span><input id="wo-date" type="date" /></label>
+      </div>
+
+      <div class="wo-foot">
+        <label>Any additional questions regarding Scheduling, Quotes, Work orders, Materials please reach out to us directly at: <input id="wo-contact" type="tel" inputmode="tel" maxlength="30" autocomplete="off" placeholder="phone number" aria-label="Phone number customers should call" /></label>
+        <label>Please Note: Quote provided is valid for <input id="wo-valid" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="__" aria-label="Number of days the quote is valid" /> Days since the initial provided date.</label>
+      </div>
+     </div>
+    </div>
+
+    <div class="status" id="wo-status" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="btn-download" id="wo-save">Save work order PDF</button>
+      <button type="button" class="btn-new" id="wo-new">Start a new work order</button>
+    </div>
+    <p class="fineprint">The PDF saves to this device. Nothing is stored on the website. Empty lines print blank.</p>
+  </section>
 </main>
 
 <div class="sign-overlay" id="sign-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-h">
@@ -1344,6 +1535,363 @@
     }
   });
   render();
+})();
+</script>
+<script>
+/* All Home work order sheet. Kept separate from the agreement code above so that code is untouched.
+   Everything happens on this device: fields are typed in, the PDF is built in the browser and saved. */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  if (!$("wo")) return;
+
+  /* ----- Agreement / Work order choice (All Home only; hidden for TopSoftware by CSS) ----- */
+  var typeButtons = Array.prototype.slice.call(document.querySelectorAll(".formtype button"));
+  function setForm(kind){
+    if (kind === "workorder") document.body.setAttribute("data-form", "workorder");
+    else document.body.removeAttribute("data-form");
+    typeButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-form") === kind ? "true" : "false");
+    });
+  }
+  typeButtons.forEach(function(b){
+    b.addEventListener("click", function(){ setForm(b.getAttribute("data-form")); });
+  });
+  /* Work order is the default All Home form (Isaac, 2026-12-12); Agreement stays one tap away. */
+  setForm("workorder");
+
+  /* ----- Logo: reuse the All Home logo the page already carries ----- */
+  var logoSrc = "";
+  var pLogo = $("p-logo");
+  if (pLogo && pLogo.getAttribute("data-biz") === "allhome" && /^data:image\/jpeg;base64,/.test(pLogo.getAttribute("src") || "")){
+    logoSrc = pLogo.getAttribute("src");
+    $("wo-logo").src = logoSrc;
+  } else {
+    $("wo-logo").parentNode.hidden = true;
+  }
+
+  var FIELD_IDS = ["cname","addr","email","phone","qnum","q1","s1","q2","s2","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","remarks","name","date","contact","valid"];
+  var f = {};
+  FIELD_IDS.forEach(function(k){ f[k] = $("wo-" + k); });
+  var statusEl = $("wo-status");
+
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || "";
+    statusEl.className = "status" + (msg ? " show " + kind : "");
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function todayIso(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function dateLabel(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? m[2] + "-" + m[3] + "-" + m[1] : "";
+  }
+  f.date.value = todayIso();
+
+  /* The two footer blanks (number to call, days valid) are the company's, not a customer's,
+     so they are remembered on this device only. */
+  var FOOT_KEY = "allhome-work-order-footer";
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(FOOT_KEY) || "null");
+    if (saved){ f.contact.value = saved.contact || ""; f.valid.value = saved.valid || ""; }
+  } catch (e) {}
+  function rememberFooter(){
+    try { window.localStorage.setItem(FOOT_KEY, JSON.stringify({contact:f.contact.value, valid:f.valid.value})); } catch (e) {}
+  }
+  f.contact.addEventListener("input", rememberFooter);
+  f.valid.addEventListener("input", rememberFooter);
+
+  /* Typing 3500 in a quote box becomes $3500 when leaving the box. */
+  [f.q1, f.q2].forEach(function(el){
+    el.addEventListener("blur", function(){
+      var v = el.value.trim();
+      if (/^[0-9.]/.test(v)) el.value = "$" + v;
+    });
+  });
+
+  /* Work detail boxes grow as text is typed so the whole line stays visible on a phone. */
+  var detailBoxes = [];
+  for (var di = 1; di <= 10; di++) detailBoxes.push(f["d" + di]);
+  function fitBox(el){ el.style.height = "auto"; el.style.height = Math.max(42, el.scrollHeight) + "px"; }
+  detailBoxes.forEach(function(el){
+    el.addEventListener("input", function(){ fitBox(el); });
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter") e.preventDefault(); });
+  });
+  typeButtons.forEach(function(b){ b.addEventListener("click", function(){ detailBoxes.forEach(fitBox); }); });
+
+  /* ----- Signature pad (optional) ----- */
+  var pad = $("wo-pad"), hint = $("wo-pad-hint"), ctx = pad.getContext("2d");
+  var signed = false, drawing = false, last = null;
+  function padPoint(e){
+    var r = pad.getBoundingClientRect();
+    return {x:(e.clientX - r.left) * pad.width / r.width, y:(e.clientY - r.top) * pad.height / r.height};
+  }
+  pad.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    drawing = true; last = padPoint(e);
+    try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0b1a3a"; ctx.fillStyle = "#0b1a3a"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(last.x, last.y, 3, 0, Math.PI * 2); ctx.fill();
+    signed = true; hint.hidden = true;
+  });
+  pad.addEventListener("pointermove", function(e){
+    if (!drawing) return;
+    e.preventDefault();
+    var p = padPoint(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+  });
+  function endStroke(){ drawing = false; last = null; }
+  pad.addEventListener("pointerup", endStroke);
+  pad.addEventListener("pointercancel", endStroke);
+  function clearSig(){
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    signed = false; hint.hidden = false;
+  }
+  $("wo-clear-sig").addEventListener("click", clearSig);
+
+  $("wo-new").addEventListener("click", function(){
+    FIELD_IDS.forEach(function(k){ if (k !== "contact" && k !== "valid") f[k].value = ""; });
+    f.date.value = todayIso();
+    detailBoxes.forEach(fitBox);
+    clearSig();
+    setStatus("", "");
+    $("wo").scrollIntoView({block:"start"});
+  });
+
+  /* ----- PDF: one Letter page laid out like the paper work order ----- */
+  function buildPdf(){
+    var P = window.PDFLib;
+    return P.PDFDocument.create().then(function(doc){
+      var S = P.StandardFonts;
+      return Promise.all([
+        doc.embedFont(S.TimesRoman), doc.embedFont(S.TimesRomanBold),
+        doc.embedFont(S.Helvetica), doc.embedFont(S.HelveticaBold),
+        logoSrc ? doc.embedJpg(logoSrc) : null,
+        signed ? doc.embedPng(pad.toDataURL("image/png")) : null
+      ]).then(function(r){
+        var reg = r[0], bold = r[1], sans = r[2], sansBold = r[3], logo = r[4], sig = r[5];
+        var W = 612, H = 792;
+        var page = doc.addPage([W, H]);
+        var black = P.rgb(0, 0, 0), red = P.rgb(0.80, 0.10, 0.10), grey = P.rgb(0.89, 0.89, 0.89), rule = P.rgb(0.25, 0.25, 0.25);
+
+        function clean(font, s){
+          s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+          var out = "";
+          Array.from(s).forEach(function(ch){
+            try { font.encodeText(ch); out += ch; } catch (e) { /* drop characters the PDF font cannot print, such as emoji */ }
+          });
+          return out.replace(/ {2,}/g, " ").trim();
+        }
+        function width(font, size, s){ return font.widthOfTextAtSize(s, size); }
+        // t is measured down from the top of the page
+        function text(s, x, t, size, font, color){
+          if (!s) return x;
+          page.drawText(s, {x:x, y:H - t, size:size, font:font, color:color || black});
+          return x + width(font, size, s);
+        }
+        function rect(x, t, w, h, fill, border){
+          var o = {x:x, y:H - t - h, width:w, height:h};
+          if (fill) o.color = fill;
+          if (border !== 0){ o.borderColor = rule; o.borderWidth = border || 0.75; }
+          page.drawRectangle(o);
+        }
+        function hline(x1, x2, t, thick){
+          page.drawLine({start:{x:x1, y:H - t}, end:{x:x2, y:H - t}, thickness:thick || 0.75, color:rule});
+        }
+        function vline(x, t1, t2){
+          page.drawLine({start:{x:x, y:H - t1}, end:{x:x, y:H - t2}, thickness:0.75, color:rule});
+        }
+        // Shrinks, then trims, so one line always fits the space it has.
+        function fitted(font, s, size, maxW, minSize){
+          var sz = size;
+          while (sz > minSize && width(font, sz, s) > maxW) sz -= 0.5;
+          var out = s;
+          if (width(font, sz, out) > maxW){
+            while (out.length > 1 && width(font, sz, out + "...") > maxW) out = out.slice(0, -1);
+            out = out + "...";
+          }
+          return {s:out, size:sz};
+        }
+        // Word wrap. The first line is shorter because the row label sits in front of it.
+        function wrap(font, size, s, firstW, restW){
+          var lines = [], line = "", maxW = firstW;
+          function flush(){ lines.push(line); line = ""; maxW = restW; }
+          s.split(" ").forEach(function(word){
+            var trial = line ? line + " " + word : word;
+            if (width(font, size, trial) <= maxW){ line = trial; return; }
+            if (line) flush();
+            while (width(font, size, word) > maxW){
+              var cut = word.length;
+              while (cut > 1 && width(font, size, word.slice(0, cut)) > maxW) cut--;
+              line = word.slice(0, cut); word = word.slice(cut); flush();
+            }
+            line = word;
+          });
+          if (line || !lines.length) lines.push(line);
+          return lines;
+        }
+
+        /* Frame, logo, title, customer box */
+        rect(30, 30, 552, 732, null, 0.75);
+        if (logo){
+          rect(54, 46, 158, 104, null, 0.75);
+          var sc = Math.min(142 / logo.width, 88 / logo.height);
+          var lw = logo.width * sc, lh = logo.height * sc;
+          page.drawImage(logo, {x:54 + (158 - lw) / 2, y:H - 46 - (104 + lh) / 2, width:lw, height:lh});
+        }
+        var bx = 228, bw = 338;
+        var title = "NEW CUSTOMER INFORMATION FORM";
+        text(title, bx + (bw - width(bold, 11, title)) / 2, 60, 11, bold);
+        rect(bx, 68, bw, 120, null, 1);
+        [["Customer Name:", f.cname.value], ["Address:", f.addr.value], ["Email:", f.email.value],
+         ["Phone:", f.phone.value], ["Quote Number:", f.qnum.value]].forEach(function(row, i){
+          var t = 88 + i * 22;
+          var x = text(row[0] + " ", bx + 8, t, 12, bold);
+          var v = fitted(reg, clean(reg, row[1]), 12, bx + bw - 8 - x, 7);
+          text(v.s, x, t, v.size, reg);
+        });
+
+        /* Table: plan the rows first so long text can shrink to stay on one page */
+        var TX = 48, TW = 516, PADX = 6, TOP = 202, MAXH = 376;
+        var q = [
+          {amount:f.q1.value, status:f.s1.value, details:[f.d1, f.d2, f.d3, f.d4, f.d5], from:1},
+          {amount:f.q2.value, status:f.s2.value, details:[f.d6, f.d7, f.d8, f.d9, f.d10], from:6}
+        ];
+        function plan(fs, rh){
+          var rows = [{kind:"head", h:rh}], lh = fs * 1.2;
+          q.forEach(function(quote, qi){
+            rows.push({kind:"quote", n:qi + 1, amount:quote.amount, status:quote.status, h:rh});
+            quote.details.forEach(function(el, i){
+              var label = "Work order Details " + (quote.from + i) + ": ";
+              var lines = wrap(reg, fs, clean(reg, el.value), TW - 2 * PADX - width(bold, fs, label), TW - 2 * PADX);
+              rows.push({kind:"detail", label:label, lines:lines, h:rh + (lines.length - 1) * lh});
+            });
+            rows.push({kind:"gap", h:rh});
+          });
+          var rl = wrap(reg, fs, clean(reg, f.remarks.value), TW - 2 * PADX - width(bold, fs, "Remarks: "), TW - 2 * PADX);
+          rows.push({kind:"remarks", label:"Remarks: ", lines:rl, h:rh + 2 + (rl.length - 1) * lh});
+          var total = 0;
+          rows.forEach(function(row){ total += row.h; });
+          return {rows:rows, total:total, fs:fs, rh:rh, lh:lh};
+        }
+        var sizes = [[10, 20], [9.5, 18], [9, 16], [8, 14], [7, 12], [6.5, 11]], pl = null;
+        for (var i = 0; i < sizes.length; i++){
+          pl = plan(sizes[i][0], sizes[i][1]);
+          if (pl.total <= MAXH) break;
+        }
+        var fs = pl.fs, t = TOP, mid = TX + TW / 2;
+        pl.rows.forEach(function(row){
+          var base = t + pl.rh / 2 + fs * 0.34;
+          if (row.kind === "head"){
+            rect(TX, t, TW, row.h, grey);
+            var hd = "Quotation & Work Order Details Below";
+            text(hd, TX + (TW - width(bold, fs + 0.5, hd)) / 2, base, fs + 0.5, bold);
+          } else if (row.kind === "quote"){
+            rect(TX, t, TW, row.h);
+            vline(mid, t, t + row.h);
+            var x = text("Quote " + row.n + ": ", TX + PADX, base, fs, bold);
+            var amt = clean(bold, row.amount);
+            if (/^[0-9.]/.test(amt)) amt = "$" + amt;
+            var a = fitted(bold, amt, fs, mid - PADX - x, 6);
+            text(a.s, x, base, a.size, bold, red);
+            x = text("Status: ", mid + PADX, base, fs, bold);
+            if (row.status === "approved"){
+              x = text("Quote ", x, base, fs, bold);
+              x = text("Approved", x, base, fs, bold, red);
+              text(" by Customer", x, base, fs, bold);
+            } else if (row.status === "hold"){
+              x = text("Quote Put on ", x, base, fs, bold);
+              x = text("Hold", x, base, fs, bold, red);
+              text(" by Customer", x, base, fs, bold);
+            }
+          } else if (row.kind === "detail" || row.kind === "remarks"){
+            rect(TX, t, TW, row.h, row.kind === "remarks" ? grey : null);
+            if (row.kind === "remarks") base += 1;
+            var lx = text(row.label, TX + PADX, base, fs, bold);
+            row.lines.forEach(function(line, li){
+              text(line, li === 0 ? lx : TX + PADX, base + li * pl.lh, fs, reg);
+            });
+          } else {
+            rect(TX, t, TW, row.h);
+          }
+          t += row.h;
+        });
+
+        /* Name, signature, date */
+        var ts = t + 50;
+        var nx = text("Name", 70, ts, 11, bold);
+        nx = text("*", nx, ts, 11, bold, red);
+        nx = text(":", nx, ts, 11, bold) + 4;
+        hline(nx, 262, ts + 2, 0.6);
+        var nm = fitted(reg, clean(reg, f.name.value), 11, 262 - nx - 4, 7);
+        text(nm.s, nx + 3, ts - 1, nm.size, reg);
+        var sx = text("Signature", 290, ts, 11, bold);
+        sx = text("*", sx, ts, 11, bold, red);
+        sx = text(":", sx, ts, 11, bold) + 5;
+        hline(sx, 540, ts + 2, 0.6);
+        if (sig){
+          var sw = Math.min(540 - sx, 150), sh = sw * sig.height / sig.width;
+          page.drawImage(sig, {x:sx + 4, y:H - (ts + 8), width:sw, height:sh});
+        }
+        var dt = ts + 42;
+        var dx = text("Date", 70, dt, 11, bold);
+        dx = text("*", dx, dt, 11, bold, red);
+        dx = text(":", dx, dt, 11, bold);
+        text(dateLabel(f.date.value), dx + 9, dt, 11, reg);
+
+        /* Footer note */
+        var ft = dt + 34;
+        rect(60, ft, 492, 46, null, 1);
+        var fx = text("Any additional questions regarding Scheduling, Quotes, Work orders, Materials please reach out to us directly at: ", 68, ft + 18, 7.5, sans) + 1.5;
+        var contact = clean(sansBold, f.contact.value);
+        if (contact){
+          var c = fitted(sansBold, contact, 7.5, 544 - fx, 5);
+          text(c.s, fx, ft + 18, c.size, sansBold, red);
+        } else {
+          hline(fx, 544, ft + 19, 0.5);
+        }
+        fx = text("Please Note: Quote provided is valid for ", 68, ft + 36, 7.5, sans) + 1.5;
+        var days = clean(sansBold, f.valid.value);
+        if (days){ fx = text(days, fx, ft + 36, 7.5, sansBold, red); }
+        else { hline(fx, fx + 22, ft + 37, 0.5); fx += 22; }
+        text(" Days since the initial provided date.", fx, ft + 36, 7.5, sans);
+
+        var who = clean(reg, f.cname.value);
+        doc.setTitle("Work Order" + (who ? " - " + who : ""));
+        doc.setAuthor("All Home Roofing & Exteriors");
+        return doc.save();
+      });
+    });
+  }
+
+  function fileName(){
+    var who = String(f.cname.value || "").replace(/[\\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    return "Work Order - " + (who || "All Home") + ".pdf";
+  }
+
+  $("wo-save").addEventListener("click", function(){
+    if (!window.PDFLib){
+      setStatus("The PDF tool didn't load. Check the connection, reload the page and try again.", "error");
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    setStatus("Building the PDF...", "ok");
+    buildPdf().then(function(bytes){
+      var name = fileName();
+      var url = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      setStatus("Saved: " + name, "ok");
+    }).catch(function(){
+      setStatus("Couldn't build the PDF. Try again, or clear the signature and re-sign.", "error");
+    }).then(function(){ btn.disabled = false; });
+  });
 })();
 </script>
 </body>
