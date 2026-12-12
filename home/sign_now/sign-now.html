@@ -668,10 +668,12 @@
 
     <div class="status" id="wo-status" role="status" aria-live="polite"></div>
     <div class="actions">
-      <button type="button" class="btn-download" id="wo-save">Save work order PDF</button>
+      <button type="button" class="btn-download" id="wo-save">Download work order PDF</button>
+      <a class="btn-download" id="wo-dl" hidden style="text-align:center;text-decoration:none;display:block">Tap here to download the PDF</a>
+      <button type="button" class="btn-new" id="wo-share" hidden>Share or save to Files</button>
       <button type="button" class="btn-new" id="wo-new">Start a new work order</button>
     </div>
-    <p class="fineprint">The PDF saves to this device. Nothing is stored on the website. Empty lines print blank.</p>
+    <p class="fineprint">The PDF downloads to this device. Nothing is stored on the website. Empty lines print blank.</p>
   </section>
 </main>
 
@@ -1660,6 +1662,7 @@
     detailBoxes.forEach(fitBox);
     clearSig();
     setStatus("", "");
+    $("wo-dl").hidden = true; $("wo-share").hidden = true;
     $("wo").scrollIntoView({block:"start"});
   });
 
@@ -1874,6 +1877,11 @@
     return "Work Order - " + (who || "All Home") + ".pdf";
   }
 
+  var lastUrl = "", lastFile = null;
+  $("wo-share").addEventListener("click", function(){
+    if (!lastFile) return;
+    navigator.share({files:[lastFile], title: lastFile.name}).catch(function(){});
+  });
   $("wo-save").addEventListener("click", function(){
     if (!window.PDFLib){
       setStatus("The PDF tool didn't load. Check the connection, reload the page and try again.", "error");
@@ -1884,12 +1892,23 @@
     setStatus("Building the PDF...", "ok");
     buildPdf().then(function(bytes){
       var name = fileName();
-      var url = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+      var blob = new Blob([bytes], {type:"application/pdf"});
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      var url = lastUrl = URL.createObjectURL(blob);
+      /* A real link the user taps always downloads, even when the phone blocks the automatic one. */
+      var dl = $("wo-dl");
+      dl.href = url; dl.download = name; dl.hidden = false;
+      dl.textContent = "Tap here to download: " + name;
+      lastFile = null;
+      try {
+        var file = new File([blob], name, {type:"application/pdf"});
+        if (navigator.canShare && navigator.canShare({files:[file]})) lastFile = file;
+      } catch (e) {}
+      $("wo-share").hidden = !lastFile;
       var a = document.createElement("a");
       a.href = url; a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-      setStatus("Saved: " + name, "ok");
+      setStatus("PDF ready: " + name + ". If it didn't download by itself, tap the download button below.", "ok");
     }).catch(function(){
       setStatus("Couldn't build the PDF. Try again, or clear the signature and re-sign.", "error");
     }).then(function(){ btn.disabled = false; });
