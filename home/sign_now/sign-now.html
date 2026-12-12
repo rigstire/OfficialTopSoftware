@@ -380,7 +380,7 @@
   .wo-foot label{display:block}
   .wo-foot label + label{margin-top:8px}
   .wo-foot input{display:inline-block;width:auto;font-family:inherit;font-size:16px;color:#c81e1e;font-weight:700;min-height:38px;padding:5px 8px;vertical-align:middle}
-  .wo-foot #wo-contact{width:170px}
+  .wo-foot #wo-contact{width:190px}
   .wo-foot #wo-valid{width:64px;text-align:center}
 
   @media (max-width:620px){
@@ -1597,6 +1597,8 @@
     var saved = JSON.parse(window.localStorage.getItem(FOOT_KEY) || "null");
     if (saved){ f.contact.value = saved.contact || ""; f.valid.value = saved.valid || ""; }
   } catch (e) {}
+  /* All Home number to reach out to (Isaac, 2026-12-12). Still editable. */
+  if (!f.contact.value.trim()) f.contact.value = "+1 (602) 893-9467";
   function rememberFooter(){
     try { window.localStorage.setItem(FOOT_KEY, JSON.stringify({contact:f.contact.value, valid:f.valid.value})); } catch (e) {}
   }
