@@ -16,7 +16,7 @@ def about_view(request):
 
 
 def robots_page_view(request):
-    from .robots_catalog import MONTHLY_TERM, ROBOTS, money
+    from .robots_catalog import MONTHLY_TERM, ROBOTS, SCHOOL_OFFER, money
 
     ctx = {
         "robots": ROBOTS,
@@ -24,6 +24,7 @@ def robots_page_view(request):
         "rent_from": money(min(r["rent"][0][1] for r in ROBOTS if r["rent"])),
         "monthly_from": money(min(r["monthly"] for r in ROBOTS if r["monthly"])),
         "term": MONTHLY_TERM,
+        "school": SCHOOL_OFFER,
         "credits": [r for r in ROBOTS if r["visual"]["kind"] == "photo"],
     }
     return render(request, "robots.html", ctx)

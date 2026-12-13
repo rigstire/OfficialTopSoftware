@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
   <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
-  <link rel="stylesheet" href="{% static 'robots/robots.css' %}?v=5" />
+  <link rel="stylesheet" href="{% static 'robots/robots.css' %}?v=6" />
   <link rel="preload" as="image" href="{% static 'robots/g1-stage.webp' %}" />
   <script src="{% static 'js/navbar.js' %}"></script>
 </head>
@@ -143,6 +143,20 @@
           </div>
         </article>
         {% endfor %}
+
+        <aside class="rb-school rb-reveal" id="schools" aria-labelledby="rb-school-h">
+          <div class="rb-school-txt">
+            <span class="rb-way-k">Schools &amp; colleges</span>
+            <h3 id="rb-school-h">{{ school.name }}</h3>
+            <p>The programmable R1 EDU, classroom-ready: delivered, set up and your team trained by us. Formal written quote within one business day.</p>
+          </div>
+          <div class="rb-school-buy">
+            <b class="rb-grad">{{ school.price_text }}</b>
+            <span>For schools and colleges, plus tax</span>
+            <a class="rb-btn rb-btn-main" href="mailto:isaacchaidez@topsoftware.tech?subject=School%20quote%3A%20Unitree%20R1%20EDU">Request a School Quote</a>
+            <a class="rb-school-tel" href="tel:7608011172">or call (760) 801-1172</a>
+          </div>
+        </aside>
       </div>
     </section>
 

@@ -354,3 +354,18 @@ body.rb-page::before { display: none; }
   .rb-cmp-specs > div { grid-template-columns: 5.2rem minmax(0, 1fr); }
   .rb-cmp-card dt, .rb-cmp-card dd { overflow-wrap: anywhere; }
 }
+
+/* Schools & colleges block (2026-12-13) */
+.rb-school { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.4rem 2rem; align-items: center; margin: 2.4rem 0 3rem; padding: 1.5rem 1.6rem; border: 1px solid rgba(167, 139, 250, 0.7); border-radius: 20px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(255, 255, 255, 0.03)); min-width: 0; }
+.rb-school h3 { color: #fff; font-size: clamp(1.3rem, 3.6vw, 1.8rem); line-height: 1.2; margin: 0.45rem 0 0.5rem; }
+.rb-school p { color: #cfc9e6; font-size: 0.97rem; line-height: 1.55; margin: 0; }
+.rb-school-buy { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.rb-school-buy b { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.1; font-weight: 700; }
+.rb-school-buy span { color: var(--mute); font-size: 0.82rem; }
+.rb-school-buy .rb-btn { margin-top: 0.7rem; }
+.rb-school-tel { color: var(--p3); font-size: 0.9rem; text-decoration: none; margin-top: 0.35rem; }
+.rb-school-tel:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 760px) {
+  .rb-school { grid-template-columns: 1fr; padding: 1.25rem 1.1rem; }
+  .rb-school-buy .rb-btn { width: 100%; text-align: center; }
+}
