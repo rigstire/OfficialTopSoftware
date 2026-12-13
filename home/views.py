@@ -15,6 +15,39 @@ def about_view(request):
     return render(request, "about.html")
 
 
+def robots_page_view(request):
+    from .robots_catalog import MONTHLY_TERM, ROBOTS, money
+
+    ctx = {
+        "robots": ROBOTS,
+        "buy_from": money(min(r["price"] for r in ROBOTS)),
+        "rent_from": money(min(r["rent"][0][1] for r in ROBOTS if r["rent"])),
+        "monthly_from": money(min(r["monthly"] for r in ROBOTS if r["monthly"])),
+        "term": MONTHLY_TERM,
+        "credits": [r for r in ROBOTS if r["visual"]["kind"] == "photo"],
+    }
+    return render(request, "robots.html", ctx)
+
+
+def robots_order_view(request, slug=None):
+    """Reserve links on the Robots page land here and are sent on to the
+    reserve-request page (no payment, no site mail). See robots_catalog.RESERVE_URL.
+    """
+    from urllib.parse import urlencode
+
+    from django.shortcuts import redirect
+
+    from .robots_catalog import RESERVE_URL, ROBOTS_BY_SLUG
+
+    q = {}
+    robot = slug or request.GET.get("robot", "")
+    if robot in ROBOTS_BY_SLUG:
+        q["robot"] = robot
+    if request.GET.get("plan") in ("buy", "rent", "monthly"):
+        q["plan"] = request.GET["plan"]
+    return redirect(RESERVE_URL + ("?" + urlencode(q) if q else ""))
+
+
 def privacy_view(request):
     return render(request, "privacy.html")
 
@@ -59,6 +92,7 @@ SITEMAP_URL_NAMES = [
     "pricing",
     "portfolio",
     "media_portfolio",
+    "robots_page",
     "contact",
     "sales_application",
     "privacy",

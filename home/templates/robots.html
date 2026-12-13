@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Robots for Business | TopSoftware</title>
+  <meta name="description" content="Humanoid robots and robot dogs for business from TopSoftware. Buy one set up, rent one for an event or ask about a monthly plan. Send a reserve request or call (760) 801-1172." />
+  <meta name="theme-color" content="#07040f" />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
+  <link rel="stylesheet" href="{% static 'robots/robots.css' %}?v=4" />
+  <link rel="preload" as="image" href="{% static 'robots/g1-stage.webp' %}" />
+  <script src="{% static 'js/navbar.js' %}"></script>
+</head>
+<body class="rb-page">
+  {% include "navbar.html" %}
+
+  <!-- v3 (live-safe draft). Prices and "what's included" are proposals awaiting Isaac's final okay.
+       Photos are Creative Commons, credited on the page; drawings are ours and labelled. See robots-draft/IMAGE-SOURCES.md. -->
+  <main class="rb">
+
+    <section class="rb-hero">
+      <canvas class="rb-sky" data-sky aria-hidden="true"></canvas>
+      <div class="rb-floor" aria-hidden="true"></div>
+      <div class="rb-glow rb-glow-a"></div>
+      <div class="rb-glow rb-glow-b"></div>
+      <div class="rb-wrap rb-hero-grid">
+        <div class="rb-hero-copy">
+          <p class="rb-label rb-live"><i></i>TopSoftware Robots &middot; Reserve requests open</p>
+          <h1><span class="rb-line">The robots</span> <span class="rb-line">are <span class="rb-grad">here.</span></span></h1>
+          <p class="rb-hero-sub">Real humanoids and robot dogs for your business. Buy one set up and ready, rent one for your event, or ask about a monthly plan. Backed by a software team you can call.</p>
+          <div class="rb-hero-prices">
+            <p class="rb-hero-price">Buy from <strong class="rb-grad">{{ buy_from }}</strong></p>
+            <p class="rb-hero-price">Rent from <strong class="rb-grad">{{ rent_from }}</strong></p>
+            <p class="rb-hero-price">Monthly from <strong class="rb-grad">{{ monthly_from }}</strong></p>
+          </div>
+          <div class="rb-cta">
+            <a href="{% url 'robots_order' %}" class="rb-btn rb-btn-main">Reserve a Robot</a>
+            <a href="tel:7608011172" class="rb-btn rb-btn-ghost">Call (760) 801-1172</a>
+          </div>
+          <p class="rb-hero-fine">No payment to reserve. We call you within one business day.</p>
+        </div>
+        <figure class="rb-pod">
+          <div class="rb-pod-frame">
+            <img src="{% static 'robots/g1-stage.webp' %}" width="880" height="1100" alt="A real Unitree G1 humanoid robot standing in a spotlight on a show stage" fetchpriority="high" />
+            <span class="rb-scan" aria-hidden="true"></span>
+            <span class="rb-corner rb-c1" aria-hidden="true"></span><span class="rb-corner rb-c2" aria-hidden="true"></span>
+            <span class="rb-corner rb-c3" aria-hidden="true"></span><span class="rb-corner rb-c4" aria-hidden="true"></span>
+            <span class="rb-chip rb-chip-a"><b>132 cm</b>tall</span>
+            <span class="rb-chip rb-chip-b"><b>23</b>moving joints</span>
+            <span class="rb-chip rb-chip-c"><b>~2 hr</b>battery</span>
+            <span class="rb-pod-id">UNITREE G1 <em>/ real photo</em></span>
+          </div>
+          <figcaption>Photo: RuinDig/Yuki Uchida, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener license">CC BY 4.0</a>, cropped.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="rb-ticker" aria-hidden="true">
+      <div class="rb-ticker-run">
+        <span>Humanoids</span><span>Robot dogs</span><span>Buy</span><span>Rent for an event</span><span>Monthly plans</span><span>Set up by a software team</span>
+        <span>Humanoids</span><span>Robot dogs</span><span>Buy</span><span>Rent for an event</span><span>Monthly plans</span><span>Set up by a software team</span>
+      </div>
+    </div>
+
+    <div class="rb-nums">
+      <div class="rb-num"><b data-count>3</b><span>Ways to get one</span></div>
+      <div class="rb-num"><b data-count>132 cm</b><span>Tallest humanoid</span></div>
+      <div class="rb-num"><b data-count>360&deg;</b><span>LiDAR on the dog</span></div>
+      <div class="rb-num"><b data-count>1 call</b><span>Setup and support</span></div>
+    </div>
+
+    <section class="rb-sec" id="robots" style="border-top:0; padding-bottom:0;">
+      <div class="rb-wrap">
+        <p class="rb-label">The lineup</p>
+        <h2>Pick your robot.</h2>
+        <p class="rb-lead">Every robot is sourced through a US dealer, then delivered and set up by us. Prices are plus tax. Delivery time is confirmed when you reserve.</p>
+
+        {% for r in robots %}
+        <article class="rb-robot rb-reveal" id="{{ r.slug }}" data-name="{{ r.name }}" data-price="{{ r.price_prefix }}{{ r.price_text }}" data-order="{% url 'robots_order_robot' r.slug %}">
+          <figure class="rb-stage-box">
+            <div class="rb-stage rb-stage-{{ r.visual.kind }}">
+              <span class="rb-tag">{{ r.type }}</span>
+              <span class="rb-code" aria-hidden="true">{{ r.visual.code }}</span>
+              {% if r.visual.kind == "photo" %}
+              <img src="{% static r.visual.src %}" alt="{{ r.visual.alt }}" loading="lazy" decoding="async" width="{{ r.visual.w }}" height="{{ r.visual.h }}" />
+              <span class="rb-kind">Real photo</span>
+              {% else %}
+              <canvas class="rb-holo" data-holo="{{ r.visual.code }}" role="img" aria-label="Drawing of a humanoid robot made of glowing points. Illustration, not a photo of the {{ r.name }}."></canvas>
+              <span class="rb-kind rb-kind-art">Illustration</span>
+              {% endif %}
+              <span class="rb-corner rb-c1" aria-hidden="true"></span><span class="rb-corner rb-c2" aria-hidden="true"></span>
+              <span class="rb-corner rb-c3" aria-hidden="true"></span><span class="rb-corner rb-c4" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              {{ r.visual.note }}
+              {% if r.visual.kind == "photo" %}Photo: <a href="{{ r.visual.source_url }}" rel="noopener">{{ r.visual.credit }}</a>, <a href="{{ r.visual.licence_url }}" rel="noopener license">{{ r.visual.licence }}</a>, cropped.{% endif %}
+            </figcaption>
+          </figure>
+          <div class="rb-info">
+            <span class="rb-idx" aria-hidden="true">{{ r.num }}</span>
+            <h3>{{ r.name }}</h3>
+            <p class="rb-robot-tag">{{ r.tagline }}</p>
+            <p class="rb-robot-desc">{{ r.desc }}</p>
+            <div class="rb-stats">
+              {% for big, small in r.stats %}<div class="rb-stat"><b data-count>{{ big }}</b><span>{{ small }}</span><i aria-hidden="true"></i></div>{% endfor %}
+            </div>
+            <ul class="rb-points">
+              {% for p in r.points %}<li>{{ p }}</li>{% endfor %}
+            </ul>
+            <div class="rb-ways">
+              <a class="rb-way rb-way-main" href="{% url 'robots_order_robot' r.slug %}?plan=buy">
+                <span class="rb-way-k">Buy</span>
+                <b class="rb-grad">{{ r.price_prefix }}{{ r.price_text }}</b>
+                <span>Delivered, set up, team trained. No payment to reserve.</span>
+              </a>
+              {% if r.rent %}
+              <a class="rb-way" href="{% url 'robots_order_robot' r.slug %}?plan=rent">
+                <span class="rb-way-k">Rent &middot; by request</span>
+                <b>From {{ r.rent_from_text }}</b>
+                <span>1 hour with our operator. Full day {{ r.rent_day_text }}. Date confirmed on call.</span>
+              </a>
+              {% endif %}
+              {% if r.monthly %}
+              <a class="rb-way" href="{% url 'robots_order_robot' r.slug %}?plan=monthly">
+                <span class="rb-way-k">Monthly &middot; by request</span>
+                <b>{{ r.monthly_text }}<small>/mo</small></b>
+                <span>Robot plus support, {{ term }} months. Availability confirmed on call.</span>
+              </a>
+              {% endif %}
+            </div>
+            <div class="rb-buy">
+              <a class="rb-btn rb-btn-main" href="{% url 'robots_order_robot' r.slug %}">Reserve {{ r.name }}</a>
+              <button type="button" class="rb-watch" data-watch="{{ r.video }}">Watch it move</button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="rb-sec" id="films">
+      <div class="rb-wrap">
+        <p class="rb-label">See them move</p>
+        <h2>Don't take our word for it.</h2>
+        <p class="rb-lead">Official films from the maker, Unitree Robotics. Tap a card and it plays here from Unitree's YouTube channel.</p>
+        <div class="rb-films">
+          <div class="rb-film rb-reveal">
+            <button type="button" data-yt="v1Q4Su54iho" data-title="Unitree R1, official film" aria-label="Play the Unitree R1 film">
+              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">R1</span>
+              <span class="rb-play"></span><span class="rb-film-name">Unitree R1<small>Official film &middot; plays from YouTube</small></span>
+            </button>
+          </div>
+          <div class="rb-film rb-reveal">
+            <button type="button" data-yt="GzX1qOIO1bE" data-title="Unitree G1, official film" aria-label="Play the Unitree G1 film">
+              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">G1</span>
+              <span class="rb-play"></span><span class="rb-film-name">Unitree G1<small>Official film &middot; plays from YouTube</small></span>
+            </button>
+          </div>
+          <div class="rb-film rb-reveal">
+            <button type="button" data-yt="6zPvT0ig1VM" data-title="Unitree Go2, official film" aria-label="Play the Unitree Go2 film">
+              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">GO2</span>
+              <span class="rb-play"></span><span class="rb-film-name">Unitree Go2<small>Official film &middot; plays from YouTube</small></span>
+            </button>
+          </div>
+        </div>
+        <p class="rb-small">Videos are Unitree's own, played from Unitree's YouTube channel. Prices named in them are the maker's overseas base prices and are not our prices. Ours are for robots sourced through a US dealer, delivered, set up and supported. Stunts shown are by the maker's team; what a robot does at your business depends on the model and setup.</p>
+      </div>
+    </section>
+
+    <section class="rb-sec">
+      <div class="rb-wrap">
+        <p class="rb-label">What businesses use them for</p>
+        <h2>Built to get you noticed.</h2>
+        <div class="rb-cards">
+          <div class="rb-card rb-reveal"><i>01</i><h3>Showroom attraction</h3><p>A robot in your lobby or showroom that people stop for, run by a trained staff member.</p></div>
+          <div class="rb-card rb-reveal"><i>02</i><h3>Booth demos</h3><p>Scheduled demos at your booth or opening, in a marked-off area with space around the robot.</p></div>
+          <div class="rb-card rb-reveal"><i>03</i><h3>Marketing content</h3><p>Videos and photos people actually share.</p></div>
+          <div class="rb-card rb-reveal"><i>04</i><h3>Education</h3><p>Classrooms, labs and teams learning robotics and AI.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rb-sec">
+      <div class="rb-wrap">
+        <p class="rb-label">Side by side</p>
+        <h2>Compare the four.</h2>
+        <div class="rb-table-wrap" tabindex="0" role="region" aria-label="Robot comparison table">
+          <table class="rb-table">
+            <thead><tr><th></th>{% for r in robots %}<th scope="col">{{ r.name }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              <tr><th scope="row">Buy</th>{% for r in robots %}<td class="rb-tprice">{{ r.price_prefix }}{{ r.price_text }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Rent, by request</th>{% for r in robots %}<td>{% if r.rent %}From {{ r.rent_from_text }}{% else %}Not offered{% endif %}</td>{% endfor %}</tr>
+              <tr><th scope="row">Monthly, by request</th>{% for r in robots %}<td>{% if r.monthly %}{{ r.monthly_text }}/mo{% else %}By quote{% endif %}</td>{% endfor %}</tr>
+              <tr><th scope="row">Type</th>{% for r in robots %}<td>{{ r.type }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Size</th>{% for r in robots %}<td>{{ r.t_height }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Weight</th>{% for r in robots %}<td>{{ r.t_weight }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Joints</th>{% for r in robots %}<td>{{ r.t_joints }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Battery</th>{% for r in robots %}<td>{{ r.t_battery }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Control</th>{% for r in robots %}<td>{{ r.t_program }}</td>{% endfor %}</tr>
+              <tr><th scope="row">Best for</th>{% for r in robots %}<td>{{ r.t_best }}</td>{% endfor %}</tr>
+              <tr><th scope="row"></th>{% for r in robots %}<td><a href="{% url 'robots_order_robot' r.slug %}">Reserve</a></td>{% endfor %}</tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rb-swipe">Swipe the table sideways to see all four.</p>
+      </div>
+    </section>
+
+    <section class="rb-sec">
+      <div class="rb-wrap">
+        <p class="rb-label">Three ways to get one</p>
+        <h2>Own it, rent it, or pay monthly.</h2>
+        <div class="rb-cards rb-cards-3">
+          <div class="rb-card rb-reveal"><i>BUY</i><h3>Yours, set up and ready</h3><p>We deliver it, set it up, train your team and support you for 90 days. Custom programming on the EDU model.</p></div>
+          <div class="rb-card rb-reveal"><i>RENT &middot; BY REQUEST</i><h3>A robot for your event</h3><p>We bring the robot and a trained operator, set up a marked demo area, run the show and pack up. From {{ rent_from }} for an hour. Dates are by request and confirmed on the call.</p></div>
+          <div class="rb-card rb-reveal"><i>MONTHLY &middot; BY REQUEST</i><h3>Robot plus support</h3><p>One monthly price for the robot, setup and ongoing support, on a {{ term }}-month plan. From {{ monthly_from }} a month. Availability and terms are confirmed on the call.</p></div>
+        </div>
+        <div class="rb-steps">
+          <div class="rb-step rb-reveal"><h3>Send a reserve request</h3><p>Pick your robot and how you want it. Two short steps. No payment, no cart, no account.</p></div>
+          <div class="rb-step rb-reveal"><h3>We call you</h3><p>Within one business day, to confirm price, availability and delivery, and anything you want it programmed to do.</p></div>
+          <div class="rb-step rb-reveal"><h3>Delivered and set up</h3><p>We unbox it, test it, train your team and stay on call.</p></div>
+        </div>
+        <div class="rb-cards rb-cards-3">
+          <div class="rb-card"><h3>Through a US dealer</h3><p>Your robot comes through a US dealer, not an overseas order you place yourself. We handle the ordering.</p></div>
+          <div class="rb-card"><h3>One number to call</h3><p>Help by phone from the team that set it up. If something goes wrong, we work the warranty claim with the dealer for you.</p></div>
+          <div class="rb-card"><h3>We write software</h3><p>Custom programming on the EDU versions, by quote. Need a reception or serving robot instead? Ask us.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rb-sec">
+      <div class="rb-wrap">
+        <p class="rb-label">Straight talk</p>
+        <h2>What they can and can't do today.</h2>
+        <div class="rb-honest">
+          <div class="rb-card">
+            <h3>They can</h3>
+            <ul>
+              <li>Walk, move, follow and put on a show</li>
+              <li>Talk and respond using built-in AI</li>
+              <li>Star in your videos and demos</li>
+              <li>Teach robotics and AI hands-on</li>
+            </ul>
+          </div>
+          <div class="rb-card">
+            <h3>They can't</h3>
+            <ul>
+              <li>Replace an employee or run a front desk alone</li>
+              <li>Stock shelves, clean or carry heavy loads</li>
+              <li>Run all day: they need charging breaks</li>
+              <li>Work unattended or in a tight crowd</li>
+            </ul>
+          </div>
+        </div>
+        <p class="rb-small"><strong style="color:#fff;">Safety first.</strong> The maker's rules say to keep people at least 1 meter (about 3 feet) from a moving robot, and not to run it close to children, elderly or pregnant people, or people with disabilities. Plan for an open area and a trained person in charge. We'll show your team how.</p>
+        <p class="rb-small"><strong style="color:#fff;">For homes, coming later.</strong> Home helper robots are where this is going, and it's where we're going. Our goal is a TopSoftware robot of our own. Want to hear about it first? Call or email us.</p>
+      </div>
+    </section>
+
+    <section class="rb-sec rb-final">
+      <div class="rb-wrap">
+        <p class="rb-label">Ready when you are</p>
+        <h2>Reserve yours, or just ask.</h2>
+        <p class="rb-lead">Tell us which robot and what you want it to do. We'll call you within one business day to confirm price, availability and delivery.</p>
+        <a href="tel:7608011172" class="rb-phone">(760) 801-1172</a><br />
+        <a href="mailto:isaacchaidez@topsoftware.tech?subject=Robot%20reserve%20request" class="rb-mail">isaacchaidez@topsoftware.tech</a>
+        <div class="rb-cta">
+          <a href="{% url 'robots_order' %}" class="rb-btn rb-btn-main">Reserve a Robot</a>
+          <a href="tel:7608011172" class="rb-btn rb-btn-ghost">Call Now</a>
+          <a href="mailto:isaacchaidez@topsoftware.tech?subject=Robot%20reserve%20request" class="rb-btn rb-btn-ghost">Email Us</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rb-wrap">
+      <div class="rb-legal">
+        <p>
+          Unitree robots are made by Unitree Robotics. TopSoftware is an independent company and is not affiliated with Unitree.
+          Product names and videos belong to their owners. Specifications come from the maker and can change.
+          Prices are in US dollars, plus tax, and are confirmed with you before you pay anything. A reserve request is not an order and takes no payment.
+        </p>
+        <p id="credits">
+          <strong>Image credits.</strong>
+          {% for r in credits %}{{ r.name }} photo: &ldquo;<a href="{{ r.visual.source_url }}" rel="noopener">{{ r.visual.title }}</a>&rdquo; by {{ r.visual.credit }}, licensed under <a href="{{ r.visual.licence_url }}" rel="noopener license">{{ r.visual.licence }}</a>; {{ r.visual.changes }}. {% endfor %}
+          Photos show real robots photographed by independent photographers, who do not endorse TopSoftware. Pictures marked &ldquo;Illustration&rdquo; are drawings made by TopSoftware and are not photos of a product.
+        </p>
+      </div>
+    </div>
+
+    <div class="rb-bar" id="rb-bar">
+      <p class="rb-bar-txt"><span data-bar-name>Rent from {{ rent_from }}</span><b data-bar-price>Buy from {{ buy_from }}</b></p>
+      <a href="{% url 'robots_order' %}" class="rb-btn rb-btn-main">Reserve</a>
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+  <script src="{% static 'robots/robots.js' %}?v=4" defer></script>
+</body>
+</html>
