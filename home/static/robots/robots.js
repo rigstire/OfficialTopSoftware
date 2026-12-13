@@ -159,16 +159,46 @@
     });
   });
 
-  /* ---------- Videos load only when tapped, so the page stays fast ---------- */
-  function play(btn) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
-    f.title = btn.getAttribute('data-title') || 'Robot video';
-    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
-    btn.parentNode.replaceChild(f, btn);
+  /* ---------- Videos load only when tapped, so the page stays fast ----------
+     The site sends "Referrer-Policy: same-origin", so a plain YouTube iframe gets no
+     referrer and YouTube refuses to play it ("Error 153"). The iframe therefore sets its
+     own referrer policy. Each card is also a real link to the film on YouTube: if the
+     player still reports an error, the card comes back and a tap opens YouTube instead. */
+  var YT = 'https://www.youtube.com';
+  var live = [];
+  function restore(rec) {
+    var i = live.indexOf(rec);
+    if (i < 0) return;
+    live.splice(i, 1);
+    rec.card.setAttribute('data-yt-off', '1'); // from now on this card simply opens YouTube
+    if (rec.frame.parentNode) rec.frame.parentNode.replaceChild(rec.card, rec.frame);
   }
-  root.querySelectorAll('[data-yt]').forEach(function (btn) { btn.addEventListener('click', function () { play(btn); }); });
+  window.addEventListener('message', function (e) {
+    if (e.origin !== YT || typeof e.data !== 'string') return;
+    var d; try { d = JSON.parse(e.data); } catch (err) { return; }
+    if (!d || d.event !== 'onError') return;
+    live.slice().forEach(function (rec) { if (rec.frame.contentWindow === e.source) restore(rec); });
+  });
+  function play(card) {
+    var f = document.createElement('iframe'), rec = { card: card, frame: f };
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); // must be set before src
+    f.title = card.getAttribute('data-title') || 'Robot video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.allowFullscreen = true;
+    f.addEventListener('load', function () { // ask the player to report errors to this page
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT); } catch (err) {}
+    });
+    f.src = YT + '/embed/' + card.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    live.push(rec);
+    card.parentNode.replaceChild(f, card);
+  }
+  root.querySelectorAll('[data-yt]').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (card.getAttribute('data-yt-off') || e.metaKey || e.ctrlKey || e.shiftKey) return; // plain link to YouTube
+      e.preventDefault();
+      play(card);
+    });
+  });
   root.querySelectorAll('[data-watch]').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = document.getElementById('films'), card = root.querySelector('[data-yt="' + b.getAttribute('data-watch') + '"]');

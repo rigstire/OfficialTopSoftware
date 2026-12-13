@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
   <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
-  <link rel="stylesheet" href="{% static 'robots/robots.css' %}?v=4" />
+  <link rel="stylesheet" href="{% static 'robots/robots.css' %}?v=5" />
   <link rel="preload" as="image" href="{% static 'robots/g1-stage.webp' %}" />
   <script src="{% static 'js/navbar.js' %}"></script>
 </head>
@@ -152,23 +152,32 @@
         <h2>Don't take our word for it.</h2>
         <p class="rb-lead">Official films from the maker, Unitree Robotics. Tap a card and it plays here from Unitree's YouTube channel.</p>
         <div class="rb-films">
-          <div class="rb-film rb-reveal">
-            <button type="button" data-yt="v1Q4Su54iho" data-title="Unitree R1, official film" aria-label="Play the Unitree R1 film">
-              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">R1</span>
-              <span class="rb-play"></span><span class="rb-film-name">Unitree R1<small>Official film &middot; plays from YouTube</small></span>
-            </button>
+          <div class="rb-film-item rb-reveal">
+            <div class="rb-film">
+              <a class="rb-film-card" href="https://www.youtube.com/watch?v=v1Q4Su54iho" target="_blank" rel="noopener" data-yt="v1Q4Su54iho" data-title="Unitree R1, official film" aria-label="Play the Unitree R1 film">
+                <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">R1</span>
+                <span class="rb-play"></span><span class="rb-film-name">Unitree R1<small>Official film &middot; plays from YouTube</small></span>
+              </a>
+            </div>
+            <a class="rb-film-open" href="https://www.youtube.com/watch?v=v1Q4Su54iho" target="_blank" rel="noopener">Open the Unitree R1 film on YouTube</a>
           </div>
-          <div class="rb-film rb-reveal">
-            <button type="button" data-yt="GzX1qOIO1bE" data-title="Unitree G1, official film" aria-label="Play the Unitree G1 film">
-              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">G1</span>
-              <span class="rb-play"></span><span class="rb-film-name">Unitree G1<small>Official film &middot; plays from YouTube</small></span>
-            </button>
+          <div class="rb-film-item rb-reveal">
+            <div class="rb-film">
+              <a class="rb-film-card" href="https://www.youtube.com/watch?v=GzX1qOIO1bE" target="_blank" rel="noopener" data-yt="GzX1qOIO1bE" data-title="Unitree G1, official film" aria-label="Play the Unitree G1 film">
+                <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">G1</span>
+                <span class="rb-play"></span><span class="rb-film-name">Unitree G1<small>Official film &middot; plays from YouTube</small></span>
+              </a>
+            </div>
+            <a class="rb-film-open" href="https://www.youtube.com/watch?v=GzX1qOIO1bE" target="_blank" rel="noopener">Open the Unitree G1 film on YouTube</a>
           </div>
-          <div class="rb-film rb-reveal">
-            <button type="button" data-yt="6zPvT0ig1VM" data-title="Unitree Go2, official film" aria-label="Play the Unitree Go2 film">
-              <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">GO2</span>
-              <span class="rb-play"></span><span class="rb-film-name">Unitree Go2<small>Official film &middot; plays from YouTube</small></span>
-            </button>
+          <div class="rb-film-item rb-reveal">
+            <div class="rb-film">
+              <a class="rb-film-card" href="https://www.youtube.com/watch?v=6zPvT0ig1VM" target="_blank" rel="noopener" data-yt="6zPvT0ig1VM" data-title="Unitree Go2, official film" aria-label="Play the Unitree Go2 film">
+                <span class="rb-film-bg" aria-hidden="true"></span><span class="rb-film-code" aria-hidden="true">GO2</span>
+                <span class="rb-play"></span><span class="rb-film-name">Unitree Go2<small>Official film &middot; plays from YouTube</small></span>
+              </a>
+            </div>
+            <a class="rb-film-open" href="https://www.youtube.com/watch?v=6zPvT0ig1VM" target="_blank" rel="noopener">Open the Unitree Go2 film on YouTube</a>
           </div>
         </div>
         <p class="rb-small">Videos are Unitree's own, played from Unitree's YouTube channel. Prices named in them are the maker's overseas base prices and are not our prices. Ours are for robots sourced through a US dealer, delivered, set up and supported. Stunts shown are by the maker's team; what a robot does at your business depends on the model and setup.</p>
@@ -210,7 +219,31 @@
             </tbody>
           </table>
         </div>
-        <p class="rb-swipe">Swipe the table sideways to see all four.</p>
+        <div class="rb-cmp" aria-label="Robot comparison">
+          {% for r in robots %}
+          <article class="rb-cmp-card">
+            <header>
+              <span class="rb-cmp-num">{{ r.num }} / 04</span>
+              <h3>{{ r.name }}</h3>
+              <p class="rb-cmp-type">{{ r.type }}</p>
+            </header>
+            <dl class="rb-cmp-money">
+              <div><dt>Buy</dt><dd class="rb-cmp-buy">{{ r.price_prefix }}{{ r.price_text }}</dd></div>
+              <div><dt>Rent, by request</dt><dd>{% if r.rent %}From {{ r.rent_from_text }}{% else %}Not offered{% endif %}</dd></div>
+              <div><dt>Monthly, by request</dt><dd>{% if r.monthly %}{{ r.monthly_text }}/mo{% else %}By quote{% endif %}</dd></div>
+            </dl>
+            <dl class="rb-cmp-specs">
+              <div><dt>Size</dt><dd>{{ r.t_height }}</dd></div>
+              <div><dt>Weight</dt><dd>{{ r.t_weight }}</dd></div>
+              <div><dt>Joints</dt><dd>{{ r.t_joints }}</dd></div>
+              <div><dt>Battery</dt><dd>{{ r.t_battery }}</dd></div>
+              <div><dt>Control</dt><dd>{{ r.t_program }}</dd></div>
+              <div><dt>Best for</dt><dd>{{ r.t_best }}</dd></div>
+            </dl>
+            <a class="rb-btn rb-btn-main" href="{% url 'robots_order_robot' r.slug %}">Reserve</a>
+          </article>
+          {% endfor %}
+        </div>
       </div>
     </section>
 
@@ -302,6 +335,6 @@
   </main>
 
   {% include 'footer.html' %}
-  <script src="{% static 'robots/robots.js' %}?v=4" defer></script>
+  <script src="{% static 'robots/robots.js' %}?v=5" defer></script>
 </body>
 </html>
