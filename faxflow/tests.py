@@ -1,4 +1,6 @@
+import smtplib
 import sys
+from unittest import mock
 from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.core import mail
@@ -51,6 +53,42 @@ class FaxFlowPageTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn('Phone: 555-0100', mail.outbox[0].body)
         self.assertIn('Email: (not provided)', mail.outbox[0].body)
+
+    def test_trial_email_goes_to_notification_address_with_reply_to(self):
+        self.client.post(
+            reverse('faxflow'),
+            {
+                'name': 'Jane Doe',
+                'practice_name': 'Sample Family Practice',
+                'email': 'jane@example.com',
+                'phone': '555-0100',
+            },
+        )
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['isaacchaidez@topsoftware.tech'])
+        self.assertEqual(mail.outbox[0].reply_to, ['jane@example.com'])
+
+    def test_trial_form_shows_notice_when_mail_fails(self):
+        # When the mail server refuses the message the visitor must see a
+        # friendly notice (not a crash page) and keep what they typed.
+        with mock.patch(
+            'faxflow.views.EmailMessage.send',
+            side_effect=smtplib.SMTPSenderRefused(530, b'Authentication Required', 'x'),
+        ):
+            response = self.client.post(
+                reverse('faxflow'),
+                {
+                    'name': 'Jane Doe',
+                    'practice_name': 'Sample Family Practice',
+                    'phone': '555-0100',
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(mail.outbox), 0)
+        self.assertContains(response, 'Please call (760) 801-1172')
+        self.assertContains(response, 'faxflow-alert-error')
+        self.assertContains(response, 'value="Jane Doe"')
+        self.assertContains(response, 'value="Sample Family Practice"')
 
     def test_trial_form_rejects_bad_email(self):
         form = FaxFlowTrialForm({

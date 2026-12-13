@@ -50,7 +50,7 @@ def contact_view(request):
                     f"Preferred consultation time (as the visitor entered it): {consultation_text}\n\n"
                     f"Message:\n{message}"
                 ),
-                from_email=settings.EMAIL_HOST_USER,
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[recipient],
                 reply_to=[email],
             )
