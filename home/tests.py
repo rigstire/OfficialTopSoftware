@@ -131,3 +131,19 @@ class RobotsPageTests(TestCase):
         r = self.client.get(reverse("robots_order") + "?plan=steal")
         self.assertEqual(r["Location"], RESERVE_URL)
         self.assertEqual(self.client.post(reverse("robots_order"), {"name": "x"}).status_code, 302)
+
+    def test_films_send_a_referrer_and_always_link_to_youtube(self):
+        """The site sends Referrer-Policy: same-origin; without its own policy the YouTube player shows Error 153."""
+        from pathlib import Path
+        js = (Path(__file__).resolve().parent / "static" / "robots" / "robots.js").read_text()
+        self.assertIn("strict-origin-when-cross-origin", js)
+        self.assertLess(js.index("referrerpolicy"), js.index("f.src ="))
+        body = self.client.get(reverse("robots_page")).content.decode()
+        for vid in ("v1Q4Su54iho", "GzX1qOIO1bE", "6zPvT0ig1VM"):
+            self.assertEqual(body.count('href="https://www.youtube.com/watch?v=%s"' % vid), 2)
+
+    def test_compare_has_phone_cards_for_all_four(self):
+        body = self.client.get(reverse("robots_page")).content.decode()
+        self.assertEqual(body.count('class="rb-cmp-card"'), 4)
+        self.assertNotIn("Swipe the table", body)
+
