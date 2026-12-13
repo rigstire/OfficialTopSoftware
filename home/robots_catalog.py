@@ -60,7 +60,7 @@ ROBOTS = [
         "type": "Robot dog",
         "tagline": "The easy first robot.",
         "desc": "A four-legged robot that walks beside you, maps its surroundings and steals the show for a fraction of the cost.",
-        "price": 4990,
+        "price": 4490,
         "price_prefix": "",
         "visual": {"kind": "photo", "code": "GO2", "src": "robots/go2-street.webp", "w": 800, "h": 800,
                    "alt": "A real Unitree Go2 robot dog walking on a city street",
@@ -117,5 +117,9 @@ for _r in ROBOTS:
     _r["rent_rows"] = [(str(i), label, money(amount)) for i, (label, amount) in enumerate(_r["rent"])]
     _r["num"] = "%02d" % (ROBOTS.index(_r) + 1)
     _r["monthly_text"] = money(_r["monthly"]) if _r["monthly"] else ""
+
+# Schools and colleges (added 2026-12-13): the programmable R1 EDU, classroom-ready,
+# without the custom routine that the "Custom-Programmed R1 EDU" above includes.
+SCHOOL_OFFER = {"name": "Unitree R1 EDU for classrooms", "price": 16900, "price_text": "From " + money(16900)}
 
 MONTHLY_TERM = 36       # months (proposal, same term US integrators publish)
