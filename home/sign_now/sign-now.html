@@ -414,6 +414,7 @@
   #baa{display:none;max-width:860px;margin:0 auto}
   /* Opened from the FaxFlow Security page (#baa): a clinic sees only the agreement */
   body[data-baa-direct] .switcher, body[data-baa-direct] .tsform, body[data-baa-direct] .intro p{display:none}
+  body[data-baa-direct] #baa-send, body[data-baa-direct] #baa-send-box{display:none}
   body[data-business="topsoftware"][data-tsform="baa"] #baa{display:block}
   body[data-business="topsoftware"][data-tsform="baa"] .layout{display:none}
   .baa-doc{
@@ -722,7 +723,8 @@
     <p class="fineprint">The PDF downloads to this device. Nothing is stored on the website. Empty lines print blank.</p>
   </section>
 
-  <!-- TopSoftware Business Associate Agreement (FaxFlow). Typed in, signed, saved as a PDF on this device. Nothing is sent anywhere. -->
+  <!-- TopSoftware Business Associate Agreement (FaxFlow). Typed in, signed, saved as a PDF on this device. Nothing is sent anywhere from this page;
+       "Send to the practice" only makes a link to the remote signing page. -->
   <section id="baa" aria-label="Business Associate Agreement">
     <section class="card">
       <div class="step-head">
@@ -789,6 +791,18 @@
       <button type="button" class="btn-download" id="baa-save">Download signed agreement (PDF)</button>
       <a class="btn-download" id="baa-dl" hidden style="text-align:center;text-decoration:none;display:block">Tap here to download the PDF</a>
       <button type="button" class="btn-new" id="baa-share" hidden>Share or save to Files</button>
+      <button type="button" class="btn-send" id="baa-send">Send to the practice to sign remotely</button>
+      <div class="send-box" id="baa-send-box" hidden>
+        <strong>Link for the practice</strong>
+        <p>Text or email it. They open it, read the agreement, sign, and press Done. The signed copy is emailed to you.</p>
+        <input id="baa-send-link" type="text" readonly aria-label="Signing link for the practice" />
+        <div class="send-actions">
+          <button type="button" id="baa-copy-link">Copy link</button>
+          <button type="button" id="baa-share-link" hidden>Share</button>
+        </div>
+        <p id="baa-send-sig"></p>
+        <p class="send-note" id="baa-send-note" role="status" aria-live="polite"></p>
+      </div>
       <button type="button" class="btn-new" id="baa-new">Start over</button>
     </div>
     <p class="fineprint">The PDF downloads to this device. Nothing is stored on the website. After signing, email the PDF to isaacchaidez@topsoftware.tech. This agreement follows the sample business associate provisions published by the U.S. Department of Health and Human Services. Have your attorney review it before signing.</p>
@@ -2149,7 +2163,7 @@
   /* ----- Two signature pads ----- */
   function makePad(canvasId, hintId, clearId){
     var pad = $(canvasId), hint = $(hintId), ctx = pad.getContext("2d");
-    var st = {signed:false, pad:pad}, drawing = false, last = null;
+    var st = {signed:false, pad:pad, strokes:[]}, drawing = false, last = null;
     function point(e){
       var r = pad.getBoundingClientRect();
       return {x:(e.clientX - r.left) * pad.width / r.width, y:(e.clientY - r.top) * pad.height / r.height};
@@ -2161,6 +2175,8 @@
       ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0b1a3a"; ctx.fillStyle = "#0b1a3a"; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.arc(last.x, last.y, 3, 0, Math.PI * 2); ctx.fill();
       st.signed = true; hint.hidden = true;
+      st.strokes.push([last]);
+      if (st.onchange) st.onchange();
       pad.parentNode.style.borderColor = "";
     });
     pad.addEventListener("pointermove", function(e){
@@ -2168,6 +2184,7 @@
       e.preventDefault();
       var p = point(e);
       ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      st.strokes[st.strokes.length - 1].push(p);
       last = p;
     });
     function end(){ drawing = false; last = null; }
@@ -2176,6 +2193,8 @@
     st.clear = function(){
       ctx.clearRect(0, 0, pad.width, pad.height);
       st.signed = false; hint.hidden = false;
+      st.strokes = [];
+      if (st.onchange) st.onchange();
     };
     $(clearId).addEventListener("click", st.clear);
     return st;
@@ -2300,7 +2319,7 @@
         var signedOn = dateLabel(todayIso());
         var ceWrap = wrap(bold, FS, "Covered Entity: " + clean(bold, val(f.ce)), TW);
         sigBlock(ceWrap[0], imgCe, val(f.ceName), val(f.ceTitle), imgCe ? signedOn : "");
-        sigBlock("Business Associate: " + BA_NAME, imgBa, val(f.baName), val(f.baTitle), imgBa ? signedOn : "");
+        sigBlock("Business Associate: " + BA_NAME, imgBa, val(f.baName), val(f.baTitle), imgBa ? (sigBa.date || signedOn) : "");
 
         /* Footer on every page */
         var foot = clean(reg, "Business Associate Agreement - " + (val(f.ce) || "Covered Entity") + " and " + BA_NAME);
@@ -2374,6 +2393,101 @@
       setStatus("Couldn't build the PDF. Try again, or clear the signature and re-sign.", "error");
     }).then(function(){ btn.disabled = false; });
   });
+
+  /* ----- Send to the practice: a link they open, read and sign on their own device ----- */
+  // The details go after the # in the link, which browsers never send to a server.
+  var BAA_REMOTE_URL = "https://topsoftware-sign.netlify.app/";
+  var sendEls = { box:$("baa-send-box"), link:$("baa-send-link"), sig:$("baa-send-sig"), note:$("baa-send-note"), share:$("baa-share-link") };
+  function hideSend(){ sendEls.box.hidden = true; sendEls.link.value = ""; sendEls.sig.textContent = ""; sendEls.note.textContent = ""; }
+  function b64url(bytes){
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  /* A drawn signature as a short list of points: two bytes a point (9 bits across, 7 bits down), 255,255 lifts the pen. */
+  function packStrokes(st){
+    var step = 5, out;
+    function q(v, max, top){ return Math.max(0, Math.min(top, Math.round(v / max * top))); }
+    do {
+      out = [];
+      st.strokes.forEach(function(stroke){
+        var kept = null;
+        stroke.forEach(function(p, i){
+          if (kept && i < stroke.length - 1 && Math.sqrt((p.x - kept.x) * (p.x - kept.x) + (p.y - kept.y) * (p.y - kept.y)) < step) return;
+          kept = p;
+          var n = (q(p.x, st.pad.width, 510) << 7) | q(p.y, st.pad.height, 127);
+          out.push(n >> 8, n & 255);
+        });
+        out.push(255, 255);
+      });
+      step += 3;
+    } while (out.length > 1800 && step < 60);
+    return new Uint8Array(out);
+  }
+  function buildPracticeLink(){
+    var d = { b:"t", k:"baa", c:val(f.ce), a:val(f.addr), n:val(f.ceName), r:val(f.ceTitle), d:f.date.value };
+    if (val(f.baName)) d.bn = val(f.baName);
+    if (val(f.baTitle)) d.bt = val(f.baTitle);
+    var link = BAA_REMOTE_URL + "#";
+    if (sigBa.signed){
+      d.bd = todayIso();
+      return link + b64url(new TextEncoder().encode(JSON.stringify(d))) + "." + b64url(packStrokes(sigBa));
+    }
+    return link + b64url(new TextEncoder().encode(JSON.stringify(d)));
+  }
+  function missingForSend(){
+    var out = [];
+    [[f.ce, "the practice's legal name"], [f.addr, "the practice's address"], [f.ceName, "the name of the person signing"],
+     [f.ceTitle, "their title"]].forEach(function(row){
+      if (!val(row[0])){ out.push(row[1]); row[0].setAttribute("aria-invalid", "true"); }
+    });
+    if (!dateLabel(f.date.value)) out.push("the effective date");
+    if (sigBa.signed && !val(f.baName)){ out.push("the name of the person signing for TopSoftware"); f.baName.setAttribute("aria-invalid", "true"); }
+    return out;
+  }
+  $("baa-send").addEventListener("click", function(){
+    hideSend();
+    var miss = missingForSend();
+    if (miss.length){
+      setStatus("Fill in first: " + miss.join(", ") + ".", "error");
+      var firstBad = document.querySelector('#baa [aria-invalid="true"]');
+      if (firstBad){ firstBad.scrollIntoView({behavior:"smooth", block:"center"}); firstBad.focus({preventScroll:true}); }
+      return;
+    }
+    setStatus("", "");
+    sendEls.link.value = buildPracticeLink();
+    sendEls.sig.textContent = sigBa.signed
+      ? "TopSoftware's signature is included in this link."
+      : "TopSoftware hasn't signed yet, so that line will be blank on their copy and can be signed after.";
+    sendEls.share.hidden = !navigator.share;
+    sendEls.box.hidden = false;
+    sendEls.box.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("baa-copy-link").addEventListener("click", function(){
+    var link = sendEls.link.value;
+    function ok(){ sendEls.note.textContent = "Link copied. Paste it in a text or an email."; }
+    function fallback(){
+      sendEls.link.focus(); sendEls.link.select();
+      try { if (document.execCommand("copy")) { ok(); return; } } catch (err) {}
+      sendEls.note.textContent = "Press and hold the link to copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(ok, fallback);
+    } else { fallback(); }
+  });
+  sendEls.share.addEventListener("click", function(){
+    navigator.share({ title:"TopSoftware Business Associate Agreement", text:"Please review and sign the Business Associate Agreement:", url:sendEls.link.value })
+      .catch(function(){});
+  });
+  // The link is only right for what was typed when it was made, so hide it when anything changes.
+  [f.ce, f.addr, f.ceName, f.ceTitle, f.date, f.baName, f.baTitle].forEach(function(el){
+    el.addEventListener("input", hideSend);
+    el.addEventListener("change", hideSend);
+  });
+  f.baName.addEventListener("input", function(){ f.baName.removeAttribute("aria-invalid"); });
+  sigBa.onchange = hideSend;
+  $("baa-new").addEventListener("click", hideSend);
+  tsButtons.forEach(function(b){ b.addEventListener("click", hideSend); });
 
   /* A link ending in #baa opens straight on the agreement (used by the FaxFlow Security page). */
   function openFromHash(){

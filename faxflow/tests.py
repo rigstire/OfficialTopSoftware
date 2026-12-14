@@ -134,3 +134,21 @@ class FaxFlowSecurityPageTests(TestCase):
         self.assertIn('Parte LLC dba TopSoftware', html)
         self.assertIn('setForm("workorder");', html)          # All Home default unchanged
         self.assertIn('<body data-business="allhome">', html)
+
+    def test_baa_can_be_sent_to_the_practice_to_sign_remotely(self):
+        html = self.client.get(reverse('sign_now')).content.decode()
+        self.assertIn('id="baa-send">Send to the practice to sign remotely</button>', html)
+        self.assertIn('var BAA_REMOTE_URL = "https://topsoftware-sign.netlify.app/";', html)
+        self.assertIn('k:"baa"', html)
+        # A clinic that opens /sign-now/#baa from the Security page never sees the send button.
+        self.assertIn('body[data-baa-direct] #baa-send, body[data-baa-direct] #baa-send-box{display:none}', html)
+        # The existing contract send button and link are unchanged.
+        self.assertIn('id="btn-send">Send to customer to sign remotely</button>', html)
+        self.assertIn('var REMOTE_SIGN_URL = "https://topsoftware-sign.netlify.app/";', html)
+
+    def test_baa_send_box_makes_no_claims(self):
+        html = self.client.get(reverse('sign_now')).content.decode()
+        box = html.split('id="baa-send-box"', 1)[1].split('id="baa-new"', 1)[0].lower()
+        for banned in ('hipaa', 'compliant', 'compliance', 'certified', 'encrypt', 'secure', 'guarantee', '$'):
+            with self.subTest(banned=banned):
+                self.assertNotIn(banned, box)
