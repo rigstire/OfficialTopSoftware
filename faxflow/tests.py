@@ -84,3 +84,53 @@ class FaxFlowPageTests(TestCase):
         body = self.client.get(reverse('faxflow')).content.decode().lower()
         for banned in ('hipaa-compliant', 'hipaa compliant', 'hipaa compliance', 'soc 2', 'certified'):
             self.assertNotIn(banned, body)
+
+
+class FaxFlowSecurityPageTests(TestCase):
+    """The Security & Privacy page states only confirmed facts. FaxFlow is not HIPAA
+    compliant yet (owner, 2026-12-13), so no compliance or certification wording is allowed."""
+
+    BANNED = (
+        'hipaa', 'compliant', 'compliance', 'soc 2', 'soc2', 'certified', 'certification',
+        'encrypt', 'free trial', '30 days', '30-day', '$', 'per month', 'guarantee',
+        '42 cfr', 'bank-level', 'military-grade', '100%',
+    )
+
+    def setUp(self):
+        if sys.version_info >= (3, 14):
+            self.skipTest('Django 4.2 template Context.copy is incompatible with Python 3.14')
+
+    def test_url(self):
+        self.assertEqual(reverse('faxflow_security'), '/tophealthcare/security/')
+
+    def test_page_loads_with_core_sections(self):
+        response = self.client.get(reverse('faxflow_security'))
+        self.assertEqual(response.status_code, 200)
+        for text in ('Security &amp; Privacy', 'Our own AI', 'Your staff stay in control',
+                     'A signed agreement first', 'Start with one clinic', 'Who we are',
+                     'Parte LLC dba TopSoftware', '1702 E Behrend Drive, Phoenix, AZ 85024',
+                     'tel:7608011172', 'isaacchaidez@topsoftware.tech',
+                     'planned and not built yet', 'href="/sign-now/#baa"'):
+            self.assertContains(response, text)
+
+    def test_page_makes_no_unconfirmed_claims(self):
+        html = self.client.get(reverse('faxflow_security')).content.decode()
+        # Only the page's own words: leave out the shared menu, footer and scripts.
+        body = html.split('<section class="modern-hero', 1)[1].split('<footer', 1)[0].lower()
+        for banned in self.BANNED:
+            with self.subTest(banned=banned):
+                self.assertNotIn(banned, body)
+
+    def test_faxflow_page_links_to_security_page(self):
+        self.assertContains(self.client.get(reverse('faxflow')), 'href="/tophealthcare/security/"')
+
+    def test_sitemap_lists_security_page(self):
+        self.assertContains(self.client.get(reverse('sitemap')), '/tophealthcare/security/')
+
+    def test_sign_now_offers_the_baa_and_keeps_work_order_default(self):
+        html = self.client.get(reverse('sign_now')).content.decode()
+        self.assertIn('data-tsform="baa"', html)
+        self.assertIn('BUSINESS ASSOCIATE AGREEMENT', html)
+        self.assertIn('Parte LLC dba TopSoftware', html)
+        self.assertIn('setForm("workorder");', html)          # All Home default unchanged
+        self.assertIn('<body data-business="allhome">', html)

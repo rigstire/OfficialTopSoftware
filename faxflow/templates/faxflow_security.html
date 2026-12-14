@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16824006630"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-16824006630');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaxFlow Security &amp; Privacy | TopHealthcare by TopSoftware</title>
+  <meta name="description" content="How FaxFlow handles your office's faxes, in plain words: what it does with a fax, who stays in control, and the agreement we sign first." />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/corestyles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}?v=4" />
+  <link rel="stylesheet" href="{% static 'faxflow.css' %}?v=4" />
+  <script src="{% static 'js/navbar.js' %}"></script>
+  <style>
+    .sec-hero { min-height: 34vh; }
+    .sec-body { max-width: 820px; margin: 0 auto; text-align: left; }
+    .sec-block { padding: 1.4rem 0; border-bottom: 1px solid rgba(99, 102, 241, 0.18); }
+    .sec-block:first-child { padding-top: 0.2rem; }
+    .sec-block:last-of-type { border-bottom: 0; }
+    .sec-block h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 0.5rem; color: #4338ca; }
+    .sec-block p { font-size: 1rem; line-height: 1.7; color: #374151; margin: 0 0 0.7rem; overflow-wrap: anywhere; }
+    .sec-block p:last-child { margin-bottom: 0; }
+    .sec-block a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+    .sec-block a:hover, .sec-block a:focus { text-decoration: underline; }
+    .sec-block .modern-btn { color: #fff; display: inline-block; margin-top: 0.4rem; }
+    .sec-block .modern-btn:hover, .sec-block .modern-btn:focus { text-decoration: none; }
+    .sec-small { color: #6b7280; font-size: 0.92rem; line-height: 1.6; margin: 1.2rem 0 0; }
+    .sec-back { text-align: center; margin: 1.5rem 0 0; }
+  </style>
+</head>
+<body>
+  {% include "navbar.html" %}
+
+  <section class="modern-hero sec-hero" aria-labelledby="sec-heading">
+    <p class="faxflow-brandline">TopHealthcare by TopSoftware</p>
+    <h1 id="sec-heading">Security &amp; Privacy</h1>
+    <p>How FaxFlow handles your faxes, in plain words.</p>
+  </section>
+
+  <div class="modern-container">
+    <div class="glass-card sec-body mb-3">
+
+      <section class="sec-block">
+        <h2>What FaxFlow does with a fax</h2>
+        <p>A fax comes in. FaxFlow reads it, sorts it by type, and pulls out the patient's name, date of birth and what they need. It matches the fax to an existing patient or creates a new one. Referrals go to a schedule queue for your staff. Other faxes, like lab results, are filed and stay out of the queue.</p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Our own AI</h2>
+        <p>The AI that reads your faxes is our own software, built in-house by the TopSoftware team.</p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Your staff stay in control</h2>
+        <p>FaxFlow does not book appointments on its own. Every referral waits in the queue for a person on your team to look over and schedule. Real faxes are often blurry, so our demo includes one to show how FaxFlow reads it. If something looks off, your staff see it before anything is scheduled.</p>
+      </section>
+
+      <section class="sec-block">
+        <h2>A signed agreement first</h2>
+        <p>Before FaxFlow handles any real faxes from your office, we sign a Business Associate Agreement with you. You can read it and sign it online.</p>
+        <p><a class="modern-btn" href="{% url 'sign_now' %}#baa">Read and sign the agreement</a></p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Start with one clinic</h2>
+        <p>You don't have to roll out everywhere. Start with one location, see how it handles your real fax volume, and decide from there.</p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Works alongside your EHR</h2>
+        <p>FaxFlow sits in front of the system you already use. A direct connection into your EHR is planned and not built yet.</p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Who we are</h2>
+        <p>FaxFlow is made by TopHealthcare, the healthcare side of TopSoftware.</p>
+        <p>Parte LLC dba TopSoftware, in business since 2019.<br />
+        1702 E Behrend Drive, Phoenix, AZ 85024<br />
+        <a href="tel:7608011172">(760) 801-1172</a> &middot; <a href="mailto:isaacchaidez@topsoftware.tech">isaacchaidez@topsoftware.tech</a></p>
+      </section>
+
+      <section class="sec-block">
+        <h2>Questions or a security review</h2>
+        <p>Send us your security questionnaire or call <a href="tel:7608011172">(760) 801-1172</a>. You'll talk to the people who built it.</p>
+      </section>
+
+      <p class="sec-small">The demo video and screenshots use made-up sample faxes. Please don't send patient information through this website.</p>
+    </div>
+
+    <p class="sec-back"><a href="{% url 'tophealthcare' %}" class="modern-btn modern-btn-outline">Back to FaxFlow</a></p>
+  </div>
+
+  {% include 'footer.html' %}
+</body>
+</html>

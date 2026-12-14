@@ -90,6 +90,7 @@ SITEMAP_URL_NAMES = [
     "about",
     "tophealthcare",
     "faxflow",
+    "faxflow_security",
     "pricing",
     "portfolio",
     "media_portfolio",
