@@ -38,3 +38,9 @@ def faxflow_view(request):
         form = FaxFlowTrialForm()
 
     return render(request, 'faxflow.html', {'form': form})
+
+
+def faxflow_security_view(request):
+    """Plain-words Security & Privacy page for FaxFlow. Only states what is confirmed.
+    FaxFlow is not HIPAA compliant yet, so the page makes no compliance claim (owner, 2026-12-13)."""
+    return render(request, 'faxflow_security.html')

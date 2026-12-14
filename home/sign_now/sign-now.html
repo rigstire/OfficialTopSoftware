@@ -399,6 +399,40 @@
     .wo-foot{margin:20px 0 0}
     .wo-pad-wrap canvas{height:150px}
   }
+  /* ---------- TopSoftware Business Associate Agreement (extra form choice) ---------- */
+  .tsform{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:-10px 0 22px}
+  body[data-business="topsoftware"] .tsform{display:grid}
+  .tsform button{
+    appearance:none;border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:14px;padding:11px 14px;text-align:left;min-height:58px;
+    display:flex;flex-direction:column;gap:2px;justify-content:center;min-width:0;
+  }
+  .tsform .ft-name{font-size:16px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .tsform .ft-sub{font-size:12.5px;color:var(--muted);line-height:1.3}
+  .tsform button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .tsform button[aria-pressed="true"] .ft-sub{color:var(--ink);opacity:.75}
+  #baa{display:none;max-width:860px;margin:0 auto}
+  /* Opened from the FaxFlow Security page (#baa): a clinic sees only the agreement */
+  body[data-baa-direct] .switcher, body[data-baa-direct] .tsform, body[data-baa-direct] .intro p{display:none}
+  body[data-business="topsoftware"][data-tsform="baa"] #baa{display:block}
+  body[data-business="topsoftware"][data-tsform="baa"] .layout{display:none}
+  .baa-doc{
+    background:#fff;color:#1c1f26;color-scheme:light;border:1px solid var(--line);border-radius:10px;
+    padding:18px 16px;max-height:420px;overflow-y:auto;overflow-wrap:anywhere;
+    font-family:"Newsreader","Times New Roman",Times,Georgia,serif;font-size:15.5px;line-height:1.55;
+  }
+  .baa-doc h3{font-size:17px;text-align:center;margin:0 0 12px;letter-spacing:.04em}
+  .baa-doc h4{font-size:15.5px;margin:16px 0 6px}
+  .baa-doc p{margin:0 0 8px}
+  .baa-doc .baa-fill{font-weight:700}
+  .baa-doc .baa-blank{color:#b42318;font-weight:600}
+  .baa-sig-label{font-weight:700;font-size:15px;margin:18px 0 8px}
+  .baa-pad-wrap{position:relative;background:#fff;border:2px dashed #9aa3b2;border-radius:12px;overflow:hidden;color-scheme:light}
+  .baa-pad-wrap canvas{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair}
+  .baa-pad-line{position:absolute;left:6%;right:6%;bottom:26%;border-bottom:1px solid #c5ccd8;pointer-events:none}
+  .baa-pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#8b93a3;font-size:15px;pointer-events:none;text-align:center;padding:0 12px}
+  .baa-sig-actions{display:flex;justify-content:flex-end;margin:8px 0 4px}
+  .baa-sig-actions button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;min-height:40px}
 </style>
 </head>
 <body data-business="allhome">
@@ -429,6 +463,18 @@
     <button type="button" data-form="workorder" aria-pressed="false">
       <span class="ft-name">Work order</span>
       <span class="ft-sub">Quotes and work details sheet</span>
+    </button>
+  </div>
+
+  <!-- TopSoftware only: the short contract (as before) or the Business Associate Agreement for FaxFlow -->
+  <div class="tsform" role="group" aria-label="Choose TopSoftware form">
+    <button type="button" data-tsform="contract" aria-pressed="true">
+      <span class="ft-name">Contract</span>
+      <span class="ft-sub">Work, price, customer signs</span>
+    </button>
+    <button type="button" data-tsform="baa" aria-pressed="false">
+      <span class="ft-name">Business Associate Agreement</span>
+      <span class="ft-sub">For FaxFlow, medical offices</span>
     </button>
   </div>
 
@@ -674,6 +720,78 @@
       <button type="button" class="btn-new" id="wo-new">Start a new work order</button>
     </div>
     <p class="fineprint">The PDF downloads to this device. Nothing is stored on the website. Empty lines print blank.</p>
+  </section>
+
+  <!-- TopSoftware Business Associate Agreement (FaxFlow). Typed in, signed, saved as a PDF on this device. Nothing is sent anywhere. -->
+  <section id="baa" aria-label="Business Associate Agreement">
+    <section class="card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2>Your office</h2>
+          <p>The medical office signing with TopSoftware for FaxFlow.</p>
+        </div>
+      </div>
+      <label class="field"><span class="field-label">Legal name of the practice</span>
+        <input id="baa-ce" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Sample Family Practice, PLLC" /></label>
+      <label class="field"><span class="field-label">Address</span>
+        <input id="baa-addr" type="text" maxlength="160" autocomplete="off" placeholder="Street, city, state, ZIP" /></label>
+      <label class="field"><span class="field-label">Name of the person signing</span>
+        <input id="baa-ce-name" type="text" maxlength="80" autocomplete="off" placeholder="First and last name" /></label>
+      <label class="field"><span class="field-label">Their title</span>
+        <input id="baa-ce-title" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Practice Manager" /></label>
+      <label class="field"><span class="field-label">Effective date</span>
+        <input id="baa-date" type="date" /></label>
+    </section>
+
+    <section class="card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2>Read the agreement</h2>
+          <p>The full text, exactly as it prints on the PDF.</p>
+        </div>
+      </div>
+      <div class="baa-doc" id="baa-doc" tabindex="0" aria-label="Business Associate Agreement text"></div>
+    </section>
+
+    <section class="card">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2>Sign</h2>
+          <p>Sign with a finger or a mouse.</p>
+        </div>
+      </div>
+      <p class="baa-sig-label">For the practice (Covered Entity)</p>
+      <div class="baa-pad-wrap">
+        <canvas id="baa-pad-ce" width="900" height="300" aria-label="Signature pad for the practice. Draw your signature here."></canvas>
+        <div class="baa-pad-line" aria-hidden="true"></div>
+        <div class="baa-pad-hint" id="baa-hint-ce">Sign here</div>
+      </div>
+      <div class="baa-sig-actions"><button type="button" id="baa-clear-ce">Clear signature</button></div>
+
+      <p class="baa-sig-label">For TopSoftware (Business Associate)</p>
+      <label class="field"><span class="field-label">Name of the person signing</span>
+        <input id="baa-ba-name" type="text" maxlength="80" autocomplete="off" /></label>
+      <label class="field"><span class="field-label">Their title</span>
+        <input id="baa-ba-title" type="text" maxlength="80" autocomplete="off" /></label>
+      <div class="baa-pad-wrap">
+        <canvas id="baa-pad-ba" width="900" height="300" aria-label="Signature pad for TopSoftware. Optional."></canvas>
+        <div class="baa-pad-line" aria-hidden="true"></div>
+        <div class="baa-pad-hint" id="baa-hint-ba">TopSoftware signs here (can be added later)</div>
+      </div>
+      <div class="baa-sig-actions"><button type="button" id="baa-clear-ba">Clear signature</button></div>
+    </section>
+
+    <div class="status" id="baa-status" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="btn-download" id="baa-save">Download signed agreement (PDF)</button>
+      <a class="btn-download" id="baa-dl" hidden style="text-align:center;text-decoration:none;display:block">Tap here to download the PDF</a>
+      <button type="button" class="btn-new" id="baa-share" hidden>Share or save to Files</button>
+      <button type="button" class="btn-new" id="baa-new">Start over</button>
+    </div>
+    <p class="fineprint">The PDF downloads to this device. Nothing is stored on the website. After signing, email the PDF to isaacchaidez@topsoftware.tech. This agreement follows the sample business associate provisions published by the U.S. Department of Health and Human Services. Have your attorney review it before signing.</p>
   </section>
 </main>
 
@@ -1913,6 +2031,361 @@
       setStatus("Couldn't build the PDF. Try again, or clear the signature and re-sign.", "error");
     }).then(function(){ btn.disabled = false; });
   });
+})();
+</script>
+<script>
+/* TopSoftware Business Associate Agreement (FaxFlow). Kept separate from the code above so that code is untouched.
+   Everything happens on this device: fields are typed in, the PDF is built in the browser and saved.
+   The terms follow the HHS Office for Civil Rights sample business associate agreement provisions (January 25, 2013). */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  if (!$("baa")) return;
+
+  var BA_NAME = "Parte LLC dba TopSoftware";
+  var BA_ADDR = "1702 E Behrend Drive, Phoenix, AZ 85024";
+
+  /* ----- Contract / BAA choice (TopSoftware only; hidden for All Home by CSS) ----- */
+  var tsButtons = Array.prototype.slice.call(document.querySelectorAll(".tsform button"));
+  function setTsForm(kind){
+    if (kind === "baa") document.body.setAttribute("data-tsform", "baa");
+    else document.body.removeAttribute("data-tsform");
+    tsButtons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-tsform") === (kind === "baa" ? "baa" : "contract") ? "true" : "false");
+    });
+    if (kind === "baa") renderDoc();
+  }
+  tsButtons.forEach(function(b){
+    b.addEventListener("click", function(){ setTsForm(b.getAttribute("data-tsform")); });
+  });
+
+  var f = { ce:$("baa-ce"), addr:$("baa-addr"), ceName:$("baa-ce-name"), ceTitle:$("baa-ce-title"),
+            date:$("baa-date"), baName:$("baa-ba-name"), baTitle:$("baa-ba-title") };
+  var statusEl = $("baa-status");
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || "";
+    statusEl.className = "status" + (msg ? " show " + kind : "");
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function todayIso(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function dateLabel(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? MONTHS[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1] : "";
+  }
+  function val(el){ return String(el.value || "").replace(/\s+/g, " ").trim(); }
+  f.date.value = todayIso();
+
+  /* ----- The agreement text. One source for the screen and the PDF so they always match. ----- */
+  function terms(){
+    var ce = val(f.ce) || "[Legal name of the practice]";
+    var addr = val(f.addr) || "[Address]";
+    var date = dateLabel(f.date.value) || "[Date]";
+    return [
+      {p:"This Agreement is between " + ce + ", " + addr + " (\"Covered Entity\") and " + BA_NAME + ", " + BA_ADDR + " (\"Business Associate\"), effective " + date + "."},
+      {h:"1. Definitions"},
+      {p:"The following terms have the same meaning as in the HIPAA Rules: Breach, Data Aggregation, Designated Record Set, Disclosure, Health Care Operations, Individual, Minimum Necessary, Notice of Privacy Practices, Protected Health Information, Required By Law, Secretary, Security Incident, Subcontractor, Unsecured Protected Health Information, and Use."},
+      {p:"(a) \"Business Associate\" has the meaning at 45 CFR 160.103 and here means " + BA_NAME + "."},
+      {p:"(b) \"Covered Entity\" has the meaning at 45 CFR 160.103 and here means the Covered Entity named above."},
+      {p:"(c) \"HIPAA Rules\" means the Privacy, Security, Breach Notification, and Enforcement Rules at 45 CFR Part 160 and Part 164."},
+      {p:"(d) \"Services\" means the FaxFlow service: receiving, reading, sorting and queuing Covered Entity's incoming faxes for its staff."},
+      {h:"2. Obligations of Business Associate"},
+      {p:"Business Associate agrees to:"},
+      {p:"(a) Not use or disclose protected health information other than as permitted or required by this Agreement or as required by law;"},
+      {p:"(b) Use appropriate safeguards, and comply with Subpart C of 45 CFR Part 164 with respect to electronic protected health information, to prevent use or disclosure other than as provided for by this Agreement;"},
+      {p:"(c) Report to Covered Entity any use or disclosure of protected health information not provided for by this Agreement of which it becomes aware, including breaches of unsecured protected health information as required at 45 CFR 164.410, and any security incident of which it becomes aware;"},
+      {p:"(d) In accordance with 45 CFR 164.502(e)(1)(ii) and 164.308(b)(2), if applicable, ensure that any subcontractors that create, receive, maintain, or transmit protected health information on behalf of Business Associate agree to the same restrictions, conditions, and requirements that apply to Business Associate;"},
+      {p:"(e) Make available protected health information in a designated record set to Covered Entity as necessary to satisfy Covered Entity's obligations under 45 CFR 164.524;"},
+      {p:"(f) Make any amendment(s) to protected health information in a designated record set as directed or agreed to by Covered Entity pursuant to 45 CFR 164.526;"},
+      {p:"(g) Maintain and make available the information required to provide an accounting of disclosures to Covered Entity as necessary to satisfy Covered Entity's obligations under 45 CFR 164.528;"},
+      {p:"(h) To the extent Business Associate is to carry out one or more of Covered Entity's obligations under Subpart E of 45 CFR Part 164, comply with the requirements of Subpart E that apply to Covered Entity in the performance of those obligations; and"},
+      {p:"(i) Make its internal practices, books, and records available to the Secretary for purposes of determining compliance with the HIPAA Rules."},
+      {p:"If Business Associate receives a request directly from an individual for access, amendment or an accounting, it will forward the request to Covered Entity."},
+      {h:"3. Permitted Uses and Disclosures"},
+      {p:"(a) Business Associate may only use or disclose protected health information as necessary to perform the Services for Covered Entity."},
+      {p:"(b) Business Associate may use or disclose protected health information as required by law."},
+      {p:"(c) Business Associate agrees to make uses, disclosures and requests for protected health information consistent with Covered Entity's minimum necessary policies and procedures."},
+      {p:"(d) Business Associate may not use or disclose protected health information in a manner that would violate Subpart E of 45 CFR Part 164 if done by Covered Entity."},
+      {h:"4. Covered Entity's Responsibilities"},
+      {p:"(a) Covered Entity shall notify Business Associate of any limitation in its notice of privacy practices under 45 CFR 164.520, to the extent it may affect Business Associate's use or disclosure of protected health information."},
+      {p:"(b) Covered Entity shall notify Business Associate of any changes in, or revocation of, an individual's permission to use or disclose protected health information, to the extent it may affect Business Associate's use or disclosure."},
+      {p:"(c) Covered Entity shall notify Business Associate of any restriction it has agreed to or must abide by under 45 CFR 164.522, to the extent it may affect Business Associate's use or disclosure."},
+      {p:"(d) Covered Entity shall not request Business Associate to use or disclose protected health information in any manner that would not be permissible under Subpart E of 45 CFR Part 164 if done by Covered Entity."},
+      {h:"5. Term and Termination"},
+      {p:"(a) Term. This Agreement is effective as of the date above and ends when Business Associate stops providing the Services to Covered Entity, or on the date Covered Entity terminates for cause under paragraph (b), whichever is sooner."},
+      {p:"(b) Termination for Cause. Business Associate authorizes termination of this Agreement by Covered Entity if Covered Entity determines Business Associate has violated a material term of the Agreement and Business Associate has not cured the breach or ended the violation within the time specified by Covered Entity."},
+      {p:"(c) Upon Termination. Upon termination for any reason, Business Associate shall return to Covered Entity or, if agreed to by Covered Entity, destroy all protected health information received from Covered Entity, or created, maintained, or received by Business Associate on behalf of Covered Entity, that Business Associate still maintains in any form. Business Associate shall retain no copies."},
+      {p:"(d) Survival. The obligations of Business Associate under this Section survive termination."},
+      {h:"6. Miscellaneous"},
+      {p:"(a) A reference in this Agreement to a section in the HIPAA Rules means the section as in effect or as amended."},
+      {p:"(b) The parties agree to take such action as is necessary to amend this Agreement from time to time for compliance with the HIPAA Rules and any other applicable law."},
+      {p:"(c) Any ambiguity in this Agreement shall be interpreted to permit compliance with the HIPAA Rules."}
+    ];
+  }
+
+  function renderDoc(){
+    var doc = $("baa-doc");
+    while (doc.firstChild) doc.removeChild(doc.firstChild);
+    var h3 = document.createElement("h3");
+    h3.textContent = "BUSINESS ASSOCIATE AGREEMENT";
+    doc.appendChild(h3);
+    terms().forEach(function(item){
+      var el = document.createElement(item.h ? "h4" : "p");
+      el.textContent = item.h || item.p;
+      doc.appendChild(el);
+    });
+  }
+  [f.ce, f.addr, f.date].forEach(function(el){
+    el.addEventListener("input", function(){ el.removeAttribute("aria-invalid"); renderDoc(); });
+    el.addEventListener("change", renderDoc);
+  });
+  [f.ceName, f.ceTitle].forEach(function(el){
+    el.addEventListener("input", function(){ el.removeAttribute("aria-invalid"); });
+  });
+
+  /* ----- Two signature pads ----- */
+  function makePad(canvasId, hintId, clearId){
+    var pad = $(canvasId), hint = $(hintId), ctx = pad.getContext("2d");
+    var st = {signed:false, pad:pad}, drawing = false, last = null;
+    function point(e){
+      var r = pad.getBoundingClientRect();
+      return {x:(e.clientX - r.left) * pad.width / r.width, y:(e.clientY - r.top) * pad.height / r.height};
+    }
+    pad.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      drawing = true; last = point(e);
+      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0b1a3a"; ctx.fillStyle = "#0b1a3a"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(last.x, last.y, 3, 0, Math.PI * 2); ctx.fill();
+      st.signed = true; hint.hidden = true;
+      pad.parentNode.style.borderColor = "";
+    });
+    pad.addEventListener("pointermove", function(e){
+      if (!drawing) return;
+      e.preventDefault();
+      var p = point(e);
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      last = p;
+    });
+    function end(){ drawing = false; last = null; }
+    pad.addEventListener("pointerup", end);
+    pad.addEventListener("pointercancel", end);
+    st.clear = function(){
+      ctx.clearRect(0, 0, pad.width, pad.height);
+      st.signed = false; hint.hidden = false;
+    };
+    $(clearId).addEventListener("click", st.clear);
+    return st;
+  }
+  var sigCe = makePad("baa-pad-ce", "baa-hint-ce", "baa-clear-ce");
+  var sigBa = makePad("baa-pad-ba", "baa-hint-ba", "baa-clear-ba");
+
+  $("baa-new").addEventListener("click", function(){
+    [f.ce, f.addr, f.ceName, f.ceTitle, f.baName, f.baTitle].forEach(function(el){ el.value = ""; el.removeAttribute("aria-invalid"); });
+    f.date.value = todayIso();
+    sigCe.clear(); sigBa.clear();
+    setStatus("", "");
+    $("baa-dl").hidden = true; $("baa-share").hidden = true;
+    renderDoc();
+    $("baa").scrollIntoView({block:"start"});
+  });
+
+  /* ----- PDF: Letter pages, the same words as on screen, both signature blocks kept together ----- */
+  function buildPdf(){
+    var P = window.PDFLib;
+    return P.PDFDocument.create().then(function(doc){
+      var S = P.StandardFonts;
+      return Promise.all([
+        doc.embedFont(S.TimesRoman), doc.embedFont(S.TimesRomanBold),
+        sigCe.signed ? doc.embedPng(sigCe.pad.toDataURL("image/png")) : null,
+        sigBa.signed ? doc.embedPng(sigBa.pad.toDataURL("image/png")) : null
+      ]).then(function(r){
+        var reg = r[0], bold = r[1], imgCe = r[2], imgBa = r[3];
+        var W = 612, H = 792, MX = 62, TOP = 64, BOTTOM = 66, TW = W - 2 * MX;
+        var FS = 10.5, LH = 13.6;
+        var black = P.rgb(0, 0, 0), grey = P.rgb(0.35, 0.35, 0.35);
+        var page = null, t = 0, pages = [];
+
+        function clean(font, s){
+          s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+          var out = "";
+          Array.from(s).forEach(function(ch){
+            try { font.encodeText(ch); out += ch; } catch (e) { /* drop characters the PDF font cannot print */ }
+          });
+          return out.replace(/ {2,}/g, " ").trim();
+        }
+        function width(font, size, s){ return font.widthOfTextAtSize(s, size); }
+        function wrap(font, size, s, maxW){
+          var lines = [], line = "";
+          s.split(" ").forEach(function(word){
+            var trial = line ? line + " " + word : word;
+            if (width(font, size, trial) <= maxW){ line = trial; return; }
+            if (line){ lines.push(line); line = ""; }
+            while (width(font, size, word) > maxW){
+              var cut = word.length;
+              while (cut > 1 && width(font, size, word.slice(0, cut)) > maxW) cut--;
+              lines.push(word.slice(0, cut)); word = word.slice(cut);
+            }
+            line = word;
+          });
+          if (line || !lines.length) lines.push(line);
+          return lines;
+        }
+        function newPage(){
+          page = doc.addPage([W, H]); pages.push(page); t = TOP;
+        }
+        function need(h){ if (t + h > H - BOTTOM) newPage(); }
+        function draw(s, x, size, font, color){
+          page.drawText(s, {x:x, y:H - t, size:size, font:font, color:color || black});
+        }
+        function para(s, font, indent){
+          var lines = wrap(font, FS, clean(font, s), TW - (indent || 0));
+          lines.forEach(function(line){
+            need(LH);
+            t += LH;
+            draw(line, MX + (indent || 0), FS, font);
+          });
+          t += 4.5;
+        }
+
+        newPage();
+        var title = "BUSINESS ASSOCIATE AGREEMENT";
+        t += 8;
+        draw(title, (W - width(bold, 14, title)) / 2, 14, bold);
+        t += 14;
+        terms().forEach(function(item){
+          if (item.h){
+            need(LH * 3 + 8);           /* never leave a heading alone at the bottom of a page */
+            t += 7;
+            t += LH; draw(clean(bold, item.h), MX, 11, bold);
+            t += 4.5;
+          } else {
+            para(item.p, reg, /^\([a-z]\) /.test(item.p) ? 14 : 0);
+          }
+        });
+
+        /* Signatures: both blocks stay on one page */
+        var BLOCK = 112;
+        need(22 + BLOCK * 2 + 10);
+        t += 10;
+        t += LH; draw("Signatures", MX, 11, bold);
+        t += 6;
+        function sigBlock(heading, img, name, titleText, dateText){
+          var top = t;
+          t += LH + 2; draw(clean(bold, heading), MX, FS, bold);
+          var lineT = top + 62;
+          if (img){
+            var sw = 170, sh = sw * img.height / img.width;
+            if (sh > 46){ sh = 46; sw = sh * img.width / img.height; }
+            page.drawImage(img, {x:MX + 6, y:H - lineT + 1, width:sw, height:sh});
+          }
+          page.drawLine({start:{x:MX, y:H - lineT}, end:{x:MX + 250, y:H - lineT}, thickness:0.7, color:black});
+          page.drawLine({start:{x:MX + 290, y:H - lineT}, end:{x:MX + TW, y:H - lineT}, thickness:0.7, color:black});
+          if (dateText) page.drawText(clean(reg, dateText), {x:MX + 294, y:H - lineT + 4, size:FS, font:reg});
+          page.drawText("Signature", {x:MX, y:H - lineT - 10, size:8, font:reg, color:grey});
+          page.drawText("Date", {x:MX + 290, y:H - lineT - 10, size:8, font:reg, color:grey});
+          var nm = clean(reg, name), tl = clean(reg, titleText);
+          var ny = lineT + 26;
+          page.drawText("Name: ", {x:MX, y:H - ny, size:FS, font:bold});
+          var nlines = wrap(reg, FS, nm, 215);
+          page.drawText(nlines[0], {x:MX + 34, y:H - ny, size:FS, font:reg});
+          page.drawText("Title: ", {x:MX + 290, y:H - ny, size:FS, font:bold});
+          var tlines = wrap(reg, FS, tl, TW - 290 - 30);
+          page.drawText(tlines[0], {x:MX + 320, y:H - ny, size:FS, font:reg});
+          t = top + BLOCK;
+        }
+        var signedOn = dateLabel(todayIso());
+        var ceWrap = wrap(bold, FS, "Covered Entity: " + clean(bold, val(f.ce)), TW);
+        sigBlock(ceWrap[0], imgCe, val(f.ceName), val(f.ceTitle), imgCe ? signedOn : "");
+        sigBlock("Business Associate: " + BA_NAME, imgBa, val(f.baName), val(f.baTitle), imgBa ? signedOn : "");
+
+        /* Footer on every page */
+        var foot = clean(reg, "Business Associate Agreement - " + (val(f.ce) || "Covered Entity") + " and " + BA_NAME);
+        if (width(reg, 8, foot) > TW - 70) foot = "Business Associate Agreement - " + BA_NAME;
+        pages.forEach(function(pg, i){
+          pg.drawText(foot, {x:MX, y:38, size:8, font:reg, color:grey});
+          var pn = "Page " + (i + 1) + " of " + pages.length;
+          pg.drawText(pn, {x:W - MX - width(reg, 8, pn), y:38, size:8, font:reg, color:grey});
+        });
+
+        doc.setTitle("Business Associate Agreement" + (val(f.ce) ? " - " + clean(reg, val(f.ce)) : ""));
+        doc.setAuthor(BA_NAME);
+        return doc.save();
+      });
+    });
+  }
+
+  function fileName(){
+    var who = val(f.ce).replace(/[\\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    return "Business Associate Agreement - " + (who || "TopSoftware") + ".pdf";
+  }
+  function missing(){
+    var out = [];
+    [[f.ce, "the practice's legal name"], [f.addr, "the practice's address"], [f.ceName, "the name of the person signing"],
+     [f.ceTitle, "their title"]].forEach(function(row){
+      if (!val(row[0])){ out.push(row[1]); row[0].setAttribute("aria-invalid", "true"); }
+    });
+    if (!dateLabel(f.date.value)) out.push("the effective date");
+    if (!sigCe.signed){ out.push("the practice's signature"); sigCe.pad.parentNode.style.borderColor = "#b42318"; }
+    return out;
+  }
+
+  var lastUrl = "", lastFile = null;
+  $("baa-share").addEventListener("click", function(){
+    if (!lastFile) return;
+    navigator.share({files:[lastFile], title:lastFile.name}).catch(function(){});
+  });
+  $("baa-save").addEventListener("click", function(){
+    var miss = missing();
+    if (miss.length){
+      setStatus("Still needed: " + miss.join(", ") + ".", "error");
+      return;
+    }
+    if (!window.PDFLib){
+      setStatus("The PDF tool didn't load. Check the connection, reload the page and try again.", "error");
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    setStatus("Building the PDF...", "ok");
+    buildPdf().then(function(bytes){
+      var name = fileName();
+      var blob = new Blob([bytes], {type:"application/pdf"});
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      var url = lastUrl = URL.createObjectURL(blob);
+      var dl = $("baa-dl");
+      dl.href = url; dl.download = name; dl.hidden = false;
+      dl.textContent = "Tap here to download: " + name;
+      lastFile = null;
+      try {
+        var file = new File([blob], name, {type:"application/pdf"});
+        if (navigator.canShare && navigator.canShare({files:[file]})) lastFile = file;
+      } catch (e) {}
+      $("baa-share").hidden = !lastFile;
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setStatus("PDF ready: " + name + ". If it didn't download by itself, tap the download button below." +
+        (sigBa.signed ? "" : " TopSoftware's signature line is blank and can be signed after."), "ok");
+    }).catch(function(){
+      setStatus("Couldn't build the PDF. Try again, or clear the signature and re-sign.", "error");
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  /* A link ending in #baa opens straight on the agreement (used by the FaxFlow Security page). */
+  function openFromHash(){
+    if (window.location.hash !== "#baa") return;
+    var ts = document.querySelector('.switcher button[data-biz="topsoftware"]');
+    if (ts && document.body.getAttribute("data-business") !== "topsoftware") ts.click();
+    setTsForm("baa");
+    document.body.setAttribute("data-baa-direct", "1");
+  }
+  renderDoc();
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 })();
 </script>
 </body>
