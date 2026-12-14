@@ -76,3 +76,11 @@ class FaxFlowPageTests(TestCase):
         self.assertContains(response, 'tel:7608011172')
         self.assertNotContains(response, 'pilot')
         self.assertNotContains(response, 'Pilot')
+
+    def test_faxflow_page_makes_no_compliance_claim(self):
+        # FaxFlow is not HIPAA compliant yet (owner, 2026-12-13). The page must not say or imply it is.
+        if sys.version_info >= (3, 14):
+            self.skipTest('Django 4.2 template Context.copy is incompatible with Python 3.14')
+        body = self.client.get(reverse('faxflow')).content.decode().lower()
+        for banned in ('hipaa-compliant', 'hipaa compliant', 'hipaa compliance', 'soc 2', 'certified'):
+            self.assertNotIn(banned, body)
