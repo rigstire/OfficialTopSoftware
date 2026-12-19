@@ -10,7 +10,7 @@ Specs come from the maker's and dealers' public pages (read 2026-12-13) and can 
 ROBOTS = [
     {
         "slug": "r1",
-        "rent": [("1 hour", 549), ("Up to 4 hours", 1199), ("Full day, up to 8 hours", 1499)],
+        "rent": [("1 hour", 1199), ("Up to 4 hours", 1799), ("Full day, up to 8 hours", 2299)],
         "monthly": 399,
         "name": "Unitree R1",
         "type": "Humanoid",
@@ -29,7 +29,7 @@ ROBOTS = [
     },
     {
         "slug": "g1",
-        "rent": [("1 hour", 699), ("Up to 4 hours", 1499), ("Full day, up to 8 hours", 1849)],
+        "rent": [("1 hour", 1499), ("Up to 4 hours", 2199), ("Full day, up to 8 hours", 2799)],
         "monthly": 749,
         "name": "Unitree G1",
         "type": "Humanoid",
@@ -54,7 +54,7 @@ ROBOTS = [
     },
     {
         "slug": "go2-pro",
-        "rent": [("1 hour", 349), ("Up to 4 hours", 649), ("Full day, up to 8 hours", 849)],
+        "rent": [("1 hour", 799), ("Up to 4 hours", 1199), ("Full day, up to 8 hours", 1499)],
         "monthly": 199,
         "name": "Unitree Go2 Pro",
         "type": "Robot dog",

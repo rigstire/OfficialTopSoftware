@@ -93,8 +93,8 @@ class RobotsPageTests(TestCase):
 
     def test_robots_page_keeps_draft_prices_and_independence_line(self):
         body = self.client.get(reverse("robots_page")).content.decode()
-        for price in ("$10,900", "$20,400", "$4,490", "From $19,900", "From $349", "$749",
-                      "$549", "$1,499", "$699", "$1,849", "$849", "$399", "$199"):
+        for price in ("$10,900", "$20,400", "$4,490", "From $19,900", "From $799", "$749",
+                      "$1,199", "$2,299", "$1,499", "$2,799", "$399", "$199"):
             self.assertIn(price, body)
         self.assertIn("is not affiliated with Unitree", body)
         self.assertNotIn("import paperwork", body)
