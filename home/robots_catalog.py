@@ -16,7 +16,7 @@ ROBOTS = [
         "type": "Humanoid",
         "tagline": "The head-turner.",
         "desc": "A walking, talking humanoid people stop and film. Built for showrooms, content and demos.",
-        "price": 10900,
+        "price": 10490,
         "price_prefix": "",
         "visual": {"kind": "holo", "model": "humanoid", "code": "R1",
                    "note": "Illustration, not a photo. See the real R1 in the maker's film below."},
@@ -35,7 +35,7 @@ ROBOTS = [
         "type": "Humanoid",
         "tagline": "The step up.",
         "desc": "Taller, stronger and steadier, with longer run time. For businesses that want the more capable humanoid.",
-        "price": 20400,
+        "price": 21500,
         "price_prefix": "",
         "visual": {"kind": "photo", "code": "G1", "src": "robots/g1-stage.webp", "w": 880, "h": 1100,
                    "alt": "A real Unitree G1 humanoid robot standing in a spotlight on a show stage",
@@ -60,7 +60,7 @@ ROBOTS = [
         "type": "Robot dog",
         "tagline": "The easy first robot.",
         "desc": "A four-legged robot that walks beside you, maps its surroundings and steals the show for a fraction of the cost.",
-        "price": 4490,
+        "price": 4190,
         "price_prefix": "",
         "visual": {"kind": "photo", "code": "GO2", "src": "robots/go2-street.webp", "w": 800, "h": 800,
                    "alt": "A real Unitree Go2 robot dog walking on a city street",
@@ -85,7 +85,7 @@ ROBOTS = [
         "type": "Humanoid, built for you",
         "tagline": "Programmed by a software team.",
         "desc": "The developer version of the R1, plus one custom routine written by us: your script, your moves, your brand.",
-        "price": 19900,
+        "price": 22900,
         "price_prefix": "From ",
         "visual": {"kind": "holo", "model": "humanoid", "code": "EDU",
                    "note": "Illustration, not a photo."},
@@ -120,6 +120,6 @@ for _r in ROBOTS:
 
 # Schools and colleges (added 2026-12-13): the programmable R1 EDU, classroom-ready,
 # without the custom routine that the "Custom-Programmed R1 EDU" above includes.
-SCHOOL_OFFER = {"name": "Unitree R1 EDU for classrooms", "price": 16900, "price_text": "From " + money(16900)}
+SCHOOL_OFFER = {"name": "Unitree R1 EDU for classrooms", "price": 19990, "price_text": "From " + money(19990)}
 
 MONTHLY_TERM = 36       # months (proposal, same term US integrators publish)

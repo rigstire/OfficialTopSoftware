@@ -93,7 +93,7 @@ class RobotsPageTests(TestCase):
 
     def test_robots_page_keeps_draft_prices_and_independence_line(self):
         body = self.client.get(reverse("robots_page")).content.decode()
-        for price in ("$10,900", "$20,400", "$4,490", "From $19,900", "From $799", "$749",
+        for price in ("$10,490", "$21,500", "$4,190", "From $22,900", "From $799", "$749",
                       "$1,199", "$2,299", "$1,499", "$2,799", "$399", "$199"):
             self.assertIn(price, body)
         self.assertIn("is not affiliated with Unitree", body)
@@ -101,13 +101,13 @@ class RobotsPageTests(TestCase):
         self.assertIn("at least 1 meter", body)
         self.assertIn(reverse("robots_order_robot", args=["g1"]), body)
         self.assertNotIn("4,990", body)
-        self.assertEqual(body.count("Buy from <strong class=\"rb-grad\">$4,490</strong>"), 1)
+        self.assertEqual(body.count("Buy from <strong class=\"rb-grad\">$4,190</strong>"), 1)
 
     def test_robots_page_has_schools_price(self):
         body = self.client.get(reverse("robots_page")).content.decode()
         self.assertIn("Schools &amp; colleges", body)
         self.assertIn("Unitree R1 EDU for classrooms", body)
-        self.assertEqual(body.count("From $16,900"), 1)
+        self.assertEqual(body.count("From $19,990"), 1)
         self.assertIn("Formal written quote within one business day", body)
         low = body.lower()
         # Not offered: purchase orders, net terms, tax forms, lesson plans, grants.
